@@ -1,0 +1,34 @@
+# Probability models for the tuning workflow, selected by name through the
+# {probability_model} wildcard. Kinds and their keys are documented in
+# src/unseen_awg/probability_models.py and src/unseen_awg/sigma_profiles.py.
+#
+# The amplitude sigma is tuned, not specified. Every entry needs one of
+# "not_larger_than_fixed_date" or "exclude_forecast_window" so that a forecast
+# is forbidden from sampling its own target, see REQUIRED_CONSTRAINT_KINDS in
+# src/unseen_awg/tune_wg_by_forecasting.py.
+
+probability_models:
+  forecast_old_default:
+    sigma: constant
+    constraints:
+      - kind: not_larger_than_fixed_date
+
+  # Reforecasts only: the profile needs an ensemble, and the lead time
+  # restriction assumes one.
+  simulation_like:
+    sigma:
+      kind: dayofyear
+      profile:
+        # Spread at long lead times, where the members have diverged, so it
+        # measures the variability of the atmosphere, not forecast uncertainty.
+        kind: saturated_ensemble_spread
+        lead_time_days_min: 30
+        half_window_size: 10
+    constraints:
+      # Holds out the verification period only, so later years stay available.
+      - kind: exclude_forecast_window
+        extra_days: 5
+      - kind: assure_more_than_n_days_distance
+        n_days: 5
+      - kind: not_larger_than_max_lead_time
+        lt_max_days: 14

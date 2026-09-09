@@ -28,12 +28,13 @@ from unseen_awg.utils import get_area_weights, get_map_valid_n_day_transitions
 from unseen_awg.weather_generator import WeatherGenerator
 
 # An analog forecast may only use states that were already observed when it was
-# initialized. At least one constraint anchored at the initialization time, which
-# is passed to the probability model as date_max, must therefore be part of the
+# initialized. At least one constraint anchored at date_max, the last date whose
+# whole block stays within the observed record, must therefore be part of the
 # probability model, otherwise the forecast could sample the very states it is
-# meant to predict.
+# meant to predict. Both kinds below cover the forecast target by construction,
+# so only their presence has to be checked.
 REQUIRED_CONSTRAINT_KINDS = frozenset(
-    {"not_larger_than_fixed_date", "exclude_dates_in_window"}
+    {"not_larger_than_fixed_date", "exclude_forecast_window"}
 )
 
 
@@ -629,7 +630,13 @@ def eval_analogue_forecast_skill(
             ds=ds_var,
             wg=wg,
             n_members=n_analogs,
-            probability_model=make_model(date_max=ts - np.timedelta64(blocksize, "D")),
+            probability_model=make_model(
+                # An analog is followed for blocksize days and its successor
+                # blocksize days later is read to pick the next one, so only
+                # analogs that old keep the whole block within observed data.
+                date_max=ts - np.timedelta64(blocksize, "D"),
+                date_protected_end=ts + forecast_lead_time,
+            ),
             forecast_init_time=ts,
             forecast_lead_time=forecast_lead_time,
             blocksize=blocksize,
@@ -731,6 +738,17 @@ def eval_wg(
     """
     # Check the whole specification before anything expensive is opened.
     validate_probability_model_spec(probability_model_spec)
+    constraint_kinds = {
+        normalize_spec(constraint_spec)["kind"]
+        for constraint_spec in probability_model_spec.get("constraints") or []
+    }
+    if not constraint_kinds & REQUIRED_CONSTRAINT_KINDS:
+        raise ValueError(
+            "An analog forecast may not use states that were not yet observed at"
+            + " its initialization, so the probability model must contain at least"
+            + f" one constraint of the kinds {sorted(REQUIRED_CONSTRAINT_KINDS)}."
+            + f" Found {sorted(constraint_kinds)} instead."
+        )
     sigma_spec = normalize_spec(probability_model_spec.get("sigma", "constant"))
     if sigma_spec["kind"] == "dayofyear":
         validate_sigma_profile_spec(sigma_spec["profile"])

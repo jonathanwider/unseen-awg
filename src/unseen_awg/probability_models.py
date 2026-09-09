@@ -348,25 +348,33 @@ class NotLargerThanFixedDate(CandidateConstraint):
         return coords_candidates.valid_time > self.date_max
 
 
-class KeepMinimalNDays(CandidateConstraint):
+class AssureMoreThanNDaysDistance(CandidateConstraint):
     """
-    Constraint enforcing a minimum time separation to the true next state.
+    Constraint assuring a time separation of more than n_days days.
 
-    Candidates whose valid time is within a given number of days of the true
-    next state are excluded, which avoids sampling states that are essentially
-    the state to be predicted itself.
+    Candidates within n_days days of the true next state are excluded, both
+    bounds included, so that whatever is sampled lies strictly more than n_days
+    days away from it. This avoids sampling states that are essentially the state
+    to be predicted itself.
+
+    Like ExcludeDatesInWindow, this excludes a window with inclusive boundaries.
+    The window is centred on the true next state and therefore moves along the
+    trajectory, whereas the window of ExcludeDatesInWindow is the same at every
+    step.
     """
 
-    def __init__(self, n_days_min: int):
+    def __init__(self, n_days: int):
         """
-        Initialize the minimal time separation.
+        Initialize the time separation.
 
         Parameters
         ----------
-        n_days_min : int
-            Minimum number of days required between candidate and next state.
+        n_days : int
+            Radius in days of the excluded window around the true next state.
+            Candidates exactly n_days days away are still excluded, so the
+            smallest admissible separation is n_days + 1 days.
         """
-        self.n_days_min = n_days_min
+        self.n_days = n_days
 
     def excluded(
         self, coords_s_next: xr.Dataset, coords_candidates: xr.Dataset
@@ -384,25 +392,32 @@ class KeepMinimalNDays(CandidateConstraint):
         Returns
         -------
         xr.DataArray or NDArray
-            Boolean mask, True where a candidate is closer than n_days_min days.
+            Boolean mask, True where a candidate is at most n_days days away
+            from the true next state.
         """
         return abs(
             coords_s_next.valid_time - coords_candidates.valid_time
-        ) < self.n_days_min * np.timedelta64(1, "D")
+        ) <= self.n_days * np.timedelta64(1, "D")
 
 
 class ExcludeDatesInWindow(CandidateConstraint):
     """
     Constraint excluding candidates whose valid time falls in a date window.
 
-    In contrast to KeepMinimalNDays, whose reference is the true next state and
-    therefore moves along the trajectory, the window of this constraint is the
-    same at every step.
+    Like AssureMoreThanNDaysDistance, this excludes a window with inclusive
+    boundaries. The window is given as two dates and is therefore the same at
+    every step, whereas the window of AssureMoreThanNDaysDistance is centred on
+    the true next state and moves along the trajectory.
 
-    Placing the window over the verification period of an analog forecast, from
+    It holds out a period while leaving the rest of the record available as
+    analogs. Placing it over the verification period of an analog forecast, from
     its initialization past its target time, prevents the forecast from sampling
-    the states it is meant to predict, while leaving the rest of the record
-    available as analogs.
+    the states it is meant to predict. Placing it over an observed episode keeps
+    a simulation from reproducing that episode.
+
+    Two specification kinds build this constraint, "exclude_dates_in_window",
+    which states the window as two dates, and "exclude_forecast_window", which
+    derives it from the dates of a forecast setting.
     """
 
     def __init__(self, window_start: np.datetime64, window_end: np.datetime64):
@@ -611,7 +626,7 @@ class NormalProbabilityModel(ProbabilityModel):
     ...     sigma=DayOfYearSigma(sigma=2.5, sigma_dayofyear=sigma_clim),
     ...     constraints=[
     ...         NotLargerThanFixedDate(date_max=date_max),
-    ...         KeepMinimalNDays(n_days_min=5),
+    ...         AssureMoreThanNDaysDistance(n_days=5),
     ...     ],
     ... )
     """
@@ -764,8 +779,12 @@ SIGMA_MODEL_KINDS: dict[str, type[SigmaModel]] = {
 
 CANDIDATE_CONSTRAINT_KINDS: dict[str, type[CandidateConstraint]] = {
     "not_larger_than_fixed_date": NotLargerThanFixedDate,
-    "keep_minimal_n_days": KeepMinimalNDays,
+    "assure_more_than_n_days_distance": AssureMoreThanNDaysDistance,
+    # Two ways of specifying an ExcludeDatesInWindow: "exclude_dates_in_window"
+    # states the window itself and needs nothing injected, "exclude_forecast_window"
+    # derives it from the dates a forecast setting supplies.
     "exclude_dates_in_window": ExcludeDatesInWindow,
+    "exclude_forecast_window": ExcludeDatesInWindow,
     "not_larger_than_max_lead_time": NotLargerThanMaxLeadTime,
     "avoid_direct_repeats": AvoidDirectRepeats,
 }
@@ -783,20 +802,26 @@ _SIGMA_SPEC_KEYS: dict[str, frozenset[str]] = {
 
 _CONSTRAINT_SPEC_KEYS: dict[str, frozenset[str]] = {
     "not_larger_than_fixed_date": frozenset(),
-    "keep_minimal_n_days": frozenset({"n_days_min"}),
-    # The window is given in days relative to date_max, so that it follows the
-    # initialization time of a forecast.
-    "exclude_dates_in_window": frozenset({"days_before", "days_after"}),
+    "assure_more_than_n_days_distance": frozenset({"n_days"}),
+    # The window is stated outright, as two dates. Nothing has to be injected, so
+    # this kind can be used wherever the period to exclude is known in advance.
+    "exclude_dates_in_window": frozenset({"date_start", "date_end"}),
+    # The window spans the dates that date_max and date_protected_end enclose, so
+    # that it follows the setting it protects whatever its lead time. Only the
+    # margin around date_protected_end is a free choice.
+    "exclude_forecast_window": frozenset({"extra_days"}),
     "not_larger_than_max_lead_time": frozenset({"lt_max_days"}),
     "avoid_direct_repeats": frozenset(),
 }
 
-# Kinds that are anchored at the date supplied as date_max, which changes with
-# the initialization time of a forecast and is therefore not part of a
-# specification.
+# Kinds that are anchored at one of the dates supplied at build time. These
+# change with the initialization time of a forecast and are therefore not part of
+# a specification.
 _CONSTRAINT_KINDS_USING_DATE_MAX = frozenset(
-    {"not_larger_than_fixed_date", "exclude_dates_in_window"}
+    {"not_larger_than_fixed_date", "exclude_forecast_window"}
 )
+
+_CONSTRAINT_KINDS_USING_DATE_PROTECTED_END = frozenset({"exclude_forecast_window"})
 
 
 def normalize_spec(spec: Mapping[str, Any] | str) -> dict[str, Any]:
@@ -915,9 +940,8 @@ def validate_probability_model_spec(spec: Mapping[str, Any]) -> None:
     ...             },
     ...         },
     ...         "constraints": [
-    ...             {"kind": "exclude_dates_in_window", "days_before": 0,
-    ...              "days_after": 10},
-    ...             {"kind": "keep_minimal_n_days", "n_days_min": 5},
+    ...             {"kind": "exclude_forecast_window", "extra_days": 2},
+    ...             {"kind": "assure_more_than_n_days_distance", "n_days": 5},
     ...         ],
     ...     }
     ... )
@@ -1012,6 +1036,7 @@ def build_sigma_model(
 def build_constraint(
     spec: Mapping[str, Any] | str,
     date_max: np.datetime64 | None = None,
+    date_protected_end: np.datetime64 | None = None,
 ) -> CandidateConstraint:
     """
     Build a candidate constraint from a specification.
@@ -1022,12 +1047,20 @@ def build_constraint(
         Constraint specification, containing a "kind" entry that is one of the
         keys of CANDIDATE_CONSTRAINT_KINDS, or a bare string naming that kind.
         The bound of the "not_larger_than_max_lead_time" kind is given in days,
-        as "lt_max_days".
+        as "lt_max_days", the window of the "exclude_dates_in_window" kind as
+        "date_start" and "date_end", and the margin of the
+        "exclude_forecast_window" kind as "extra_days".
     date_max : np.datetime64, optional
         Maximum allowed date for candidate states, required for the kinds in
         _CONSTRAINT_KINDS_USING_DATE_MAX, which are anchored at it. This changes
         with the initialization time of a forecast and is therefore not part of
         the specification.
+    date_protected_end : np.datetime64, optional
+        Last date of the period that must not be used, around which the margin
+        given by the specification is applied on both sides. Required for the
+        kinds in _CONSTRAINT_KINDS_USING_DATE_PROTECTED_END. In a forecast
+        setting this is the target time, so that the window derived from it
+        covers the whole verification period whatever the lead time.
 
     Returns
     -------
@@ -1037,7 +1070,7 @@ def build_constraint(
     Raises
     ------
     ValueError
-        If the specification is invalid, or if date_max is required but was not
+        If the specification is invalid, or if a date it is anchored at was not
         supplied.
     """
     spec = normalize_spec(spec)
@@ -1046,18 +1079,41 @@ def build_constraint(
 
     if kind in _CONSTRAINT_KINDS_USING_DATE_MAX and date_max is None:
         raise ValueError(f"Candidate constraint kind {kind!r} requires date_max.")
+    if (
+        kind in _CONSTRAINT_KINDS_USING_DATE_PROTECTED_END
+        and date_protected_end is None
+    ):
+        raise ValueError(
+            f"Candidate constraint kind {kind!r} requires date_protected_end."
+        )
 
     if kind == "not_larger_than_fixed_date":
         return NotLargerThanFixedDate(date_max=date_max)
 
-    if kind == "keep_minimal_n_days":
-        return KeepMinimalNDays(n_days_min=params["n_days_min"])
+    if kind == "assure_more_than_n_days_distance":
+        return AssureMoreThanNDaysDistance(n_days=params["n_days"])
 
     if kind == "exclude_dates_in_window":
-        day = np.timedelta64(1, "D")
+        # Dates may be given as strings, as datetime.date, which is what an
+        # unquoted date in a YAML configuration becomes, or as datetime64.
         return ExcludeDatesInWindow(
-            window_start=date_max - params["days_before"] * day,
-            window_end=date_max + params["days_after"] * day,
+            window_start=np.datetime64(params["date_start"], "ns"),
+            window_end=np.datetime64(params["date_end"], "ns"),
+        )
+
+    if kind == "exclude_forecast_window":
+        extra = params["extra_days"] * np.timedelta64(1, "D")
+        # Two lower edges are needed and the earlier of them wins. One starts the
+        # window right after the last admissible date, so that this constraint
+        # and NotLargerThanFixedDate agree on which dates they admit up to
+        # date_max. The other keeps the margin against dependent states
+        # symmetric around date_protected_end, which reaches further back
+        # whenever the margin exceeds the distance to date_max.
+        return ExcludeDatesInWindow(
+            window_start=min(
+                date_max + np.timedelta64(1, "D"), date_protected_end - extra
+            ),
+            window_end=date_protected_end + extra,
         )
 
     if kind == "not_larger_than_max_lead_time":
@@ -1072,6 +1128,7 @@ def build_probability_model(
     spec: Mapping[str, Any],
     sigma: float | None = None,
     date_max: np.datetime64 | None = None,
+    date_protected_end: np.datetime64 | None = None,
     sigma_dayofyear: xr.DataArray | None = None,
 ) -> ProbabilityModel:
     """
@@ -1080,8 +1137,8 @@ def build_probability_model(
     The specification holds the parameters that select a model, so that it can be
     read from a configuration file and hashed. Parameters that are only known at
     run time are passed separately: sigma, which is varied during tuning,
-    date_max, which changes with the initialization time of a forecast, and
-    sigma_dayofyear, which is built from the dataset.
+    date_max and date_protected_end, which change with the initialization time of
+    a forecast, and sigma_dayofyear, which is built from the dataset.
 
     Parameters
     ----------
@@ -1092,8 +1149,12 @@ def build_probability_model(
         "normal" kind.
     date_max : np.datetime64, optional
         Maximum allowed date for candidate states, required if the constraints
-        include "not_larger_than_fixed_date" or "exclude_dates_in_window",
+        include "not_larger_than_fixed_date" or "exclude_forecast_window",
         both of which are anchored at it.
+    date_protected_end : np.datetime64, optional
+        Last date of the period that must not be used, required if the
+        constraints include "exclude_forecast_window". In a forecast setting
+        this is the target time, see build_constraint.
     sigma_dayofyear : xr.DataArray, optional
         Sigma values for each day of the year, required for the sigma model kind
         "dayofyear". See build_sigma_profile in the module sigma_profiles.
@@ -1125,7 +1186,11 @@ def build_probability_model(
     spec = dict(spec)
     kind = spec.get("kind", "normal")
     constraints = [
-        build_constraint(constraint_spec, date_max=date_max)
+        build_constraint(
+            constraint_spec,
+            date_max=date_max,
+            date_protected_end=date_protected_end,
+        )
         for constraint_spec in spec.get("constraints") or []
     ]
 
@@ -1144,6 +1209,10 @@ def build_probability_model(
 # keep working. They only assemble a NormalProbabilityModel from a sigma model
 # and constraints and are deprecated in favour of doing so directly, or of
 # building the model from a specification via build_probability_model.
+#
+# Their signatures are the historical ones. In particular n_days_min asked for a
+# separation of at least that many days, whereas AssureMoreThanNDaysDistance
+# excludes its radius inclusively, hence the n_days_min - 1 below.
 class NormalProbability(NormalProbabilityModel):
     """
     Deprecated, use NormalProbabilityModel(sigma=sigma) instead.
@@ -1214,7 +1283,8 @@ class NormalProbabilityAvoidDirectRepeats(NormalProbabilityModel):
 
 class NormalProbabilityKeepMinimalNDays(NormalProbabilityModel):
     """
-    Deprecated, use NormalProbabilityModel with a KeepMinimalNDays constraint.
+    Deprecated, use NormalProbabilityModel with an
+    AssureMoreThanNDaysDistance constraint.
 
     Probability model with a constant standard deviation that enforces a minimum
     time separation to the true next state.
@@ -1231,10 +1301,13 @@ class NormalProbabilityKeepMinimalNDays(NormalProbabilityModel):
             Must be a positive value.
         n_days_min : int
             Minimum number of days required between candidate and next state.
+            Kept as it was, so a separation of exactly n_days_min days is still
+            admissible, which is one day less than the radius the equivalent
+            AssureMoreThanNDaysDistance excludes.
         """
         super().__init__(
             sigma=ConstantSigma(sigma=sigma),
-            constraints=[KeepMinimalNDays(n_days_min=n_days_min)],
+            constraints=[AssureMoreThanNDaysDistance(n_days=n_days_min - 1)],
         )
 
 
@@ -1300,7 +1373,7 @@ class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays(
 ):
     """
     Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the
-    NotLargerThanFixedDate and KeepMinimalNDays constraints.
+    NotLargerThanFixedDate and AssureMoreThanNDaysDistance constraints.
 
     Combines seasonality in sigma with the forecast-like condition of not using
     states past a certain date and forbids resampling states whose valid times
@@ -1327,12 +1400,15 @@ class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays(
             Maximum allowed date for candidate states.
         n_days_min : int
             Minimum number of days required between candidate and next state.
+            Kept as it was, so a separation of exactly n_days_min days is still
+            admissible, which is one day less than the radius the equivalent
+            AssureMoreThanNDaysDistance excludes.
         """
         super().__init__(
             sigma=DayOfYearSigma(sigma=sigma, sigma_dayofyear=sigma_climatology),
             constraints=[
                 NotLargerThanFixedDate(date_max=date_max),
-                KeepMinimalNDays(n_days_min=n_days_min),
+                AssureMoreThanNDaysDistance(n_days=n_days_min - 1),
             ],
         )
 
@@ -1342,8 +1418,8 @@ class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt
 ):
     """
     Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the
-    NotLargerThanFixedDate, KeepMinimalNDays and NotLargerThanMaxLeadTime
-    constraints.
+    NotLargerThanFixedDate, AssureMoreThanNDaysDistance and
+    NotLargerThanMaxLeadTime constraints.
 
     Combines seasonality in sigma with the forecast-like condition of not using
     states past a certain date, forbids resampling states whose valid times are
@@ -1379,6 +1455,9 @@ class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt
             Maximum allowed date for candidate states.
         n_days_min : int
             Minimum number of days required between candidate and next state.
+            Kept as it was, so a separation of exactly n_days_min days is still
+            admissible, which is one day less than the radius the equivalent
+            AssureMoreThanNDaysDistance excludes.
         lt_max : np.timedelta64
             Maximal lead time allowed for candidates.
         """
@@ -1386,7 +1465,7 @@ class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt
             sigma=DayOfYearSigma(sigma=sigma, sigma_dayofyear=sigma_climatology),
             constraints=[
                 NotLargerThanFixedDate(date_max=date_max),
-                KeepMinimalNDays(n_days_min=n_days_min),
+                AssureMoreThanNDaysDistance(n_days=n_days_min - 1),
                 NotLargerThanMaxLeadTime(lt_max=lt_max),
             ],
         )

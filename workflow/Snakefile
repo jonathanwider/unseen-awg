@@ -11,6 +11,9 @@ from datetime import datetime
 # Load multiple config files - paths are relative to working directory.
 configfile: "configs/paths.yaml"
 configfile: "configs/variables.yaml"
+# Resolved against the core repository rather than the working directory, so that
+# this file is found when the workflow is included from another repository.
+configfile: os.path.join(config["paths"]["dir_code_core"], "configs/tuning.yaml")
 
 
 include: "rules/common.smk"
@@ -85,6 +88,46 @@ IMPACT_VARIABLES_WG_RECHUNK = IMPACT_VARIABLES_WG.replace(
 )
 
 
+# Constrain the wildcards that are shared between rules. Without this, a path
+# that no rule can produce is matched by whichever rule comes closest, with
+# wildcards silently swallowing "_" and even "/" separators, which turns a
+# missing target into a confusing error somewhere else. Wildcards whose value
+# range is not fixed, such as {name}, {grid} and {var}, are left free, as are
+# those constrained by the rule that owns them.
+HASH = r"[0-9a-f]{8}"
+
+
+wildcard_constraints:
+    merge_ds_type=r"era5|reforecasts",
+    dataset_type=r"era5|reforecasts",
+    var_type=r"circulation|impact_variables",
+    hash_combine_circulation=HASH,
+    hash_merge_restructure_ds=HASH,
+    hash_wg=HASH,
+    hash_traj=HASH,
+    hash_tune=HASH,
+    hash_era5=HASH,
+    hash_re=HASH,
+    hash_bias=HASH,
+    hash_compute_bias=HASH,
+    hash_correct_bias=HASH,
+    hash_compute_climatology=HASH,
+    hash_preprocess_circulation_era5=HASH,
+    hash_preprocess_circulation_reforecasts=HASH,
+    hash_preprocess_impact_variables_era5=HASH,
+    hash_preprocess_impact_variables_reforecasts=HASH,
+    seed=r"\d+",
+    n_analogs=r"\d+",
+    forecast_lead_time_days=r"\d+",
+    blocksize=r"\d+",
+    i_lead_time=r"\d+",
+    n_partitions=r"\d+",
+    year=r"\d{4}",
+    sigma=r"\d+(\.\d+)?",
+    probability_model=r"[A-Za-z][A-Za-z0-9_]*",
+    split_mode=r"[A-Za-z][A-Za-z-]*",
+
+
 # Include modular rule files
 include: "rules/preprocessing.smk"
 include: "rules/weather_generator.smk"
@@ -110,46 +153,30 @@ rule all:
             sigma=2.5,
             blocksize=5,
         ),
-        tuned_wg_constant_sigma=expand(
-            os.path.join(
-                config["paths"]["dir_wgs"],
-                "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-                "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{n_days_min}_{lt_max}_optuna_study.pkl",
-            ),
-            merge_ds_type=DS_TYPE,
-            hash_combine_circulation=get_params_hash(
-                f"preprocess_circulation_{DS_TYPE}"
-            ),
-            hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
-            hash_wg=get_params_hash("weather_generator"),
-            seed=0,
-            n_analogs=80,
-            forecast_lead_time_days=[3, 4, 7],
-            probability_model_type="NormalProbabilityNotLargerThanFixedDate",
-            lead_time_probability_model_days=None,
-            blocksize=[1, 2, 3],
-            n_days_min=None,
-            lt_max=None
-        ),
-        tuned_wg_clim_sigma=expand(
-            os.path.join(
-                config["paths"]["dir_wgs"],
-                "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-                "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{n_days_min}_{lt_max}_optuna_study.pkl",
-            ),
-            merge_ds_type=DS_TYPE,
-            hash_combine_circulation=get_params_hash(
-                f"preprocess_circulation_{DS_TYPE}"
-            ),
-            hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
-            hash_wg=get_params_hash("weather_generator"),
-            seed=0,
-            n_analogs=80,
-            forecast_lead_time_days=4,
-            probability_model_type="NormalProbabilitySeasonalityNotLargerThanFixedDate",
-            lead_time_probability_model_days=[2, 3, 4, 5],
-            blocksize=1,
-            n_days_min=None,
-            lt_max=None
-        ),
+        # One tuning run per entry of the "probability_models" config section,
+        # swept over forecast lead times and block sizes. Name and hash have to
+        # travel together, so the models are looped over rather than expanded.
+        tuned_wgs=[
+            path
+            for probability_model in config["probability_models"]
+            for path in expand(
+                os.path.join(
+                    config["paths"]["dir_wgs"],
+                    "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
+                    "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}_optuna_study.pkl",
+                ),
+                merge_ds_type=DS_TYPE,
+                hash_combine_circulation=get_params_hash(
+                    f"preprocess_circulation_{DS_TYPE}"
+                ),
+                hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
+                hash_wg=get_params_hash("weather_generator"),
+                probability_model=probability_model,
+                hash_tune=get_hash_tune(probability_model),
+                seed=0,
+                n_analogs=80,
+                forecast_lead_time_days=[3, 4, 7],
+                blocksize=[1, 2, 3],
+            )
+        ],
         impact_data_for_analysis=IMPACT_VARIABLES_WG,

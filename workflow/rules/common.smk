@@ -63,6 +63,30 @@ def get_params_dict_for_saving(rule_name):
     return params_dict
 
 
+def get_hash_tune(probability_model):
+    """Generate a hash of everything that determines the outcome of a tuning run.
+
+    This covers the tracked parameters of the tune_weather_generator rule together
+    with the specification of the selected probability model. Only the selected
+    model enters the hash, so editing one entry of the "probability_models"
+    config section leaves the results of the other entries valid.
+    """
+    probability_models = config.get("probability_models") or {}
+    if probability_model not in probability_models:
+        raise ValueError(
+            f"Probability model '{probability_model}' is not defined in the config"
+            f" section 'probability_models'. Available: {sorted(probability_models)}."
+        )
+
+    params_dict = {
+        "tune_weather_generator": get_params_dict_for_saving("tune_weather_generator"),
+        "probability_model": probability_models[probability_model],
+    }
+    # default=str renders the dates that unquoted YAML values parse to.
+    params_str = json.dumps(params_dict, sort_keys=True, default=str)
+    return hashlib.md5(params_str.encode()).hexdigest()[:8]
+
+
 def get_all_params_dict(rule_name):
     """Get the full parameters dictionary for saving (only tracked params)"""
     tracked_params = get_all_params(rule_name)

@@ -48,12 +48,12 @@ rule tune_weather_generator:
         study_pkl=os.path.join(
             config["paths"]["dir_wgs"],
             "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-            "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{min_n_days}_{lt_max}_optuna_study.pkl",
+            "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}_optuna_study.pkl",
         ),
         params=os.path.join(
             config["paths"]["dir_wgs"],
             "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-            "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{min_n_days}_{lt_max}_params.yaml",
+            "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}_params.yaml",
         ),
     params:
         all_params=get_all_params_dict("tune_weather_generator"),
@@ -69,7 +69,7 @@ rule tune_weather_generator:
             config["paths"]["dir_wgs"],
             "tune_weather_generator",
             "_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}"
-            + "_{hash_wg}_{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{min_n_days}_{lt_max}",
+            + "_{hash_wg}_{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}",
         ),
     script:
         f"{DIR_CODE_CORE}/src/unseen_awg/tune_wg_by_forecasting.py"
