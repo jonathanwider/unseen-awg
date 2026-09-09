@@ -167,6 +167,56 @@ def get_sigma2_clim(
     )
 
 
+def get_sigma2_clim_min_lt(
+    da: xr.DataArray,
+    lead_time_min: np.timedelta64,
+    hw_sigma: int = 30,
+) -> xr.DataArray:
+    """
+    Day of year climatology of the ensemble variance at long lead times.
+
+    Beyond a couple of weeks the ensemble members have diverged, so their spread
+    no longer reflects the uncertainty of a particular forecast but the
+    variability of the atmosphere itself. Pooling all lead times from
+    lead_time_min onwards therefore estimates a climatological variance.
+
+    Parameters
+    ----------
+    da : xr.DataArray
+        Data with ensemble_member, init_time, lead_time, latitude and longitude
+        dimensions. May be lazy, it is reduced before being computed.
+    lead_time_min : np.timedelta64
+        Smallest lead time to pool over, inclusive.
+    hw_sigma : int, optional
+        Half window size of the rolling mean over the day of year, by default 30.
+
+    Returns
+    -------
+    xr.DataArray
+        Variance for each day of the year.
+    """
+    da = da.sel(lead_time=slice(lead_time_min, None))
+    area_weights = get_area_weights(da)
+
+    sigma2_spatial_mean = (
+        da.sel(ensemble_member=slice(1, None))
+        .var("ensemble_member", ddof=1)
+        .weighted(area_weights)
+        .mean(("latitude", "longitude"))
+    )
+    sigma2_spatial_mean = sigma2_spatial_mean.assign_coords(
+        {"valid_time": sigma2_spatial_mean.init_time + sigma2_spatial_mean.lead_time}
+    )
+    # Reduce to one value per (init_time, lead_time) before grouping, so that the
+    # day of year series is in memory when it is interpolated.
+    sigma2_spatial_mean = sigma2_spatial_mean.stack(
+        sample=("init_time", "lead_time")
+    ).compute()
+
+    sigma2_clim = sigma2_spatial_mean.groupby("valid_time.dayofyear").mean()
+    return interpolate_then_rolling_mean(sigma2_clim, half_window_size=hw_sigma)
+
+
 def compute_climatology(
     data: xr.DataArray | xr.Dataset,
     slice_years: slice,

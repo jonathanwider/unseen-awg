@@ -1,5 +1,6 @@
 """Module for tuning weather generator parameters by optimizing forecast accuracy."""
 
+from collections.abc import Mapping
 from functools import partial
 from typing import Any, Callable, Literal, Tuple
 
@@ -14,18 +15,26 @@ from numpy.typing import NDArray
 from xskillscore import crps_ensemble
 
 from unseen_awg.data_classes import InitTimeLeadTimeMemberState
-from unseen_awg.preprocessing.compute_climatology import get_sigma2_clim_single_lt
 from unseen_awg.probability_models import (
-    NormalProbabilityNotLargerThanFixedDate,
-    NormalProbabilitySeasonalityNotLargerThanFixedDate,
-    NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays,
-    NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt,
     ProbabilityModel,
+    build_probability_model,
+    normalize_spec,
+    validate_probability_model_spec,
 )
+from unseen_awg.sigma_profiles import build_sigma_profile, validate_sigma_profile_spec
 from unseen_awg.snakemake_utils import snakemake_handler
 from unseen_awg.time_steppers import StandardStepper, TimeStepper
 from unseen_awg.utils import get_area_weights, get_map_valid_n_day_transitions
 from unseen_awg.weather_generator import WeatherGenerator
+
+# An analog forecast may only use states that were already observed when it was
+# initialized. At least one constraint anchored at the initialization time, which
+# is passed to the probability model as date_max, must therefore be part of the
+# probability model, otherwise the forecast could sample the very states it is
+# meant to predict.
+REQUIRED_CONSTRAINT_KINDS = frozenset(
+    {"not_larger_than_fixed_date", "exclude_dates_in_window"}
+)
 
 
 def get_gt_coords(sel_valid_time: np.datetime64, ds: xr.Dataset) -> dict[str, Any]:
@@ -257,6 +266,7 @@ def analog_ensemble_forecast(
             rng=rng,
             initialization=initial_datapoint,
             debug_entropy=False,
+            start_by_taking_analog=True,
         )[0].isel(out_time=i_out_time)
     return trajs
 
@@ -619,7 +629,7 @@ def eval_analogue_forecast_skill(
             ds=ds_var,
             wg=wg,
             n_members=n_analogs,
-            probability_model=make_model(date_max=ts),
+            probability_model=make_model(date_max=ts - np.timedelta64(blocksize, "D")),
             forecast_init_time=ts,
             forecast_lead_time=forecast_lead_time,
             blocksize=blocksize,
@@ -649,10 +659,7 @@ def eval_wg(
     use_log_scale: bool,
     n_sampled_inits: int,
     min_timedelta_from_dataset_start: int,
-    probability_model_type: str,
-    lead_time_probability_model_days: int | None,
-    min_n_days: int | None,
-    lt_max_days: int | None,
+    probability_model_spec: Mapping[str, Any],
     var: str,
     blocksize: int,
     n_optuna_trials: int,
@@ -691,17 +698,11 @@ def eval_wg(
         the forecast initialization. To avoid having few/zero analogs available, choose
         initialization times only min_timedelta_from_dataset_start days after the start
         of the dataset.
-    probability_model_type : str
-        A probability model to be used when sampling analogs.
-    lead_time_probability_model_days : int | None
-        None if using the probability model with constant sigma, the day over which the
-        sigma climatology should be computed by otherwise.
-    min_n_days : int | None
-        Keep this number of days between the true next state and valid candidate if an
-        appropriate model is chosen. None otherwise.
-    lt_max_days : int | None
-        Ignore candidates with lead times larger this number of days if an
-        appropriate probability model is chosen. None otherwise.
+    probability_model_spec : Mapping
+        Specification of the probability model to be used when sampling analogs,
+        see build_probability_model. It must contain a constraint that hides the
+        forecast target, and its sigma model may ask for a day of year profile,
+        which is built once from the dataset before the optimization starts.
     var : str
         Name of the variable to be evaluated.
     blocksize : int
@@ -724,8 +725,16 @@ def eval_wg(
     Raises
     ------
     ValueError
-        If the weather generator contains negative values in its `lag` dimension.
+        If the weather generator contains negative values in its `lag` dimension,
+        or if the probability model specification is invalid or would let a
+        forecast sample the states it is meant to predict.
     """
+    # Check the whole specification before anything expensive is opened.
+    validate_probability_model_spec(probability_model_spec)
+    sigma_spec = normalize_spec(probability_model_spec.get("sigma", "constant"))
+    if sigma_spec["kind"] == "dayofyear":
+        validate_sigma_profile_spec(sigma_spec["profile"])
+
     forecast_lead_time = (np.timedelta64(1, "D") * forecast_lead_time_days).astype(
         "timedelta64[ns]"
     )
@@ -752,6 +761,15 @@ def eval_wg(
             + "Lag < 0 imply accessing negative lead_time for ground truth sample."
         )
 
+    # The profile does not depend on sigma, so it is built once rather than in
+    # every optuna trial.
+    sigma_dayofyear = None
+    if sigma_spec["kind"] == "dayofyear":
+        assert ds_type == "reforecasts", (
+            "Varying sigma currently only implemented for reforecasts."
+        )
+        sigma_dayofyear = build_sigma_profile(sigma_spec["profile"], da=ds_rechunk[var])
+
     rng = np.random.default_rng(seed=seed)
 
     sampled_timesteps = get_n_valid_forecast_start_points(
@@ -772,87 +790,12 @@ def eval_wg(
             log=use_log_scale,
         )
 
-        assert probability_model_type in [
-            "NormalProbabilityNotLargerThanFixedDate",
-            "NormalProbabilitySeasonalityNotLargerThanFixedDate",
-            "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays",
-            "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt",
-        ], (
-            "probability_model_type not in ['NormalProbabilityNotLargerThanFixedDate',"
-            "'NormalProbabilitySeasonalityNotLargerThanFixedDate',"
-            "'NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays',"
-            "'NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt']."
-            "Found value {probability_model_type} instead."
+        make_model = partial(
+            build_probability_model,
+            probability_model_spec,
+            sigma=sigma,
+            sigma_dayofyear=sigma_dayofyear,
         )
-
-        if probability_model_type == "NormalProbabilityNotLargerThanFixedDate":
-            assert lead_time_probability_model_days is None
-            assert min_n_days is None
-            assert lt_max_days is None
-            make_model = partial(NormalProbabilityNotLargerThanFixedDate, sigma)
-        elif (
-            probability_model_type
-            == "NormalProbabilitySeasonalityNotLargerThanFixedDate"
-        ):
-            assert ds_type == "reforecasts", (
-                "Varying sigma currently only implemented for reforecasts."
-            )
-            assert type(lead_time_probability_model_days) is int
-            assert min_n_days is None
-            assert lt_max_days is None
-            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
-            sigma_clim = np.sqrt(
-                get_sigma2_clim_single_lt(
-                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
-                )
-            )
-            make_model = partial(
-                NormalProbabilitySeasonalityNotLargerThanFixedDate,
-                sigma,
-                sigma_climatology=sigma_clim,
-            )
-        elif (
-            probability_model_type
-            == "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"
-        ):
-            assert ds_type == "reforecasts", (
-                "Varying sigma currently only implemented for reforecasts."
-            )
-            assert type(lead_time_probability_model_days) is int
-            assert type(min_n_days) is int
-            assert lt_max_days is None
-            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
-            sigma_clim = np.sqrt(
-                get_sigma2_clim_single_lt(
-                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
-                )
-            )
-            make_model = partial(
-                NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays,
-                sigma,
-                sigma_climatology=sigma_clim,
-                n_days_min=min_n_days,
-            )
-        else:
-            assert ds_type == "reforecasts", (
-                "Varying sigma currently only implemented for reforecasts."
-            )
-            assert type(lead_time_probability_model_days) is int
-            assert type(min_n_days) is int
-            assert type(lt_max_days) is int
-            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
-            sigma_clim = np.sqrt(
-                get_sigma2_clim_single_lt(
-                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
-                )
-            )
-            make_model = partial(
-                NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt,
-                sigma,
-                sigma_climatology=sigma_clim,
-                n_days_min=min_n_days,
-                lt_max=np.timedelta64(1, "D") * lt_max_days,
-            )
 
         return eval_analogue_forecast_skill(
             make_model=make_model,
@@ -897,36 +840,31 @@ def main(snakemake: Any) -> None:
     all_params = dict(snakemake.params.all_params)
     tracked_params = dict(snakemake.params.tracked_params)
 
-    seed = int(snakemake.wildcards.n_analogs)
+    seed = int(snakemake.wildcards.seed)
     forecast_lead_time_days = int(snakemake.wildcards.forecast_lead_time_days)
     blocksize = int(snakemake.wildcards.blocksize)
     n_analogs = int(snakemake.wildcards.n_analogs)
-    probability_model_type = str(snakemake.wildcards.probability_model_type)
-    lead_time_probability_model_days = (
-        snakemake.wildcards.lead_time_probability_model_days
-    )
-    lead_time_probability_model_days = (
-        None
-        if lead_time_probability_model_days == "None"
-        else int(lead_time_probability_model_days)
-    )
-    min_n_days = snakemake.wildcards.min_n_days
-    min_n_days = None if min_n_days == "None" else int(min_n_days)
+    # The wildcard names an entry of the "probability_models" section of the
+    # config, which holds the whole specification of the model.
+    probability_model = str(snakemake.wildcards.probability_model)
+    probability_models = snakemake.config.get("probability_models") or {}
+    if probability_model not in probability_models:
+        raise ValueError(
+            f"Probability model {probability_model!r} is not defined in the config"
+            + " section 'probability_models'. Available: "
+            + f"{sorted(probability_models)}."
+        )
+    probability_model_spec = probability_models[probability_model]
 
-    lt_max = snakemake.wildcards.lt_max
-    lt_max = None if lt_max == "None" else int(lt_max)
-
-    tracked_params["n_jobs"] = seed
+    tracked_params["n_jobs"] = n_jobs
     tracked_params["seed"] = seed
     tracked_params["n_analogs"] = n_analogs
     tracked_params["forecast_lead_time_days"] = forecast_lead_time_days
     tracked_params["blocksize"] = blocksize
-    tracked_params["probability_model_type"] = probability_model_type
-    tracked_params["lead_time_probability_model_days"] = (
-        lead_time_probability_model_days
-    )
-    tracked_params["min_n_days"] = min_n_days
-    tracked_params["lt_max"] = lt_max
+    tracked_params["probability_model"] = probability_model
+    # Record the resolved specification, not only its name, so that the tuning
+    # run can be reconstructed from its parameter file alone.
+    tracked_params["probability_model_spec"] = probability_model_spec
 
     with open(snakemake.output.params, "w") as f:
         yaml.dump(tracked_params, f, default_flow_style=False, sort_keys=False)
@@ -942,8 +880,7 @@ def main(snakemake: Any) -> None:
         min_timedelta_from_dataset_start=all_params[
             "tune_weather_generator.min_timedelta_from_dataset_start"
         ],
-        probability_model_type=probability_model_type,
-        lead_time_probability_model_days=lead_time_probability_model_days,
+        probability_model_spec=probability_model_spec,
         var=all_params["tune_weather_generator.var"],
         blocksize=blocksize,
         n_optuna_trials=all_params["tune_weather_generator.N_optuna_trials"],
@@ -953,8 +890,6 @@ def main(snakemake: Any) -> None:
         path_study=snakemake.output.study_pkl,
         ds_type=snakemake.config["dataset_type"],
         n_jobs=n_jobs,
-        min_n_days=min_n_days,
-        lt_max_days=lt_max,
     )
 
 
