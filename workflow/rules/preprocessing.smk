@@ -196,10 +196,6 @@ rule merge_restructure_ds:
             get_preprocessed_dir("circulation", "{merge_ds_type}"),
             "params_restructured_{hash_combine_circulation}_{hash_merge_restructure_ds}.yaml",
         ),
-        nc_mu_sigma=os.path.join(
-            get_preprocessed_dir("circulation", "{merge_ds_type}"),
-            "mu_sigma_{hash_combine_circulation}_{hash_merge_restructure_ds}.nc",
-        ),
     params:
         all_params=get_all_params_dict("merge_restructure_ds"),
         tracked_params=get_params_dict_for_saving("merge_restructure_ds"),

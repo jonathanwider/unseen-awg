@@ -1,6 +1,7 @@
 """Module for tuning weather generator parameters by optimizing forecast accuracy."""
 
-from typing import Any, Literal, Tuple
+from functools import partial
+from typing import Any, Callable, Literal, Tuple
 
 import joblib
 import numpy as np
@@ -8,17 +9,22 @@ import optuna
 import xarray as xr
 import yaml
 from icecream import ic
+from joblib import Parallel, delayed
 from numpy.typing import NDArray
 from xskillscore import crps_ensemble
 
 from unseen_awg.data_classes import InitTimeLeadTimeMemberState
+from unseen_awg.preprocessing.compute_climatology import get_sigma2_clim_single_lt
 from unseen_awg.probability_models import (
     NormalProbabilityNotLargerThanFixedDate,
+    NormalProbabilitySeasonalityNotLargerThanFixedDate,
+    NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays,
+    NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt,
     ProbabilityModel,
 )
 from unseen_awg.snakemake_utils import snakemake_handler
 from unseen_awg.time_steppers import StandardStepper, TimeStepper
-from unseen_awg.utils import get_map_valid_n_day_transitions
+from unseen_awg.utils import get_area_weights, get_map_valid_n_day_transitions
 from unseen_awg.weather_generator import WeatherGenerator
 
 
@@ -220,7 +226,11 @@ def analog_ensemble_forecast(
         Trajectories of ensemble forecast.
     """
     # n_steps:
-    n_steps = int(lead_time / (blocksize * np.timedelta64(1, "D"))) + 1
+
+    n_steps = np.ceil(
+        (lead_time + np.timedelta64(1, "D")) / (blocksize * np.timedelta64(1, "D"))
+    ).astype(int)
+    i_out_time = int(lead_time / np.timedelta64(1, "D"))
 
     trajs = xr.Dataset(
         {
@@ -246,7 +256,8 @@ def analog_ensemble_forecast(
             n_steps=n_steps,
             rng=rng,
             initialization=initial_datapoint,
-        ).isel(out_time=-1)
+            debug_entropy=False,
+        )[0].isel(out_time=i_out_time)
     return trajs
 
 
@@ -499,6 +510,9 @@ def eval_climatology_persistence_forecast(
         Tuple of (climatology_CRPS, persistence_CRPS) arrays.
     """
     crps_clim = []
+
+    area_weights = get_area_weights(ds, normalization="mean-one")
+
     for i in range(len(sampled_timesteps.datapoint)):
         vt = (
             sampled_timesteps.isel(datapoint=i).init_time
@@ -514,7 +528,7 @@ def eval_climatology_persistence_forecast(
                     sel_valid_time=vt + forecast_lead_time, ds=ds_rechunk
                 ),
             )
-            .weighted(np.cos(np.deg2rad(ds_rechunk.latitude)))
+            .weighted(area_weights)
             .mean()
             .compute()[var]
         )
@@ -535,7 +549,7 @@ def eval_climatology_persistence_forecast(
                 ground_truth=get_gt(sel_valid_time=vt + forecast_lead_time, ds=ds),
                 var=var,
             )
-            .weighted(np.cos(np.deg2rad(ds.latitude)))
+            .weighted(area_weights)
             .mean()
             .compute()[var]
         )
@@ -546,8 +560,7 @@ def eval_climatology_persistence_forecast(
 
 
 def eval_analogue_forecast_skill(
-    sigma: float,
-    type_probability_model: str,
+    make_model: Callable[..., ProbabilityModel],
     wg: WeatherGenerator,
     sampled_timesteps: xr.DataArray,
     ds: xr.Dataset,
@@ -557,15 +570,16 @@ def eval_analogue_forecast_skill(
     blocksize: int,
     rng: np.random.Generator,
     stepper_class: TimeStepper = StandardStepper,
+    n_jobs: int = 1,
 ) -> NDArray:
     """Evaluate the skill of analog forecasts.
 
     Parameters
     ----------
-    sigma : float
-        Standard deviation parameter for the probability model.
-    type_probability_model : str
-        Type of probability model to use.
+    make_model : Callable[..., ProbabilityModel]
+        A partially initialized probability model to be used in the forecasts.
+        Must be picklable (e.g. functools.partial of a module-level class,
+        not a lambda) when n_jobs > 1.
     wg : WeatherGenerator
         Weather generator instance.
     sampled_timesteps : xr.DataArray
@@ -581,36 +595,47 @@ def eval_analogue_forecast_skill(
     blocksize : int
         Block size for sampling.
     rng : np.random.Generator
-        Random number generator.
+        Random number generator. Split into independent child streams, one per
+        forecast, so results are reproducible and independent of n_jobs.
     stepper_class : TimeStepper, optional
         Time stepper class, by default StandardStepper.
+    n_jobs : int, optional
+        Number of worker processes, by default 8. Set to 1 to run serially.
 
     Returns
     -------
     NDArray
         Mean CRPS value for the analog forecasts.
     """
-    res = np.full(shape=len(sampled_timesteps.datapoint), fill_value=np.nan)
-    assert (
-        type_probability_model == "NormalProbabilityNotLargerThanFixedDate"
-    )  # for now, only allow this model - assures that no data from "future" is used.
+    area_weights = get_area_weights(ds, normalization="mean-one")
+    timesteps = sampled_timesteps.valid_time.data
+    res = np.full(shape=len(timesteps), fill_value=np.nan)
 
-    for i, ts in enumerate(sampled_timesteps.valid_time.data):
+    ds_var = ds[[var]].load()
+    child_rngs = rng.spawn(len(timesteps))
+
+    def _one(i, ts, child_rng):
         r = crps_wg_forecasts(
-            ds=ds[[var]],
+            ds=ds_var,
             wg=wg,
             n_members=n_analogs,
-            probability_model=NormalProbabilityNotLargerThanFixedDate(
-                sigma, date_max=ts
-            ),
+            probability_model=make_model(date_max=ts),
             forecast_init_time=ts,
             forecast_lead_time=forecast_lead_time,
             blocksize=blocksize,
-            rng=rng,
+            rng=child_rng,
             stepper_class=stepper_class,
         )[var]
+        return i, float(r.weighted(area_weights).mean().compute())
 
-        res[i] = r.weighted(np.cos(np.deg2rad(r.latitude))).mean().compute()
+    gen = Parallel(
+        n_jobs=n_jobs,
+        return_as="generator_unordered",
+        inner_max_num_threads=1,
+    )(delayed(_one)(i, ts, r) for i, (ts, r) in enumerate(zip(timesteps, child_rngs)))
+
+    for i, value in gen:
+        res[i] = value
 
     return np.mean(res)
 
@@ -625,6 +650,9 @@ def eval_wg(
     n_sampled_inits: int,
     min_timedelta_from_dataset_start: int,
     probability_model_type: str,
+    lead_time_probability_model_days: int | None,
+    min_n_days: int | None,
+    lt_max_days: int | None,
     var: str,
     blocksize: int,
     n_optuna_trials: int,
@@ -633,6 +661,7 @@ def eval_wg(
     path_wg: str,
     path_study: str,
     ds_type: Literal["era5", "reforecasts"],
+    n_jobs: int = 1,
 ) -> None:
     """Evaluate weather generator in terms of its accuracy as ensemble forecast model.
 
@@ -664,6 +693,15 @@ def eval_wg(
         of the dataset.
     probability_model_type : str
         A probability model to be used when sampling analogs.
+    lead_time_probability_model_days : int | None
+        None if using the probability model with constant sigma, the day over which the
+        sigma climatology should be computed by otherwise.
+    min_n_days : int | None
+        Keep this number of days between the true next state and valid candidate if an
+        appropriate model is chosen. None otherwise.
+    lt_max_days : int | None
+        Ignore candidates with lead times larger this number of days if an
+        appropriate probability model is chosen. None otherwise.
     var : str
         Name of the variable to be evaluated.
     blocksize : int
@@ -680,6 +718,8 @@ def eval_wg(
         Path to write the optuna study to.
     ds_type : Literal[&quot;era5&quot;, &quot;reforecasts&quot;]
         Dataset used (ERA5 reanalysis or reforecasts).
+    n_jobs : int
+        Number of parallel jobs to be executed.
 
     Raises
     ------
@@ -731,12 +771,91 @@ def eval_wg(
             sigma_max,
             log=use_log_scale,
         )
-        pm_type = trial.suggest_categorical(
-            "probability_model_type", probability_model_type
+
+        assert probability_model_type in [
+            "NormalProbabilityNotLargerThanFixedDate",
+            "NormalProbabilitySeasonalityNotLargerThanFixedDate",
+            "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays",
+            "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt",
+        ], (
+            "probability_model_type not in ['NormalProbabilityNotLargerThanFixedDate',"
+            "'NormalProbabilitySeasonalityNotLargerThanFixedDate',"
+            "'NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays',"
+            "'NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt']."
+            "Found value {probability_model_type} instead."
         )
+
+        if probability_model_type == "NormalProbabilityNotLargerThanFixedDate":
+            assert lead_time_probability_model_days is None
+            assert min_n_days is None
+            assert lt_max_days is None
+            make_model = partial(NormalProbabilityNotLargerThanFixedDate, sigma)
+        elif (
+            probability_model_type
+            == "NormalProbabilitySeasonalityNotLargerThanFixedDate"
+        ):
+            assert ds_type == "reforecasts", (
+                "Varying sigma currently only implemented for reforecasts."
+            )
+            assert type(lead_time_probability_model_days) is int
+            assert min_n_days is None
+            assert lt_max_days is None
+            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
+            sigma_clim = np.sqrt(
+                get_sigma2_clim_single_lt(
+                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
+                )
+            )
+            make_model = partial(
+                NormalProbabilitySeasonalityNotLargerThanFixedDate,
+                sigma,
+                sigma_climatology=sigma_clim,
+            )
+        elif (
+            probability_model_type
+            == "NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"
+        ):
+            assert ds_type == "reforecasts", (
+                "Varying sigma currently only implemented for reforecasts."
+            )
+            assert type(lead_time_probability_model_days) is int
+            assert type(min_n_days) is int
+            assert lt_max_days is None
+            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
+            sigma_clim = np.sqrt(
+                get_sigma2_clim_single_lt(
+                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
+                )
+            )
+            make_model = partial(
+                NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays,
+                sigma,
+                sigma_climatology=sigma_clim,
+                n_days_min=min_n_days,
+            )
+        else:
+            assert ds_type == "reforecasts", (
+                "Varying sigma currently only implemented for reforecasts."
+            )
+            assert type(lead_time_probability_model_days) is int
+            assert type(min_n_days) is int
+            assert type(lt_max_days) is int
+            lead_time_sigma = lead_time_probability_model_days * np.timedelta64(1, "D")
+            sigma_clim = np.sqrt(
+                get_sigma2_clim_single_lt(
+                    ds_rechunk[var].sel(lead_time=lead_time_sigma).load()
+                )
+            )
+            make_model = partial(
+                NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt,
+                sigma,
+                sigma_climatology=sigma_clim,
+                n_days_min=min_n_days,
+                lt_max=np.timedelta64(1, "D") * lt_max_days,
+            )
+
         return eval_analogue_forecast_skill(
-            sigma=sigma,
-            type_probability_model=pm_type,
+            make_model=make_model,
             wg=wg,
             sampled_timesteps=sampled_timesteps,
             ds=ds,
@@ -745,6 +864,7 @@ def eval_wg(
             forecast_lead_time=forecast_lead_time,
             blocksize=blocksize,
             rng=rng,
+            n_jobs=n_jobs,
         )
 
     study = optuna.create_study(direction="minimize")
@@ -764,7 +884,6 @@ def eval_wg(
     best_trial = study.best_trial
     ic(
         f"Best trial: sigma={best_trial.params['sigma']}, "
-        + "probability_model_type={best_trial.params['probability_model_type']},"
         + " value={best_trial.value}",
     )
 
@@ -773,15 +892,41 @@ def eval_wg(
 
 @snakemake_handler
 def main(snakemake: Any) -> None:
+    n_jobs = getattr(snakemake.resources, "cpus_per_task", None) or snakemake.threads
+
     all_params = dict(snakemake.params.all_params)
     tracked_params = dict(snakemake.params.tracked_params)
 
     seed = int(snakemake.wildcards.n_analogs)
     forecast_lead_time_days = int(snakemake.wildcards.forecast_lead_time_days)
+    blocksize = int(snakemake.wildcards.blocksize)
     n_analogs = int(snakemake.wildcards.n_analogs)
+    probability_model_type = str(snakemake.wildcards.probability_model_type)
+    lead_time_probability_model_days = (
+        snakemake.wildcards.lead_time_probability_model_days
+    )
+    lead_time_probability_model_days = (
+        None
+        if lead_time_probability_model_days == "None"
+        else int(lead_time_probability_model_days)
+    )
+    min_n_days = snakemake.wildcards.min_n_days
+    min_n_days = None if min_n_days == "None" else int(min_n_days)
+
+    lt_max = snakemake.wildcards.lt_max
+    lt_max = None if lt_max == "None" else int(lt_max)
+
+    tracked_params["n_jobs"] = seed
     tracked_params["seed"] = seed
     tracked_params["n_analogs"] = n_analogs
     tracked_params["forecast_lead_time_days"] = forecast_lead_time_days
+    tracked_params["blocksize"] = blocksize
+    tracked_params["probability_model_type"] = probability_model_type
+    tracked_params["lead_time_probability_model_days"] = (
+        lead_time_probability_model_days
+    )
+    tracked_params["min_n_days"] = min_n_days
+    tracked_params["lt_max"] = lt_max
 
     with open(snakemake.output.params, "w") as f:
         yaml.dump(tracked_params, f, default_flow_style=False, sort_keys=False)
@@ -797,17 +942,19 @@ def main(snakemake: Any) -> None:
         min_timedelta_from_dataset_start=all_params[
             "tune_weather_generator.min_timedelta_from_dataset_start"
         ],
-        probability_model_type=all_params[
-            "tune_weather_generator.probability_model_type"
-        ],
+        probability_model_type=probability_model_type,
+        lead_time_probability_model_days=lead_time_probability_model_days,
         var=all_params["tune_weather_generator.var"],
-        blocksize=all_params["tune_weather_generator.blocksize"],
+        blocksize=blocksize,
         n_optuna_trials=all_params["tune_weather_generator.N_optuna_trials"],
         path_ds=snakemake.input.path_ds,
         path_ds_rechunk=snakemake.input.path_ds_rechunk,
         path_wg=snakemake.input.dir_wg,
         path_study=snakemake.output.study_pkl,
         ds_type=snakemake.config["dataset_type"],
+        n_jobs=n_jobs,
+        min_n_days=min_n_days,
+        lt_max_days=lt_max,
     )
 
 

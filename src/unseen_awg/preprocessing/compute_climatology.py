@@ -16,6 +16,7 @@ from metpy.units import units
 from tqdm.auto import tqdm
 
 from unseen_awg.snakemake_utils import snakemake_handler
+from unseen_awg.utils import get_area_weights
 
 
 def interpolate_then_rolling_mean(
@@ -135,6 +136,35 @@ def get_clim(
     res = xr.combine_by_coords(res)
 
     return res
+
+
+def get_sigma2_clim_single_lt(
+    da: xr.DataArray,
+    hw_sigma: int = 30,
+) -> xr.DataArray:
+    area_weights = get_area_weights(da)
+
+    sigma2_spatial_mean = (
+        da.sel(ensemble_member=slice(1, None))
+        .var("ensemble_member", ddof=1)
+        .weighted(area_weights)
+        .mean(("latitude", "longitude"))
+    )
+    sigma2_spatial_mean = sigma2_spatial_mean.assign_coords(
+        {"valid_time": sigma2_spatial_mean.init_time + sigma2_spatial_mean.lead_time}
+    )
+    sigma2_clim = sigma2_spatial_mean.groupby("valid_time.dayofyear").mean()
+    return interpolate_then_rolling_mean(sigma2_clim, half_window_size=hw_sigma)
+
+
+def get_sigma2_clim(
+    da: xr.DataArray,
+    lead_time_sigma: np.timedelta64,
+    hw_sigma: int = 30,
+) -> xr.DataArray:
+    return get_sigma2_clim_single_lt(
+        da=da.sel(lead_time=lead_time_sigma), hw_sigma=hw_sigma
+    )
 
 
 def compute_climatology(

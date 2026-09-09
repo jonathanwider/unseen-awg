@@ -4,6 +4,9 @@ era5_year_max: 2023  # 2025  #
 dataset_type: reforecasts
 sigma: 2.5
 
+reforecasts_date_low: "2023-09-15"
+reforecasts_date_high: "2024-09-16"
+
 use_bias_corrected: True
 
 preprocess_circulation_era5:
@@ -41,6 +44,8 @@ preprocess_circulation_reforecasts:
   target_grid: analogs
   all_params:
     - "preprocess_in_format"
+    - "reforecasts_date_low"
+    - "reforecasts_date_high"
     - "lead_time_days_low"
     - "lead_time_days_high"
     - "preprocess_circulation_reforecasts.var_type"
@@ -55,6 +60,8 @@ preprocess_impact_variables_reforecasts:
   target_grid: impacts_AR6_EU
   all_params:
     - "preprocess_in_format"
+    - "reforecasts_date_low"
+    - "reforecasts_date_high"
     - "lead_time_days_low"
     - "lead_time_days_high"
     - "preprocess_impact_variables_reforecasts.var_type"
@@ -64,12 +71,10 @@ preprocess_impact_variables_reforecasts:
     - "preprocess_in_format"
 
 merge_restructure_ds:
-  standardization:
-  dt_mean_variance: 1  # how many days to look into the future to determine a typical mean and variance.
   dt_used_in_sim: [0]
+  use_area_weighting: True
   all_params:
-    - "merge_restructure_ds.standardization"
-    - "merge_restructure_ds.dt_mean_variance"
+    - "merge_restructure_ds.use_area_weighting"
     - "merge_restructure_ds.dt_used_in_sim"
     - "dataset_type"
   untracked_params:
@@ -79,7 +84,7 @@ weather_generator:
   similarity: mse_similarity
   var: geopotential_height  # must be a one of the variables selected in "circulation" steps.
   window_size: 10
-  n_samples: 14
+  n_samples: 14  # setting this too low can cause unwanted consequences in simulations.
   use_precomputed_similarities: True
   all_params:
     - "weather_generator.similarity"
@@ -91,10 +96,8 @@ weather_generator:
 
 tune_weather_generator:
   sigma_min: 0.1
-  sigma_max: 40
+  sigma_max: 15
   use_log_scale: true
-  probability_model_type: ["NormalProbabilityNotLargerThanFixedDate"]
-  blocksize: 1
   # if the analog forecast's starting valid_time is too close to the start date of the dataset, 
   # only a tiny subset of states can be used as analogs
   min_timedelta_from_dataset_start: 5475  # roughly 15 years
@@ -105,8 +108,6 @@ tune_weather_generator:
     - "tune_weather_generator.sigma_min"
     - "tune_weather_generator.sigma_max"
     - "tune_weather_generator.use_log_scale"
-    - "tune_weather_generator.probability_model_type"
-    - "tune_weather_generator.blocksize"
     - "tune_weather_generator.min_timedelta_from_dataset_start"
     - "tune_weather_generator.var"
     - "tune_weather_generator.N_sampled_inits"

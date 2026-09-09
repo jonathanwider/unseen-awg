@@ -21,6 +21,9 @@ def mse_similarity(
     using the negative mean squared error. Lower MSE values result in higher
     (less negative) similarity scores.
 
+    To save compute time, area-weighting is implemented through rescaling the dataset
+    used for ref_point_data and cand_points_data.
+
     Parameters
     ----------
     ref_point_data : NDArray[np.floating[Any]]

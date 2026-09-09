@@ -1,5 +1,7 @@
 """Utility functions for unseen-awg."""
 
+from typing import Literal
+
 import numpy as np
 import xarray as xr
 from numpy.typing import NDArray
@@ -300,3 +302,68 @@ def grids_are_identical_subset(
             return False
 
     return True
+
+
+def get_area_weights(
+    ds: xr.Dataset | xr.DataArray,
+    lat_name: str = "latitude",
+    lon_name: str = "longitude",
+    normalization: Literal["mean-one", "sum-one"] = "mean-one",
+) -> xr.DataArray:
+    """Exact spherical cell-area weights for a regular lat/lon grid of cell centres.
+
+    Parameters
+    ----------
+    ds: xr.Dataset | xr.DataArray
+        Dataset or DataArray carrying ``lat_name`` and ``lon_name`` as coordinates
+        holding cell-centre values. Only the coordinates are read.
+    normalization:
+        ``"mean-one"`` gives ``weights.mean() == 1`` (so ``weights.sum() == n_cells``),
+        which keeps weighted Euclidean distances on the same numerical scale as
+        unweighted ones. ``"sum-one"`` gives ``weights.sum() == 1``, i.e. a
+        probability measure, for area-weighted means and RMS values.
+
+    Returns
+    -------
+    xr.DataArray
+        Strictly positive 2-D weights on ``(lat_name, lon_name)``.
+
+    Raises
+    ------
+    ValueError
+        If a coordinate has fewer than two points, is not uniformly spaced, or if
+        ``normalization`` is not recognised.
+    """
+    lat: xr.DataArray = ds[lat_name].astype("float64")
+    lon: xr.DataArray = ds[lon_name].astype("float64")
+
+    def edges(c: xr.DataArray) -> tuple[xr.DataArray, xr.DataArray]:
+        d: np.ndarray = np.diff(c.values)
+        if d.size == 0:
+            raise ValueError(f"{c.name}: need >= 2 points to infer cell size")
+        if not np.allclose(d, d[0], rtol=0.0, atol=1e-6):
+            raise ValueError(
+                f"{c.name}: non-uniform spacing {np.unique(np.round(d, 6))}"
+            )
+        half: float = float(d[0]) / 2.0  # signed -> works for ascending or descending
+        return c - half, c + half
+
+    lat_lo, lat_hi = edges(lat)
+    lon_lo, lon_hi = edges(lon)
+
+    lat_lo = lat_lo.clip(-90.0, 90.0)  # pole-adjacent rows are half cells
+    lat_hi = lat_hi.clip(-90.0, 90.0)
+
+    dsin: xr.DataArray = np.abs(np.sin(np.deg2rad(lat_hi)) - np.sin(np.deg2rad(lat_lo)))
+    dlon: xr.DataArray = np.abs(np.deg2rad(lon_hi - lon_lo))
+
+    w: xr.DataArray = (dsin * dlon).transpose(lat_name, lon_name)
+
+    if normalization == "mean-one":
+        w = w / w.mean()
+    elif normalization == "sum-one":
+        w = w / w.sum()
+    else:
+        raise ValueError(f"unknown normalization {normalization!r}")
+
+    return w.rename("area_weights")

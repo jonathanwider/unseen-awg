@@ -397,7 +397,8 @@ class WeatherGenerator:
         initialization: InitTimeLeadTimeMemberState | None = None,
         start_by_taking_analog: bool = False,
         show_progressbar: bool = False,
-    ) -> xr.Dataset:
+        debug_entropy: bool = False,
+    ) -> tuple[xr.Dataset, float | None]:
         """Sample a synthetic weather trajectory using the analog method.
 
         Generates a weather trajectory by iteratively sampling analog states
@@ -428,11 +429,15 @@ class WeatherGenerator:
             Whether to start by taking an analog of the initial state, by default False.
         show_progressbar : bool, optional
             Whether to display progress bar, by default False.
+        debug_entropy : bool, optional
+            Whether entropy of the sample should be returned as a diagnostic,
+            by default False.
 
         Returns
         -------
-        xr.Dataset
-            Generated weather trajectory with time series of sampled states.
+        tuple[xr.Dataset, dict | None]
+            Generated weather trajectory with time series of sampled states and dict of
+            entropy of sampling distribution if `debug_entropy` is `True.
         """
         # set up a "map" between states and their successors states
         # for blocksize-long transitions:
@@ -455,13 +460,17 @@ class WeatherGenerator:
         )
         current_out_time, current_year_fraction = next(stepper)
         current_block_start_state["out_time"] = current_out_time
+
+        entropy = {}
+
         if start_by_taking_analog:
-            current_block_start_state = self.sampling_step(
+            current_block_start_state, entropy[current_out_time] = self.sampling_step(
                 next_state=current_block_start_state,
                 next_year_fraction=current_year_fraction,
                 map_n_step_transition=map_n_step_transition,
                 probability_model=probability_model,
                 rng=rng,
+                debug_entropy=debug_entropy,
             )
 
         # initialize empty trajectory
@@ -478,15 +487,16 @@ class WeatherGenerator:
                 stepper=stepper,
                 blocksize=blocksize,
             )
-            next_state = self.sampling_step(
+            next_state, entropy[next_state.out_time.values.item()] = self.sampling_step(
                 next_state=next_state,
                 next_year_fraction=next_year_fraction,
                 map_n_step_transition=map_n_step_transition,
                 probability_model=probability_model,
                 rng=rng,
+                debug_entropy=debug_entropy,
             )
             current_block_start_state = next_state
-        return xr.concat(trajectory, dim="out_time")
+        return xr.concat(trajectory, dim="out_time"), entropy if debug_entropy else None
 
     @classmethod
     def load(cls, wg_path: str) -> "WeatherGenerator":
@@ -626,7 +636,8 @@ class WeatherGenerator:
         map_n_step_transition: xr.Dataset,
         probability_model: ProbabilityModel,
         rng: np.random.Generator,
-    ) -> xr.Dataset:
+        debug_entropy: bool = False,
+    ) -> tuple[xr.Dataset, float | None]:
         """Perform analog sampling step to select next weather state.
 
         Samples an analog state from historical data based on similarity
@@ -646,12 +657,17 @@ class WeatherGenerator:
             Model defining sampling probabilities given similarities.
         rng : np.random.Generator
             Random number generator for sampling.
+        debug_entropy : bool, optional
+            Whether entropy of the sample should be returned as a diagnostic,
+            by default False.
 
         Returns
         -------
-        xr.Dataset
-            Sampled analog state for the next time step.
+        tuple[xr.Dataset, float | None]
+            Sampled analog state for the next time step and entropy of sampling
+            distribution if `debug_entropy` is `True.
         """
+
         s_sims = self.ds_similarities.sel(
             year=next_state.year,
             dayofyear=next_state.dayofyear,
@@ -728,6 +744,17 @@ class WeatherGenerator:
             rng=rng,
             size=1,
         )
+        entropy = (
+            probability_model.get_entropy(
+                similarities=similarities,
+                coords_s_next=next_state[
+                    ["init_time", "valid_time", "ensemble_member"]
+                ],
+                coords_candidates=coords,
+            )
+            if debug_entropy
+            else None
+        )
 
         res = xr.Dataset(
             {
@@ -744,7 +771,7 @@ class WeatherGenerator:
             }
         )
         res["out_time"] = next_state["out_time"]
-        return res
+        return res, entropy
 
     def _load_or_create_map_file(self, path_map: str, blocksize: int) -> xr.Dataset:
         """Load existing transition map or create new one if not found.
@@ -873,7 +900,7 @@ class WeatherGenerator:
                         len(stacked_isnotnan_ds[stacked_isnotnan_ds])
                     )
                 )
-                .drop("datapoint")
+                .drop_vars("datapoint")
                 .coords
             )
             return initial_state.assign_coords(

@@ -11,8 +11,8 @@ import numpy as np
 import yaml
 
 from unseen_awg.probability_models import (
+    NormalProbability,
     NormalProbabilityKeepMinimalNDays,
-    NormalProbabilityModel,
 )
 from unseen_awg.snakemake_utils import snakemake_handler
 from unseen_awg.time_steppers import StandardStepper
@@ -62,7 +62,7 @@ def simulate_trajectory(
 
     # Configure probability model based on transition model type
     if probability_model == "NoRestrictions":
-        probability_model = NormalProbabilityModel(sigma=sigma)
+        probability_model = NormalProbability(sigma=sigma)
     elif probability_model == "KeepMinimalNDays":
         assert n_days_min is not None, (
             "n_days_min cannot be none if transition model KeepMinimalNDays is chosen."
@@ -82,13 +82,14 @@ def simulate_trajectory(
     n_steps = int(np.ceil(n_days / blocksize))
 
     # Generate trajectory
-    traj = wg.sample_trajectory(
+    traj, _ = wg.sample_trajectory(
         blocksize=blocksize,
         probability_model=probability_model,
         stepper_class=StandardStepper,
         n_steps=n_steps,
         rng=rng,
         show_progressbar=False,
+        debug_entropy=False,
     )
 
     # Save trajectory to NetCDF file

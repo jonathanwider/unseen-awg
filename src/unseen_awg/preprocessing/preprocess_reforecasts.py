@@ -17,7 +17,7 @@ from unseen_awg.grids import (
     GRID_IMPACTS_AR6_EU,
     GRID_IMPACTS_AR6_EU_TINY,
 )
-
+from pathlib import Path
 from unseen_awg.utils import grids_are_identical_subset
 
 from unseen_awg.snakemake_utils import snakemake_handler
@@ -95,6 +95,8 @@ def preprocess_analogs(
     reforecast_vars: dict[str, Any],
     used_vars: list[str],
     in_format: str,
+    date_min: np.datetime64,
+    date_max: np.datetime64,
     target_grid: xr.Dataset,
     second_input_dir: str | None = None,
 ) -> None:
@@ -117,6 +119,10 @@ def preprocess_analogs(
         Dictionary of reforecast variable configurations.
     used_vars : list[str]
         List of variables to process.
+    date_min : np.datetime64
+        Minimum date of included reforecast.
+    date_max : np.datetime64
+        Maximum date of included reforecast.
     in_format : str
         Input file format (e.g., 'grib').
     target_grid : xr.Dataset
@@ -125,6 +131,11 @@ def preprocess_analogs(
         Secondary input directory for additional files, by default None.
     """
     files = [file for file in os.listdir(input_dir) if file.endswith(f".{in_format}")]
+
+    files_datetime = np.array([Path(f).stem for f in files], dtype="datetime64[D]")
+    files = list(
+        np.array(files)[(files_datetime >= date_min) & (files_datetime <= date_max)]
+    )
 
     for file in tqdm(files, desc=f"Process files in {input_dir}"):
         process_save_analogs_single(
@@ -582,6 +593,8 @@ def do_preprocessing(
     ],
     lead_time_days_low: int,
     lead_time_days_high: int,
+    reforecasts_date_low: str,
+    reforecasts_date_high: str,
     in_format: str,
     dir_reforecasts_raw: str,
     variables: dict[str, Any],
@@ -613,6 +626,10 @@ def do_preprocessing(
         Lower bound of lead times in days to include from the reforecast dataset.
     lead_time_days_high : int
         Upper bound of lead times in days to include from the reforecast dataset.
+    reforecasts_date_low : str
+        Minimum date to be included in preprocessed dataset.
+    reforecasts_date_high : str
+        Maximum date to be included in preprocessed dataset.
     in_format : str
         Input file format (e.g., 'grib').
     dir_reforecasts_raw : str
@@ -634,6 +651,9 @@ def do_preprocessing(
         lead_time_days_low * np.timedelta64(1, "D").astype("timedelta64[ns]"),
         lead_time_days_high * np.timedelta64(1, "D").astype("timedelta64[ns]"),
     )
+
+    date_min = np.datetime64(reforecasts_date_low, "ns")
+    date_max = np.datetime64(reforecasts_date_high, "ns")
 
     input_dir = os.path.join(
         dir_reforecasts_raw,
@@ -660,6 +680,26 @@ def do_preprocessing(
         for file in os.listdir(os.path.join(input_dir, "pf"))
         if file.endswith(f".{in_format}")
     ]
+
+    # subset to range of dates defined by min and max:
+    files_cf_datetime = np.array(
+        [Path(f).stem for f in files_cf], dtype="datetime64[D]"
+    )
+    files_cf = list(
+        np.array(files_cf)[
+            (files_cf_datetime >= date_min) & (files_cf_datetime <= date_max)
+        ]
+    )
+
+    files_pf_datetime = np.array(
+        [Path(f).stem for f in files_pf], dtype="datetime64[D]"
+    )
+    files_pf = list(
+        np.array(files_pf)[
+            (files_pf_datetime >= date_min) & (files_pf_datetime <= date_max)
+        ]
+    )
+
     assert (np.sort(files_cf) == np.sort(files_pf)).all()
 
     # extract all init_time steps:
@@ -818,6 +858,8 @@ def do_preprocessing(
             reforecast_vars=reforecast_vars,
             used_vars=used_vars,
             in_format=in_format,
+            date_min=date_min,
+            date_max=date_max,
             target_grid=target_grid,
             second_input_dir=s_dir,
         )
@@ -840,6 +882,8 @@ def main(snakemake) -> None:
         target_grid_name=params[f"{snakemake.rule}.target_grid"],
         lead_time_days_low=params["lead_time_days_low"],
         lead_time_days_high=params["lead_time_days_high"],
+        reforecasts_date_low=params["reforecasts_date_low"],
+        reforecasts_date_high=params["reforecasts_date_high"],
         in_format=params["preprocess_in_format"],
         variables=snakemake.config["variables"],
         dir_reforecasts_raw=snakemake.config["paths"]["dir_ReforecastsRaw"],

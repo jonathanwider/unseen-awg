@@ -110,20 +110,46 @@ rule all:
             sigma=2.5,
             blocksize=5,
         ),
-        tuned_wg=expand(
+        tuned_wg_constant_sigma=expand(
             os.path.join(
                 config["paths"]["dir_wgs"],
                 "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-                    "{seed}_{n_analogs}_{forecast_lead_time_days}_optuna_study.pkl",
-                ),
-                merge_ds_type=DS_TYPE,
-                hash_combine_circulation=get_params_hash(
+                "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{n_days_min}_{lt_max}_optuna_study.pkl",
+            ),
+            merge_ds_type=DS_TYPE,
+            hash_combine_circulation=get_params_hash(
                 f"preprocess_circulation_{DS_TYPE}"
             ),
             hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
             hash_wg=get_params_hash("weather_generator"),
             seed=0,
             n_analogs=80,
-            forecast_lead_time_days=[3, 4],
+            forecast_lead_time_days=[3, 4, 7],
+            probability_model_type="NormalProbabilityNotLargerThanFixedDate",
+            lead_time_probability_model_days=None,
+            blocksize=[1, 2, 3],
+            n_days_min=None,
+            lt_max=None
+        ),
+        tuned_wg_clim_sigma=expand(
+            os.path.join(
+                config["paths"]["dir_wgs"],
+                "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
+                "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model_type}_{lead_time_probability_model_days}_{n_days_min}_{lt_max}_optuna_study.pkl",
+            ),
+            merge_ds_type=DS_TYPE,
+            hash_combine_circulation=get_params_hash(
+                f"preprocess_circulation_{DS_TYPE}"
+            ),
+            hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
+            hash_wg=get_params_hash("weather_generator"),
+            seed=0,
+            n_analogs=80,
+            forecast_lead_time_days=4,
+            probability_model_type="NormalProbabilitySeasonalityNotLargerThanFixedDate",
+            lead_time_probability_model_days=[2, 3, 4, 5],
+            blocksize=1,
+            n_days_min=None,
+            lt_max=None
         ),
         impact_data_for_analysis=IMPACT_VARIABLES_WG,

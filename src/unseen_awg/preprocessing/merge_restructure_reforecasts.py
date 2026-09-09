@@ -6,8 +6,8 @@ import yaml
 from icecream import ic
 from tqdm.auto import tqdm
 
-from unseen_awg.preprocessing.compute_climatology import interpolate_then_rolling_mean
 from unseen_awg.snakemake_utils import snakemake_handler
+from unseen_awg.utils import get_area_weights
 
 
 def groups_counts_init_time(
@@ -205,115 +205,11 @@ def to_valid_time_sample(ds: xr.Dataset) -> xr.Dataset:
     return res
 
 
-def get_mu_sigma(
-    da: xr.DataArray, lead_time: np.timedelta64
-) -> tuple[xr.DataArray, xr.DataArray]:
-    """
-    Calculate mean and standard deviation of reforecast dataset
-    from data at a given lead time.
-
-    Parameters
-    ----------
-    da : xr.DataArray
-        Data array with ensemble_member dimension.
-    lead_time : np.timedelta64
-        Lead time for which to calculate statistics.
-
-    Returns
-    -------
-    tuple[xr.DataArray, xr.DataArray]
-        Mean and standard deviation values.
-    """
-    sigma = np.sqrt(
-        da.sel(lead_time=lead_time)
-        .std(dim="ensemble_member", ddof=1)  # use adjusted formula
-        .mean(("latitude", "longitude", "init_time"))
-        .compute()
-    )
-    mu = da.mean().compute()
-    return mu, sigma
-
-
-def store_mu_sigma(
-    mu: dict[str, xr.DataArray],
-    sigma_mean: dict[str, xr.DataArray],
-    sigma_climatology: dict[str, xr.DataArray],
-    out_path: str,
-    lead_time: np.timedelta64,
-) -> None:
-    """
-    Store mean and standard deviation values to NetCDF file.
-
-    Parameters
-    ----------
-    mu : dict[str, xr.DataArray]
-        Dictionary of mean values for each variable.
-    sigma_mean : dict[str, xr.DataArray]
-        Dictionary of mean standard deviation values for each variable.
-    sigma_climatology : dict[str, xr.DataArray]
-        Dictionary of standard deviation climatology values for each variable.
-    out_path : str
-        Output file path.
-    lead_time : np.timedelta64
-        Lead time for which statistics were calculated.
-    """
-    ds = xr.Dataset(coords={"lead_time": lead_time})
-
-    for k, v in mu.items():
-        ds[f"mu_{k}"] = v
-
-    for k, v in sigma_mean.items():
-        ds[f"sigma_{k}"] = v
-
-    for k, v in sigma_climatology.items():
-        ds[f"sigma_climatology_{k}"] = v
-    ds.to_netcdf(out_path)
-
-
-def get_sigma_climatology(
-    da: xr.DataArray, lead_time: np.timedelta64, half_window_size: int = 45
-) -> xr.DataArray:
-    """
-    Calculate climatological standard deviation for a given lead time.
-
-    Parameters
-    ----------
-    da : xr.DataArray
-        Data array with ensemble_member dimension.
-    lead_time : np.timedelta64
-        Lead time for which to calculate standard deviation climatology.
-    half_window_size : int, optional
-        Half window size for climatology calculation, by default 45.
-
-    Returns
-    -------
-    xr.DataArray
-        Climatological standard deviation data.
-    """
-    sigma = np.sqrt(
-        da.sel(lead_time=lead_time)
-        .std(dim="ensemble_member", ddof=1)
-        .mean(("latitude", "longitude"))
-        .compute()
-    ).rename({"init_time": "time"})
-
-    # Adjust time coordinate to valid_time
-    sigma["time"] = sigma["time"] + lead_time
-
-    return interpolate_then_rolling_mean(
-        data=sigma.groupby("time.dayofyear").mean(),
-        half_window_size=half_window_size,
-        interp_method="linear",
-    )
-
-
 def merge_restructure_reforecasts(
     dt_used_in_sim: list[int],
-    dt_mean_variance: int,
     path_input: str,
     path_output: str,
-    path_output_mu_sigma: str,
-    standardization: str | None = None,
+    use_area_weighting: bool = True,
 ) -> None:
     """
     Merge and restructure reforecast data into valid_time/sample format with
@@ -322,37 +218,27 @@ def merge_restructure_reforecasts(
     This function takes reforecast data in (init_time, lead_time) format and
     restructures it into (valid_time, sample) dimensions that we introduce to keep
     the weather generator's similarity computations memory and compute efficient.
-    It optionally applies standardization using mean and standard deviation statistics
-    computed over the ensemble members. The function also prepares data for weather
-    generators that compute similarities over more than one timestep by introducing a
-    `lag` dimension.
+    The function also prepares data for weather generators that compute similarities
+    over more than one timestep by introducing a `lag` dimension.
 
     Parameters
     ----------
     dt_used_in_sim : list[int]
         List of time lags (in days) to be used in similarity calculations.
-    dt_mean_variance : int
-        Lead time (in days) used for computing mean and standard deviation statistics.
     path_input : str
         Path to the input Zarr store containing reforecast data.
     path_output : str
         Path where the restructured dataset will be saved as NetCDF.
-    path_output_mu_sigma : str
-        Path where the mean and standard deviation statistics will be saved.
-    standardization : str | None, optional
-        Standardization method to apply. Options are:
-        - "constant": Standardize using same mean and standard deviation everywhere.
-        - "no_standardization": No standardization applied.
-        - None: No standardization, all stats set to NaN.
-        Default is None.
+    use_area_weighting : bool, optional
+        Whether area weighting is to be used in the similarity computation, implement
+        because rescaling of dataset is more efficient. By default True.
 
     Raises
     ------
     ValueError
-        If the difference between lags in `dt_used_in_sim` exceeds the length of the
-        `lead_time` dimension in the input dataset, or if 0 is
-        not included in `dt_used_in_sim`.
+        If 0 is not included in `dt_used_in_sim`.
     """
+
     a_dt_used_in_sim = np.array(dt_used_in_sim)
     # Load data
     ds = xr.open_zarr(path_input, decode_timedelta=True)
@@ -383,68 +269,9 @@ def merge_restructure_reforecasts(
         ds.lead_time,
     ).all(), "Invalid setup. Would require accessing lead_times that are not available."
 
-    # Initialize statistics dictionaries
-    mu = {}
-    sigma_mean = {}
-    sigma_clim = {}
-
-    # Calculate statistics based on standardization method
-    lt = (dt_mean_variance * np.timedelta64(1, "D")).astype("timedelta64[ns]")
-    assert lt in ds.lead_time, (
-        f"Chosen value for dt_mean_variance ({dt_mean_variance}d) is not in dataset."
-    )
-
-    ic("Store mu sigma")
-
-    if standardization is None:
-        # No standardization - set all to NaN
-        for var in ds.data_vars:
-            mu[var], sigma_mean[var] = xr.DataArray(np.nan), xr.DataArray(np.nan)
-            sigma_clim[var] = xr.DataArray(np.nan)
-        store_mu_sigma(
-            mu=mu,
-            sigma_mean=sigma_mean,
-            sigma_climatology=sigma_clim,
-            out_path=path_output_mu_sigma,
-            lead_time=lt,
-        )
-
-        # Restructure data
-        ds = ds.assign_coords(valid_time=ds.init_time + ds.lead_time)
-        ds_res = to_valid_time_sample((ds.sel(lead_time=sel_lead_times)).compute())
-    else:
-        # Standardization enabled - calculate statistics
-        for var in ds.data_vars:
-            mu[var], sigma_mean[var] = get_mu_sigma(
-                ds[var],
-                lead_time=lt,
-            )
-            sigma_clim[var] = get_sigma_climatology(ds[var], lead_time=lt)
-
-        # Store statistics
-        store_mu_sigma(
-            mu=mu,
-            sigma_mean=sigma_mean,
-            sigma_climatology=sigma_clim,
-            out_path=path_output_mu_sigma,
-            lead_time=lt,
-        )
-
-        # Restructure data with standardization
-        ds = ds.assign_coords(valid_time=ds.init_time + ds.lead_time)
-
-        if standardization == "constant":
-            ds_res = to_valid_time_sample(
-                ((ds.sel(lead_time=sel_lead_times) - mu) / sigma_mean).compute()
-            )
-        elif standardization == "no_standardization":
-            ds_res = to_valid_time_sample(ds.sel(lead_time=sel_lead_times).compute())
-        elif standardization == "climatology":
-            raise NotImplementedError(
-                "Climatological standardization not implemented yet."
-            )
-        else:
-            raise ValueError("Invalid standardization argument.")
+    # Restructure data
+    ds = ds.assign_coords(valid_time=ds.init_time + ds.lead_time)
+    ds_res = to_valid_time_sample((ds.sel(lead_time=sel_lead_times)).compute())
 
     # Calculate lead time and init_time
     lead_time = ds_res.valid_time - ds_res.init_time
@@ -513,6 +340,14 @@ def merge_restructure_reforecasts(
                         .data[m, ...]
                     )
             ds_res[var] = stacked_da
+            # if we want to use area-weighting in the similarity computation,
+            # a cheaper way to do this is to scale the input datasets to the similarity
+            # measure.
+            if use_area_weighting:
+                sqrt_area_weights = np.sqrt(
+                    get_area_weights(ds=ds_res, normalization="mean-one")
+                )
+                ds_res[var] = sqrt_area_weights * ds_res[var]
 
     # Save final result
     ds_res.to_netcdf(path_output)
@@ -530,11 +365,9 @@ def main(snakemake: Any) -> None:
         )
     merge_restructure_reforecasts(
         dt_used_in_sim=all_params["merge_restructure_ds.dt_used_in_sim"],
-        dt_mean_variance=all_params["merge_restructure_ds.dt_mean_variance"],
-        standardization=all_params["merge_restructure_ds.standardization"],
+        use_area_weighting=all_params["merge_restructure_ds.use_area_weighting"],
         path_input=snakemake.input.path_zarr,
         path_output=snakemake.output.nc_file,
-        path_output_mu_sigma=snakemake.output.nc_mu_sigma,
     )
 
 

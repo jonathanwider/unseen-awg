@@ -4,6 +4,7 @@ from typing import Any
 import numpy as np
 import xarray as xr
 from numpy.typing import NDArray
+from scipy.stats import entropy
 
 
 class ProbabilityModel(ABC):
@@ -28,7 +29,6 @@ class ProbabilityModel(ABC):
         **kwargs : Any
             Keyword arguments for model initialization.
         """
-        pass
 
     @abstractmethod
     def unnormalized_log_probability(
@@ -54,7 +54,6 @@ class ProbabilityModel(ABC):
         NDArray
             Unnormalized log probabilities for each candidate.
         """
-        pass
 
     def sample(
         self,
@@ -95,8 +94,21 @@ class ProbabilityModel(ABC):
             unnormalized_logp=unnormalized_logp, rng=rng, size=size
         )
 
+    def get_entropy(
+        self,
+        coords_s_next: xr.Dataset,
+        coords_candidates: xr.Dataset,
+        similarities: NDArray,
+    ) -> np.float64:
+        logits = self.unnormalized_log_probability(
+            similarities=similarities,
+            coords_s_next=coords_s_next,
+            coords_candidates=coords_candidates,
+        )
+        return entropy(np.exp(logits - logits.max()))
 
-class NormalProbabilityModel(ProbabilityModel):
+
+class NormalProbability(ProbabilityModel):
     """
     Probability model assuming probabilities follow a normal distribution.
 
@@ -148,7 +160,7 @@ class NormalProbabilityModel(ProbabilityModel):
         return similarities / (2 * self.sigma**2)
 
 
-class UniformProbabilityModel(ProbabilityModel):
+class UniformProbability(ProbabilityModel):
     """
     Probability model that assigns equal probability to all candidates.
 
@@ -162,7 +174,6 @@ class UniformProbabilityModel(ProbabilityModel):
 
         No parameters are required, as all candidates are treated equally.
         """
-        pass
 
     def unnormalized_log_probability(
         self,
@@ -193,7 +204,7 @@ class UniformProbabilityModel(ProbabilityModel):
         return similarities * 0 + 1
 
 
-class NormalProbabilityModelSeasonality(ProbabilityModel):
+class NormalProbabilitySeasonality(ProbabilityModel):
     """
     Probability model that incorporates seasonal variability in standard deviation.
 
@@ -201,26 +212,24 @@ class NormalProbabilityModelSeasonality(ProbabilityModel):
     with the day of the year, reflecting changes in the atmosphere over the year.
     """
 
-    def __init__(
-        self, sigma_amplitude: float, normalized_sigma_climatology: xr.DataArray
-    ):
+    def __init__(self, sigma: float, sigma_climatology: xr.DataArray):
         """
         Initialize the Seasonally Variable Probability Model.
 
         Parameters
         ----------
-        sigma_amplitude : float
+        sigma : float
             Amplitude factor for the climatological sigma.
-        normalized_sigma_climatology : xr.DataArray
-            Normalized sigma values for each day of the year.
+        sigma_climatology : xr.DataArray
+            Sigma values for each day of the year.
 
         Notes
         -----
         Sigma is split into amplitude and a normalized climatology to allow rescaling.
         """
-        assert (normalized_sigma_climatology > 0).all()
-        self.sigma_climatology = normalized_sigma_climatology
-        self.sigma_amplitude = sigma_amplitude
+        assert (sigma_climatology > 0).all()
+        self.sigma_climatology = sigma_climatology
+        self.sigma = sigma
 
     def unnormalized_log_probability(
         self,
@@ -251,7 +260,7 @@ class NormalProbabilityModelSeasonality(ProbabilityModel):
                 self.sigma_climatology.sel(
                     dayofyear=coords_s_next.valid_time.dt.dayofyear
                 ).data.item()
-                * self.sigma_amplitude
+                * self.sigma
             )
             ** 2
         )
@@ -452,6 +461,266 @@ class NormalProbabilityNotLargerThanFixedDate(ProbabilityModel):
         )
 
         res = similarities / (2 * self.sigma**2)
+        res[mask] = -np.inf
+        return res
+
+
+class NormalProbabilitySeasonalityNotLargerThanFixedDate(ProbabilityModel):
+    """
+    Combines seasonality in sigma with forecast-like condition of not using states
+    past a certain date and forbids resampling states whose valid times are too close to
+    each other.
+    """
+
+    def __init__(
+        self, sigma: float, sigma_climatology: xr.DataArray, date_max: np.datetime64
+    ):
+        """
+        Initialize the Seasonally Variable Probability Model.
+
+        Parameters
+        ----------
+        sigma : float
+            Amplitude factor for the climatological sigma.
+        sigma_climatology : xr.DataArray
+            Sigma values for each day of the year.
+        date_max : np.datetime64
+            Maximum allowed date for candidate states.
+
+        Notes
+        -----
+        Sigma is split into amplitude and a normalized climatology to allow rescaling.
+        """
+        assert (sigma_climatology > 0).all()
+        self.sigma_climatology = sigma_climatology
+        self.sigma = sigma
+        self.date_max = date_max
+
+    def unnormalized_log_probability(
+        self,
+        similarities: NDArray,
+        coords_s_next: xr.Dataset,
+        coords_candidates: xr.Dataset,
+    ) -> NDArray:
+        """
+        Compute unnormalized log probabilities with seasonal sigma adjustment.
+
+        Parameters
+        ----------
+        similarities : NDArray
+            Similarity values for candidate states.
+        coords_s_next : xr.Dataset
+            Coordinates of the true next state, ignored for this model.
+        coords_candidates : xr.Dataset
+            Coordinates of candidate states, ignored for this model.
+
+        Returns
+        -------
+        NDArray
+            Unnormalized log probabilities for each candidate.
+        """
+        mask = coords_candidates.valid_time > self.date_max
+        assert (~mask).any(), (
+            f"No candidate found with valid time <= self.date_max = {self.date_max}."
+            + " Consider using a more recent starting point."
+        )
+
+        res = similarities / (
+            2
+            * (
+                self.sigma_climatology.sel(
+                    dayofyear=coords_s_next.valid_time.dt.dayofyear
+                ).data.item()
+                * self.sigma
+            )
+            ** 2
+        )
+        res[mask] = -np.inf
+        return res
+
+
+class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays(
+    ProbabilityModel
+):
+    """
+    Combines seasonality in sigma with forecast-like condition of not using states
+    past a certain date.
+    """
+
+    def __init__(
+        self,
+        sigma: float,
+        sigma_climatology: xr.DataArray,
+        date_max: np.datetime64,
+        n_days_min: int,
+    ):
+        """
+        Initialize the Seasonally Variable Probability Model.
+
+        Parameters
+        ----------
+        sigma : float
+            Amplitude factor for the climatological sigma.
+        sigma_climatology : xr.DataArray
+            Sigma values for each day of the year.
+        date_max : np.datetime64
+            Maximum allowed date for candidate states.
+        n_days_min : int
+            Minimum number of days required between candidate and next state.
+
+        Notes
+        -----
+        Sigma is split into amplitude and a normalized climatology to allow rescaling.
+        """
+        assert (sigma_climatology > 0).all()
+        self.sigma_climatology = sigma_climatology
+        self.sigma = sigma
+        self.date_max = date_max
+        self.n_days_min = n_days_min
+
+    def unnormalized_log_probability(
+        self,
+        similarities: NDArray,
+        coords_s_next: xr.Dataset,
+        coords_candidates: xr.Dataset,
+    ) -> NDArray:
+        """
+        Compute unnormalized log probabilities with seasonal sigma adjustment.
+
+        Parameters
+        ----------
+        similarities : NDArray
+            Similarity values for candidate states.
+        coords_s_next : xr.Dataset
+            Coordinates of the true next state, ignored for this model.
+        coords_candidates : xr.Dataset
+            Coordinates of candidate states, ignored for this model.
+
+        Returns
+        -------
+        NDArray
+            Unnormalized log probabilities for each candidate.
+        """
+        mask_fc = coords_candidates.valid_time > self.date_max
+
+        mask_dist = abs(
+            coords_s_next.valid_time - coords_candidates.valid_time
+        ) < self.n_days_min * np.timedelta64(1, "D")
+
+        mask = np.logical_or(mask_fc, mask_dist)
+
+        assert (~mask).any(), (
+            f"No candidate found with valid time <= self.date_max = {self.date_max}."
+            + " Consider using a more recent starting point."
+        )
+
+        res = similarities / (
+            2
+            * (
+                self.sigma_climatology.sel(
+                    dayofyear=coords_s_next.valid_time.dt.dayofyear
+                ).data.item()
+                * self.sigma
+            )
+            ** 2
+        )
+        res[mask] = -np.inf
+        return res
+
+
+class NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt(
+    ProbabilityModel
+):
+    """
+    Combines seasonality in sigma with forecast-like condition of not using states
+    past a certain date.
+    """
+
+    def __init__(
+        self,
+        sigma: float,
+        sigma_climatology: xr.DataArray,
+        date_max: np.datetime64,
+        n_days_min: int,
+        lt_max: np.timedelta64,
+    ):
+        """
+        Initialize the Seasonally Variable Probability Model.
+
+        Parameters
+        ----------
+        sigma : float
+            Amplitude factor for the climatological sigma.
+        sigma_climatology : xr.DataArray
+            Sigma values for each day of the year.
+        date_max : np.datetime64
+            Maximum allowed date for candidate states.
+        n_days_min : int
+            Minimum number of days required between candidate and next state.
+        lt_max : np.timedelta64
+            Maximal lead time allowed for candidates.
+
+        Notes
+        -----
+        Sigma is split into amplitude and a normalized climatology to allow rescaling.
+        """
+        assert (sigma_climatology > 0).all()
+        self.sigma_climatology = sigma_climatology
+        self.sigma = sigma
+        self.date_max = date_max
+        self.n_days_min = n_days_min
+        self.lt_max = lt_max
+
+    def unnormalized_log_probability(
+        self,
+        similarities: NDArray,
+        coords_s_next: xr.Dataset,
+        coords_candidates: xr.Dataset,
+    ) -> NDArray:
+        """
+        Compute unnormalized log probabilities with seasonal sigma adjustment.
+
+        Parameters
+        ----------
+        similarities : NDArray
+            Similarity values for candidate states.
+        coords_s_next : xr.Dataset
+            Coordinates of the true next state, ignored for this model.
+        coords_candidates : xr.Dataset
+            Coordinates of candidate states, ignored for this model.
+
+        Returns
+        -------
+        NDArray
+            Unnormalized log probabilities for each candidate.
+        """
+        mask_fc = coords_candidates.valid_time > self.date_max
+
+        mask_dist = abs(
+            coords_s_next.valid_time - coords_candidates.valid_time
+        ) < self.n_days_min * np.timedelta64(1, "D")
+
+        mask_lts = (
+            coords_candidates.valid_time - coords_candidates.init_time <= self.lt_max
+        )
+
+        mask = np.logical_or.reduce((mask_fc, mask_dist, mask_lts))
+
+        assert (~mask).any(), (
+            f"No candidate found with valid time <= self.date_max = {self.date_max}."
+            + " Consider using a more recent starting point."
+        )
+
+        res = similarities / (
+            2
+            * (
+                self.sigma_climatology.sel(
+                    dayofyear=coords_s_next.valid_time.dt.dayofyear
+                ).data.item()
+                * self.sigma
+            )
+            ** 2
+        )
         res[mask] = -np.inf
         return res
 
