@@ -47,7 +47,7 @@ rule preprocess_impact_variables_reforecasts:
             "preprocess_impact_variables_reforecasts"
         ),
     resources:
-        runtime=2880,  # 2 days in minutes
+        runtime=5760,  # 4 days in minutes
         mem_mb_per_cpu=GB_TO_MB * 64,
         cpus_per_task=1,
     conda:
@@ -230,7 +230,7 @@ rule to_year_dayofyear_format:
             )
         ),
     resources:
-        runtime=120,  # 2 h in minutes
+        runtime=300,
         mem_mb_per_cpu=GB_TO_MB * 1,
         cpus_per_task=1,
     conda:

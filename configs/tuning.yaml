@@ -15,7 +15,7 @@ probability_models:
 
   # Reforecasts only: the profile needs an ensemble, and the lead time
   # restriction assumes one.
-  simulation_like:
+  saturated_spread:
     sigma:
       kind: dayofyear
       profile:
@@ -24,6 +24,72 @@ probability_models:
         kind: saturated_ensemble_spread
         lead_time_days_min: 30
         half_window_size: 10
+    constraints:
+      # Holds out the verification period only, so later years stay available.
+      - kind: exclude_forecast_window
+        extra_days: 5
+      - kind: assure_more_than_n_days_distance
+        n_days: 5
+      - kind: not_larger_than_max_lead_time
+        lt_max_days: 14
+
+  saturated_spread_all_lts:
+    sigma:
+      kind: dayofyear
+      profile:
+        # Spread at long lead times, where the members have diverged, so it
+        # measures the variability of the atmosphere, not forecast uncertainty.
+        kind: saturated_ensemble_spread
+        lead_time_days_min: 30
+        half_window_size: 10
+    constraints:
+      # Holds out the verification period only, so later years stay available.
+      - kind: exclude_forecast_window
+        extra_days: 5
+      - kind: assure_more_than_n_days_distance
+        n_days: 5
+
+  saturated_spread_all_lts_allow_true:
+    sigma:
+      kind: dayofyear
+      profile:
+        # Spread at long lead times, where the members have diverged, so it
+        # measures the variability of the atmosphere, not forecast uncertainty.
+        kind: saturated_ensemble_spread
+        lead_time_days_min: 30
+        half_window_size: 10
+    constraints:
+      # Holds out the verification period only, so later years stay available.
+      - kind: exclude_forecast_window
+        extra_days: 5
+
+  sigma_doy_lt_3_day:
+    sigma:
+      kind: dayofyear
+      profile:
+        # Spread at long lead times, where the members have diverged, so it
+        # measures the variability of the atmosphere, not forecast uncertainty.
+        kind: ensemble_spread_at_lead_time
+        lead_time_days: 3
+        half_window_size: 30
+    constraints:
+      # Holds out the verification period only, so later years stay available.
+      - kind: exclude_forecast_window
+        extra_days: 5
+      - kind: assure_more_than_n_days_distance
+        n_days: 5
+      - kind: not_larger_than_max_lead_time
+        lt_max_days: 14
+
+  sigma_doy_lt_5_day:
+    sigma:
+      kind: dayofyear
+      profile:
+        # Spread at long lead times, where the members have diverged, so it
+        # measures the variability of the atmosphere, not forecast uncertainty.
+        kind: ensemble_spread_at_lead_time
+        lead_time_days: 5
+        half_window_size: 30
     constraints:
       # Holds out the verification period only, so later years stay available.
       - kind: exclude_forecast_window

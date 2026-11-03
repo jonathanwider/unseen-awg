@@ -1,5 +1,4 @@
 import datetime  # noqa: I001
-import os
 from typing import Any, Literal
 import dask.array
 import metpy.calc as mpcalc
@@ -19,13 +18,13 @@ from unseen_awg.grids import (
 )
 from pathlib import Path
 from unseen_awg.utils import grids_are_identical_subset
-
+from cfgrib.dataset import open_fileindex
 from unseen_awg.snakemake_utils import snakemake_handler
+import cfgrib
 
 
 def process_save_analogs_single(
-    file: str,
-    input_dir: str,
+    file: Path,
     zarr_path: str,
     slice_sel_lead_times: slice,
     indices: xr.DataArray,
@@ -33,17 +32,14 @@ def process_save_analogs_single(
     reforecast_vars: dict[str, Any],
     used_vars: list[str],
     target_grid: xr.Dataset,
-    second_input_dir: str | None = None,
 ) -> None:
     """
-    Process and save reforecast data of a single file
+    Process and save reforecast data of a single file.
 
     Parameters
     ----------
-    file : str
-        Name of the input file to process.
-    input_dir : str
-        Directory containing input files.
+    file : Path
+        Path to the input file to process.
     zarr_path : str
         Path to the output Zarr store.
     slice_sel_lead_times : slice
@@ -58,21 +54,15 @@ def process_save_analogs_single(
         List of variables to process.
     target_grid : xr.Dataset
         Target grid for regridding.
-    second_input_dir : str or None, optional
-        While some reforecast variables are instantaneous, others are accumulations.
-        Downloads were split into parts because for the accumulated variables aren't
-        defined at t=0. The secondary input directory contains a file with the same name
-        as the one in the primary directory and with data of valid variables at t=0.
 
     """
     ds = preprocess_analogs_single(
-        os.path.join(input_dir, file),
+        file=file,
         slice_sel_lead_times=slice_sel_lead_times,
         slice_ensemble_member=slice_ensemble_member,
         reforecast_vars=reforecast_vars,
         used_vars=used_vars,
         target_grid=target_grid,
-        second_input_dir=second_input_dir,
     )
     idcs = indices.sel(init_time=ds.init_time).data
     for i, idx in enumerate(idcs):
@@ -87,26 +77,22 @@ def process_save_analogs_single(
 
 
 def preprocess_analogs(
-    input_dir: str,
+    files: list[Path],
     zarr_path: str,
     slice_sel_lead_times: slice,
     indices: xr.DataArray,
     slice_ensemble_member: slice,
     reforecast_vars: dict[str, Any],
     used_vars: list[str],
-    in_format: str,
-    date_min: np.datetime64,
-    date_max: np.datetime64,
     target_grid: xr.Dataset,
-    second_input_dir: str | None = None,
 ) -> None:
     """
     Preprocess reforecast datasets and save to a Zarr store.
 
     Parameters
     ----------
-    input_dir : str
-        Directory containing input files.
+    files : list[Path]
+        Paths to files to be preprocessed.
     zarr_path : str
         Path to the output Zarr store.
     slice_sel_lead_times : slice
@@ -119,28 +105,13 @@ def preprocess_analogs(
         Dictionary of reforecast variable configurations.
     used_vars : list[str]
         List of variables to process.
-    date_min : np.datetime64
-        Minimum date of included reforecast.
-    date_max : np.datetime64
-        Maximum date of included reforecast.
-    in_format : str
-        Input file format (e.g., 'grib').
     target_grid : xr.Dataset
         Target grid for regridding.
-    second_input_dir : str or None, optional
-        Secondary input directory for additional files, by default None.
     """
-    files = [file for file in os.listdir(input_dir) if file.endswith(f".{in_format}")]
 
-    files_datetime = np.array([Path(f).stem for f in files], dtype="datetime64[D]")
-    files = list(
-        np.array(files)[(files_datetime >= date_min) & (files_datetime <= date_max)]
-    )
-
-    for file in tqdm(files, desc=f"Process files in {input_dir}"):
+    for file in tqdm(files, desc="Process files"):
         process_save_analogs_single(
             file,
-            input_dir=input_dir,
             zarr_path=zarr_path,
             slice_sel_lead_times=slice_sel_lead_times,
             indices=indices,
@@ -148,7 +119,6 @@ def preprocess_analogs(
             reforecast_vars=reforecast_vars,
             used_vars=used_vars,
             target_grid=target_grid,
-            second_input_dir=second_input_dir,
         )
 
 
@@ -302,22 +272,90 @@ def only_keep_days_with_all_timesteps(da: xr.DataArray) -> xr.DataArray:
     return da.where(counts == 4, drop=True)
 
 
+def open_member(path: Path) -> xr.Dataset:
+    """Open one GRIB file and ensure `number` is a dimension.
+    Use cfgrib to read files that combined multiple step types. This e.g.
+    includes min/max that aren't defined at step zero.
+
+    Parameters
+    ----------
+    path : Path
+        Path to file to be opened.
+
+    Returns
+    -------
+    xr.Dataset
+        Resulting xarray Dataset.
+    """
+    # open in two steps because we merge variables defined at every step with
+    # "min/max variables" that are only valid after step zero.
+    step_types = open_fileindex(cfgrib.FileStream(path))["stepType"]
+
+    ds = xr.merge(
+        [
+            xr.open_dataset(
+                path,
+                engine="cfgrib",
+                backend_kwargs={"filter_by_keys": {"stepType": st}},
+            )
+            for st in step_types
+        ],
+        join="outer",
+        combine_attrs="drop_conflicts",
+        compat="override",
+    )
+    ds = clean_grib_scalar_coords(ds, keep=("number", "time"))
+
+    # Control forecast: `number` is a scalar coord -> promote to dim
+    if "number" not in ds.dims:
+        ds = ds.expand_dims("number")
+    return ds
+
+
+def clean_grib_scalar_coords(
+    ds: xr.Dataset, keep: tuple[str] = ("number", "time")
+) -> xr.Dataset:
+    """Drop scalar coordinates that aren't explicitly preserved.
+
+    Parameters
+    ----------
+    ds : xr.Dataset
+        Dataset to be processed
+    keep : tuple[str], optional
+        Scalar dimensions to keep in the resulting file, by default ("number", "time")
+
+    Returns
+    -------
+    xr.Dataset
+        Dataset with dropped scalar coordinates.
+    """
+    drop = []
+    for name in ds.coords:
+        if name in keep:
+            continue
+
+        if ds[name].dims == ():
+            drop.append(name)
+    if drop:
+        ds = ds.drop_vars(drop)
+    return ds
+
+
 def preprocess_analogs_single(
-    file: str,
+    file: Path,
     slice_sel_lead_times: slice,
     slice_ensemble_member: slice,
     reforecast_vars: dict[str, Any],
     used_vars: list[str],
     target_grid: xr.DataArray,
-    second_input_dir: str | None = None,
 ) -> xr.Dataset:
     """
     Preprocess a single reforecast file.
 
     Parameters
     ----------
-    file : str
-        Name of the input file to process.
+    file : Path
+        Path to a reforecast file.
     slice_sel_lead_times : slice
         Slice defining the range of lead times to include.
     slice_ensemble_member : slice
@@ -328,19 +366,12 @@ def preprocess_analogs_single(
         List of variables to include.
     target_grid : xr.DataArray
         Target grid for regridding.
-    second_input_dir : str or None
-        Secondary input directory for additional files, or None. Defaults to None.
 
     Returns
     -------
     xr.Dataset
         Preprocessed dataset with selected lead times.
     """
-    secondary_file = (
-        None
-        if second_input_dir is None
-        else os.path.join(second_input_dir, os.path.basename(file))
-    )
 
     used_reforecast_vars = {k: v for k, v in reforecast_vars.items() if k in used_vars}
     reductions = {
@@ -352,12 +383,7 @@ def preprocess_analogs_single(
         v["reforecasts"]["var_name"]: v["regridding_type"]
         for v in used_reforecast_vars.values()
     }
-    ds = xr.open_dataset(file, decode_timedelta=True)
-
-    if secondary_file is not None:
-        secondary_ds = xr.open_dataset(secondary_file, decode_timedelta=True)
-        ds = xr.concat((secondary_ds, ds), dim="step")
-    ds = ds.drop_vars(["surface", "isobaricInhPa"], errors="ignore")
+    ds = open_member(path=file)
 
     cf_cell_methods = {
         v["reforecasts"]["var_name"]: v["cf_cell_methods"]
@@ -642,10 +668,9 @@ def do_preprocessing(
     Notes
     -----
     This function assumes a particular folder structure in which the reforecasts are
-    saved. We assume that the input directory structure follows a specific format
-    with 'cf' and 'pf'  subdirectories for control and perturbed forecasts respectively.
-    For impact variables, it also handles special files at t=0 that are stored
-    separately.
+    saved: the raw_dataset is assumed to be split into types of variables (circulation
+    and impact variables), each with YYYY-MM-DD subdirectories containing all files
+    retrieved for the reforecasts run at this date.
     """
     slice_sel_lead_times = slice(
         lead_time_days_low * np.timedelta64(1, "D").astype("timedelta64[ns]"),
@@ -655,72 +680,55 @@ def do_preprocessing(
     date_min = np.datetime64(reforecasts_date_low, "ns")
     date_max = np.datetime64(reforecasts_date_high, "ns")
 
-    input_dir = os.path.join(
-        dir_reforecasts_raw,
-        var_type,
-    )
-
-    if var_type == "circulation":
-        step_zero_dir = None
-    elif var_type == "impact_variables":
-        step_zero_dir = os.path.join(dir_reforecasts_raw, "impact_variables_step_0")
-    else:
+    if var_type not in ["circulation", "impact_variables"]:
         raise NotImplementedError(f"Invalid value for var_type: {var_type}")
+
+    input_dir = Path(dir_reforecasts_raw) / var_type
 
     reforecast_vars = variables
 
-    # check that both cf and pf directories contain the same files
-    files_cf = [
-        file
-        for file in os.listdir(os.path.join(input_dir, "cf"))
-        if file.endswith(f".{in_format}")
-    ]
-    files_pf = [
-        file
-        for file in os.listdir(os.path.join(input_dir, "pf"))
-        if file.endswith(f".{in_format}")
-    ]
+    files = {}
+    files["cf"] = sorted(input_dir.glob(f"*/cf_*.{in_format}"))
+    files["pf"] = sorted(input_dir.glob(f"*/pf_*.{in_format}"))
 
     # subset to range of dates defined by min and max:
     files_cf_datetime = np.array(
-        [Path(f).stem for f in files_cf], dtype="datetime64[D]"
+        [f.parent.name for f in files["cf"]], dtype="datetime64[D]"
     )
-    files_cf = list(
-        np.array(files_cf)[
-            (files_cf_datetime >= date_min) & (files_cf_datetime <= date_max)
-        ]
-    )
+
+    mask_cf = (files_cf_datetime >= date_min) & (files_cf_datetime <= date_max)
+    files["cf"] = list(np.array(files["cf"])[mask_cf])
 
     files_pf_datetime = np.array(
-        [Path(f).stem for f in files_pf], dtype="datetime64[D]"
+        [f.parent.name for f in files["pf"]], dtype="datetime64[D]"
     )
-    files_pf = list(
-        np.array(files_pf)[
-            (files_pf_datetime >= date_min) & (files_pf_datetime <= date_max)
-        ]
-    )
+    mask_pf = (files_pf_datetime >= date_min) & (files_pf_datetime <= date_max)
+    files["pf"] = list(np.array(files["pf"])[mask_pf])
 
-    assert (np.sort(files_cf) == np.sort(files_pf)).all()
+    dates_cf, counts_cf = np.unique(files_cf_datetime[mask_cf], return_counts=True)
+    dates_pf, counts_pf = np.unique(files_pf_datetime[mask_pf], return_counts=True)
+
+    if not (
+        np.array_equal(dates_cf, dates_pf) and np.array_equal(counts_cf, counts_pf)
+    ):
+        raise ValueError("cf and pf files do not match per date")
+    if dates_cf.size == 0:
+        raise ValueError(
+            f"No cf/pf files found in {input_dir} between {date_min} and {date_max}"
+        )
 
     # extract all init_time steps:
-    init_times = np.array(
-        [
-            xr.open_dataset(
-                os.path.join(input_dir, "cf", f), decode_timedelta=True
-            ).time.data
-            for f in files_cf
-        ]
-    )
+    init_times = np.array([open_member(f).time.data for f in files["cf"]])
     init_times = np.unique(init_times.flatten())
 
     # create a shared zarr store:
-    path_ds_cf_single = os.path.join(input_dir, "cf", files_cf[0])
-    ds_0_cf = xr.open_dataset(path_ds_cf_single, decode_timedelta=True).rename(
+    ds_0_cf = open_member(files["cf"][0]).rename(
         {"time": "init_time", "step": "lead_time", "number": "ensemble_member"}
     )
-    ds_0_pf = xr.open_dataset(
-        os.path.join(input_dir, "pf", files_cf[0]), decode_timedelta=True
-    ).rename({"time": "init_time", "step": "lead_time", "number": "ensemble_member"})
+
+    ds_0_pf = open_member(files["pf"][0]).rename(
+        {"time": "init_time", "step": "lead_time", "number": "ensemble_member"}
+    )
 
     ds_0_cf = rename_convert_vars_and_units(
         ds_0_cf, reforecast_vars=reforecast_vars, used_vars=used_vars
@@ -772,20 +780,14 @@ def do_preprocessing(
         ),
     }
 
-    if step_zero_dir is not None:
-        s_dir_cf_single = os.path.join(step_zero_dir, "cf")
-    else:
-        s_dir_cf_single = None
-
     # Do this once to be able to set up the lead_time coordinate for the zarr store.
     ds_cf_single = preprocess_analogs_single(
-        file=path_ds_cf_single,
+        file=files["cf"][0],
         slice_sel_lead_times=slice_sel_lead_times,
         slice_ensemble_member=slices_ensemble_member["cf"],
         reforecast_vars=reforecast_vars,
         used_vars=used_vars,
         target_grid=target_grid,
-        second_input_dir=s_dir_cf_single,
     )
     ic(ds_cf_single.dims)
 
@@ -796,9 +798,7 @@ def do_preprocessing(
             "ensemble_member": xr.concat(
                 (ds_0_cf.ensemble_member, ds_0_pf.ensemble_member),
                 dim="ensemble_member",
-            )
-            .drop_vars(["surface", "isobaricInhPa"], errors="ignore")
-            .chunk({"ensemble_member": -1}),
+            ).chunk({"ensemble_member": -1}),
             "init_time": xr.DataArray(
                 init_times, attrs=ds_0_cf.init_time.attrs, dims="init_time"
             ),
@@ -836,7 +836,6 @@ def do_preprocessing(
         the European Centre for Medium-Range Weather Forecasts (ECMWF). Data was
         retrieved from its Operational Archive and is licensed under CC BY 4.0.""",
     }
-
     ds_combined.to_zarr(path_output, compute=False)
 
     # used to look up positions in .zarr store.
@@ -844,24 +843,15 @@ def do_preprocessing(
 
     # preprocess files
     for fc_type in ["cf", "pf"]:
-        in_dir = os.path.join(input_dir, fc_type)
-        if step_zero_dir is not None:
-            s_dir = os.path.join(step_zero_dir, fc_type)
-        else:
-            s_dir = None
         preprocess_analogs(
-            input_dir=in_dir,
+            files=files[fc_type],
             zarr_path=path_output,
             slice_sel_lead_times=slice_sel_lead_times,
             indices=indices,
             slice_ensemble_member=slices_ensemble_member[fc_type],
             reforecast_vars=reforecast_vars,
             used_vars=used_vars,
-            in_format=in_format,
-            date_min=date_min,
-            date_max=date_max,
             target_grid=target_grid,
-            second_input_dir=s_dir,
         )
 
 
