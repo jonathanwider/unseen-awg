@@ -1,13 +1,28 @@
-# Probability models for the tuning workflow, selected by name through the
-# {probability_model} wildcard. Kinds and their keys are documented in
-# src/unseen_awg/probability_models.py and src/unseen_awg/sigma_profiles.py.
+# Probability models, selected by name: by the tuning workflow through the
+# {probability_model} wildcard, by simulations through
+# simulate_trajectory.probability_model in the weather generator config. Kinds
+# and their keys are documented in src/unseen_awg/probability_models.py and
+# src/unseen_awg/sigma_profiles.py.
 #
-# The amplitude sigma is tuned, not specified. Every entry needs one of
-# "not_larger_than_fixed_date" or "exclude_forecast_window" so that a forecast
-# is forbidden from sampling its own target, see REQUIRED_CONSTRAINT_KINDS in
-# src/unseen_awg/tune_wg_by_forecasting.py.
+# Entries are used exactly as written. The amplitude sigma is not specified
+# here: it is tuned, or given by the {sigma} wildcard of a simulation.
+#
+# Constraints anchored at a date, "not_larger_than_fixed_date" and
+# "exclude_forecast_window", take it from where the entry is used. Tuning
+# requires one of them, so that a forecast is forbidden from sampling its own
+# target, see REQUIRED_CONSTRAINT_KINDS in
+# src/unseen_awg/tune_wg_by_forecasting.py, and supplies the dates of each
+# forecast. A simulation takes them from simulate_trajectory.date_max, and
+# simulate_trajectory.date_protected_end for "exclude_forecast_window", and
+# fails if they are not set. Entries meant for simulations therefore usually
+# leave these kinds out.
+#
+# Parts shared between entries are written once, as YAML anchors (&name) that
+# later entries refer to (*name).
 
 probability_models:
+  # --- Tuning -----------------------------------------------------------------
+
   forecast_old_default:
     sigma: constant
     constraints:
@@ -16,7 +31,7 @@ probability_models:
   # Reforecasts only: the profile needs an ensemble, and the lead time
   # restriction assumes one.
   saturated_spread:
-    sigma:
+    sigma: &sigma_saturated_spread
       kind: dayofyear
       profile:
         # Spread at long lead times, where the members have diverged, so it
@@ -26,75 +41,77 @@ probability_models:
         half_window_size: 10
     constraints:
       # Holds out the verification period only, so later years stay available.
-      - kind: exclude_forecast_window
+      - &exclude_forecast_window
+        kind: exclude_forecast_window
         extra_days: 5
-      - kind: assure_more_than_n_days_distance
+      - &assure_more_than_5_days_distance
+        kind: assure_more_than_n_days_distance
         n_days: 5
-      - kind: not_larger_than_max_lead_time
+      - &not_larger_than_14_days_lead_time
+        kind: not_larger_than_max_lead_time
         lt_max_days: 14
 
   saturated_spread_all_lts:
-    sigma:
-      kind: dayofyear
-      profile:
-        # Spread at long lead times, where the members have diverged, so it
-        # measures the variability of the atmosphere, not forecast uncertainty.
-        kind: saturated_ensemble_spread
-        lead_time_days_min: 30
-        half_window_size: 10
+    sigma: *sigma_saturated_spread
     constraints:
-      # Holds out the verification period only, so later years stay available.
-      - kind: exclude_forecast_window
-        extra_days: 5
-      - kind: assure_more_than_n_days_distance
-        n_days: 5
+      - *exclude_forecast_window
+      - *assure_more_than_5_days_distance
 
   saturated_spread_all_lts_allow_true:
-    sigma:
-      kind: dayofyear
-      profile:
-        # Spread at long lead times, where the members have diverged, so it
-        # measures the variability of the atmosphere, not forecast uncertainty.
-        kind: saturated_ensemble_spread
-        lead_time_days_min: 30
-        half_window_size: 10
+    sigma: *sigma_saturated_spread
     constraints:
-      # Holds out the verification period only, so later years stay available.
-      - kind: exclude_forecast_window
-        extra_days: 5
+      - *exclude_forecast_window
 
   sigma_doy_lt_3_day:
     sigma:
       kind: dayofyear
       profile:
-        # Spread at long lead times, where the members have diverged, so it
-        # measures the variability of the atmosphere, not forecast uncertainty.
+        # Spread at a short lead time, which measures forecast uncertainty.
         kind: ensemble_spread_at_lead_time
         lead_time_days: 3
         half_window_size: 30
     constraints:
-      # Holds out the verification period only, so later years stay available.
-      - kind: exclude_forecast_window
-        extra_days: 5
-      - kind: assure_more_than_n_days_distance
-        n_days: 5
-      - kind: not_larger_than_max_lead_time
-        lt_max_days: 14
+      - *exclude_forecast_window
+      - *assure_more_than_5_days_distance
+      - *not_larger_than_14_days_lead_time
 
   sigma_doy_lt_5_day:
     sigma:
       kind: dayofyear
       profile:
-        # Spread at long lead times, where the members have diverged, so it
-        # measures the variability of the atmosphere, not forecast uncertainty.
+        # Spread at a short lead time, which measures forecast uncertainty.
         kind: ensemble_spread_at_lead_time
         lead_time_days: 5
         half_window_size: 30
     constraints:
-      # Holds out the verification period only, so later years stay available.
-      - kind: exclude_forecast_window
-        extra_days: 5
-      - kind: assure_more_than_n_days_distance
-        n_days: 5
-      - kind: not_larger_than_max_lead_time
-        lt_max_days: 14
+      - *exclude_forecast_window
+      - *assure_more_than_5_days_distance
+      - *not_larger_than_14_days_lead_time
+
+  constant_sigma_tuning:
+    sigma: constant
+    constraints:
+      - *exclude_forecast_window
+      - *assure_more_than_5_days_distance
+      - *not_larger_than_14_days_lead_time
+      
+  # --- Simulations ------------------------------------------------------------
+  # Tuning rejects these entries, they contain no constraint anchored at a date.
+
+  # Sampling from all candidates, formerly "NoRestrictions". This is
+  # forecast_old_default without its date constraint.
+  no_restrictions:
+    sigma: constant
+
+  # saturated_spread without the forecast window. Reforecasts only.
+  saturated_spread_sim:
+    sigma: *sigma_saturated_spread
+    constraints:
+      - *assure_more_than_5_days_distance
+      - *not_larger_than_14_days_lead_time
+
+  # saturated_spread_all_lts without the forecast window. Reforecasts only.
+  saturated_spread_all_lts_sim:
+    sigma: *sigma_saturated_spread
+    constraints:
+      - *assure_more_than_5_days_distance

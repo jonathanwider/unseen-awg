@@ -81,6 +81,12 @@ rule simulate_trajectory:
             config["paths"]["dir_wgs"],
             "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}",
         ),
+        # Only read if the probability model has a day of year sigma, whose
+        # profile is estimated from this dataset.
+        path_ds_rechunk=os.path.join(
+            get_preprocessed_dir("circulation", "{merge_ds_type}"),
+            "rechunk_combined_{hash_combine_circulation}.zarr",
+        ),
     output:
         nc_trajectory=os.path.join(
             config["paths"]["dir_simulations"],

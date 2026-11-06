@@ -5,15 +5,16 @@ This module provides functionality to simulate weather trajectories using analog
 sampling methods with configurable probability models and time stepping approaches.
 """
 
-from typing import Any
+import datetime
+from collections.abc import Mapping
+from typing import Any, Literal
 
 import numpy as np
+import xarray as xr
 import yaml
 
-from unseen_awg.probability_models import (
-    NormalProbability,
-    NormalProbabilityKeepMinimalNDays,
-)
+from unseen_awg.probability_models import build_probability_model
+from unseen_awg.sigma_profiles import build_sigma_profile_for_model
 from unseen_awg.snakemake_utils import snakemake_handler
 from unseen_awg.time_steppers import StandardStepper
 from unseen_awg.weather_generator import WeatherGenerator
@@ -21,13 +22,16 @@ from unseen_awg.weather_generator import WeatherGenerator
 
 def simulate_trajectory(
     path_wg: str,
-    probability_model: str,
+    probability_model_spec: Mapping[str, Any],
     sigma: float,
     seed: int,
     n_days: int,
     blocksize: int,
     path_trajectory: str,
-    n_days_min: int | None = None,
+    path_ds_rechunk: str,
+    ds_type: Literal["era5", "reforecasts"],
+    date_max: str | datetime.date | np.datetime64 | None = None,
+    date_protected_end: str | datetime.date | np.datetime64 | None = None,
 ) -> None:
     """Simulate and save a time series with a weather generator.
 
@@ -35,10 +39,13 @@ def simulate_trajectory(
     ----------
     path_wg : str
         Path of the directory of the weather generator.
-    probability_model : str
-        Name of a probability model to be used when sampling analogs.
+    probability_model_spec : Mapping
+        Specification of the probability model to be used when sampling analogs,
+        see build_probability_model. It is used as written, constraints anchored
+        at a date take it from date_max and date_protected_end.
     sigma : float
-        Sigma parameter of the proability model used during sampling.
+        Sigma parameter of the probability model used during sampling. For a day
+        of year sigma model, this is the amplitude of the profile.
     seed : int
         Seed for the random sampling of the time series.
     n_days : int
@@ -48,32 +55,50 @@ def simulate_trajectory(
         Size of the contiguous blocks of states during the sampling of the time series.
     path_trajectory : str
         Path to store the trajectory in.
-    n_days_min : int | None, optional
-        To be used in combination with the "KeepMinimalNDays"  probability model, avoids
-        sampling states closer than `n_days_min` from the true sample. By default None.
+    path_ds_rechunk : str
+        Path of the dataset, chunked along longitudes, that a day of year profile
+        of sigma is estimated from. Only read if the probability model uses one.
+    ds_type : Literal["era5", "reforecasts"]
+        Dataset used (ERA5 reanalysis or reforecasts).
+    date_max : str, datetime.date or np.datetime64, optional
+        Maximum allowed date for candidate states, required if the probability
+        model contains a constraint anchored at it, see build_probability_model.
+        By default None.
+    date_protected_end : str, datetime.date or np.datetime64, optional
+        Last date of the period that must not be used, required if the
+        probability model contains an "exclude_forecast_window" constraint.
+        By default None.
 
     Raises
     ------
     ValueError
-        If an invalid name of a probability model was specified.
+        If the probability model specification is invalid, or if it requires a
+        date that was not supplied.
     """
     # Load weather generator
     wg = WeatherGenerator.load(path_wg)
 
-    # Configure probability model based on transition model type
-    if probability_model == "NoRestrictions":
-        probability_model = NormalProbability(sigma=sigma)
-    elif probability_model == "KeepMinimalNDays":
-        assert n_days_min is not None, (
-            "n_days_min cannot be none if transition model KeepMinimalNDays is chosen."
-        )
-        probability_model = NormalProbabilityKeepMinimalNDays(
-            sigma=sigma, n_days_min=n_days_min
-        )
-    else:
-        raise ValueError(
-            f"Invalid argument for probability_model type: {probability_model}"
-        )
+    # The profile is estimated from the variable the similarities are computed
+    # on, so that it scales the same quantity.
+    sigma_dayofyear = build_sigma_profile_for_model(
+        probability_model_spec,
+        da=xr.open_zarr(path_ds_rechunk, decode_timedelta=True)[wg.var],
+        ds_type=ds_type,
+    )
+
+    # Dates may be given as strings, as datetime.date, which is what an unquoted
+    # date in a YAML configuration becomes, or as datetime64.
+    probability_model = build_probability_model(
+        probability_model_spec,
+        sigma=sigma,
+        date_max=None if date_max is None else np.datetime64(date_max, "ns"),
+        date_protected_end=(
+            None
+            if date_protected_end is None
+            else np.datetime64(date_protected_end, "ns")
+        ),
+        sigma_dayofyear=sigma_dayofyear,
+    )
 
     # Initialize random number generator
     rng = np.random.default_rng(seed)
@@ -103,11 +128,20 @@ def main(snakemake: Any) -> None:
     seed = int(snakemake.wildcards.seed)
     sigma = float(snakemake.wildcards.sigma)
     blocksize = int(snakemake.wildcards.blocksize)
+    # The config names an entry of its "probability_models" section, which holds
+    # the whole specification of the model. Unknown names already fail while the
+    # job graph is built, see get_hash_traj.
+    probability_model_spec = snakemake.config["probability_models"][
+        all_params["simulate_trajectory.probability_model"]
+    ]
 
     # Update tracked parameters with current run values
     tracked_params["seed"] = seed
     tracked_params["sigma"] = sigma
     tracked_params["blocksize"] = blocksize
+    # Record the resolved specification, not only its name, so that the
+    # simulation can be reconstructed from its parameter file alone.
+    tracked_params["probability_model_spec"] = probability_model_spec
 
     # Save parameters to output file
     with open(snakemake.output.params, "w") as f:
@@ -115,13 +149,16 @@ def main(snakemake: Any) -> None:
 
     simulate_trajectory(
         path_wg=snakemake.input.path_wg,
-        probability_model=all_params["simulate_trajectory.probability_model"],
+        probability_model_spec=probability_model_spec,
         sigma=sigma,
         seed=seed,
         n_days=all_params["simulate_trajectory.n_days"],
         blocksize=blocksize,
         path_trajectory=snakemake.output.nc_trajectory,
-        n_days_min=all_params["simulate_trajectory.n_days_min"],
+        path_ds_rechunk=snakemake.input.path_ds_rechunk,
+        ds_type=snakemake.config["dataset_type"],
+        date_max=all_params["simulate_trajectory.date_max"],
+        date_protected_end=all_params["simulate_trajectory.date_protected_end"],
     )
 
 

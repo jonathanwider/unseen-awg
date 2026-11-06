@@ -13,7 +13,7 @@ configfile: "configs/paths.yaml"
 configfile: "configs/variables.yaml"
 # Resolved against the core repository rather than the working directory, so that
 # this file is found when the workflow is included from another repository.
-configfile: os.path.join(config["paths"]["dir_code_core"], "configs/tuning.yaml")
+configfile: os.path.join(config["paths"]["dir_code_core"], "configs/probability_models.yaml")
 
 
 include: "rules/common.smk"
@@ -136,8 +136,24 @@ include: "rules/bias_correction.smk"
 
 rule all:
     input:
-        impact_data_for_analysis=IMPACT_VARIABLES_WG,
-        
+        sample_trajectory=expand(
+            os.path.join(
+                config["paths"]["dir_simulations"],
+                f"wg_{DS_TYPE}"
+                + "_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_{hash_traj}/",
+                "{seed}_{sigma}_{blocksize}/trajectory.nc",
+            ),
+            hash_combine_circulation=get_params_hash(
+                f"preprocess_circulation_{DS_TYPE}"
+            ),
+            hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
+            hash_wg=get_params_hash("weather_generator"),
+            hash_traj=get_hash_traj(),
+            seed=0,
+            sigma=config["sigma"],
+            blocksize=5,
+        ),
+        # impact_data_for_analysis=IMPACT_VARIABLES_WG,
 """
 sample_trajectory=expand(
     os.path.join(

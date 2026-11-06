@@ -63,28 +63,51 @@ def get_params_dict_for_saving(rule_name):
     return params_dict
 
 
-def get_hash_tune(probability_model):
-    """Generate a hash of everything that determines the outcome of a tuning run.
-
-    This covers the tracked parameters of the tune_weather_generator rule together
-    with the specification of the selected probability model. Only the selected
-    model enters the hash, so editing one entry of the "probability_models"
-    config section leaves the results of the other entries valid.
-    """
+def get_probability_model_spec(probability_model):
+    """Get the specification of a probability model from the config by its name."""
     probability_models = config.get("probability_models") or {}
     if probability_model not in probability_models:
         raise ValueError(
             f"Probability model '{probability_model}' is not defined in the config"
             f" section 'probability_models'. Available: {sorted(probability_models)}."
         )
+    return probability_models[probability_model]
 
+
+def _hash_params_with_spec(rule_name, probability_model):
+    """Generate a hash of the tracked parameters of a rule and a probability model.
+
+    Only the selected model enters the hash, so editing one entry of the
+    "probability_models" config section leaves the results of the other entries
+    valid.
+    """
     params_dict = {
-        "tune_weather_generator": get_params_dict_for_saving("tune_weather_generator"),
-        "probability_model": probability_models[probability_model],
+        rule_name: get_params_dict_for_saving(rule_name),
+        "probability_model": get_probability_model_spec(probability_model),
     }
     # default=str renders the dates that unquoted YAML values parse to.
     params_str = json.dumps(params_dict, sort_keys=True, default=str)
     return hashlib.md5(params_str.encode()).hexdigest()[:8]
+
+
+def get_hash_tune(probability_model):
+    """Generate a hash of everything that determines the outcome of a tuning run.
+
+    This covers the tracked parameters of the tune_weather_generator rule together
+    with the specification of the selected probability model.
+    """
+    return _hash_params_with_spec("tune_weather_generator", probability_model)
+
+
+def get_hash_traj():
+    """Generate a hash of everything that determines the outcome of a simulation.
+
+    This covers the tracked parameters of the simulate_trajectory rule together
+    with the specification of the probability model they select.
+    """
+    return _hash_params_with_spec(
+        "simulate_trajectory", config["simulate_trajectory"]["probability_model"]
+    )
 
 
 def get_all_params_dict(rule_name):

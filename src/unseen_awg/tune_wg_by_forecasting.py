@@ -21,8 +21,15 @@ from unseen_awg.probability_models import (
     normalize_spec,
     validate_probability_model_spec,
 )
-from unseen_awg.sigma_profiles import build_sigma_profile, validate_sigma_profile_spec
-from unseen_awg.snakemake_utils import snakemake_handler
+from unseen_awg.sigma_profiles import (
+    build_sigma_profile_for_model,
+    validate_sigma_profile_spec,
+)
+from unseen_awg.snakemake_utils import (
+    get_n_allocated_cpus,
+    limit_thread_pools,
+    snakemake_handler,
+)
 from unseen_awg.time_steppers import StandardStepper, TimeStepper
 from unseen_awg.utils import get_area_weights, get_map_valid_n_day_transitions
 from unseen_awg.weather_generator import WeatherGenerator
@@ -781,12 +788,9 @@ def eval_wg(
 
     # The profile does not depend on sigma, so it is built once rather than in
     # every optuna trial.
-    sigma_dayofyear = None
-    if sigma_spec["kind"] == "dayofyear":
-        assert ds_type == "reforecasts", (
-            "Varying sigma currently only implemented for reforecasts."
-        )
-        sigma_dayofyear = build_sigma_profile(sigma_spec["profile"], da=ds_rechunk[var])
+    sigma_dayofyear = build_sigma_profile_for_model(
+        probability_model_spec, da=ds_rechunk[var], ds_type=ds_type
+    )
 
     rng = np.random.default_rng(seed=seed)
 
@@ -853,7 +857,11 @@ def eval_wg(
 
 @snakemake_handler
 def main(snakemake: Any) -> None:
-    n_jobs = getattr(snakemake.resources, "cpus_per_task", None) or snakemake.threads
+    n_jobs = get_n_allocated_cpus(snakemake)
+    # Each of the n_jobs workers occupies one CPU, so their own pools must not
+    # start further threads. The main process keeps all CPUs for loading data
+    # while the workers wait.
+    limit_thread_pools(n_threads=n_jobs, n_threads_subprocesses=1)
 
     all_params = dict(snakemake.params.all_params)
     tracked_params = dict(snakemake.params.tracked_params)

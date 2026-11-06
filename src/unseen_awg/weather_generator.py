@@ -88,14 +88,22 @@ def setup_lazy_similarity_dataset(
 
     l_dims = [len(ds_similarities[d]) for d in ds_similarities.dims]
     l_chunks = []
+    l_inner_chunks = []
     for d in ds_similarities.dims:
         if d in ["dayofyear", "year"]:
             l_chunks.append(1)
         else:
             l_chunks.append(len(ds_similarities[d]))
+        if d in ["dayofyear", "year", "sample", "ensemble_member"]:
+            l_inner_chunks.append(1)
+        else:
+            l_inner_chunks.append(len(ds_similarities[d]))
     ds_similarities["similarities"] = (
         ds_similarities.dims,
         dask.array.full(l_dims, fill_value=np.nan, chunks=l_chunks),
+    )
+    ds_similarities["similarities"].encoding.update(
+        chunks=tuple(l_inner_chunks), shards=tuple(l_chunks)
     )
     ds_similarities = ds_similarities.assign_coords(
         {
@@ -358,6 +366,7 @@ class WeatherGenerator:
             self.ds_similarities.to_zarr(
                 path_similarities,
                 compute=False,
+                zarr_format=3,
             )
             for i_doy, _ in enumerate(
                 tqdm(
@@ -527,8 +536,25 @@ class WeatherGenerator:
             "weather_generator.use_precomputed_similarities"
         ]
         if instance.use_precomputed_similarities:
-            instance.ds_similarities = xr.open_zarr(
-                os.path.join(wg_path, "similarities.zarr"), decode_timedelta=True
+            # Without dask, loading a selected base state reads only its inner chunk
+            # of the store and avoids dask's overhead per load, which makes sampling
+            # about four times faster. Without the cache, an accidental load of all
+            # similarities does not stay attached to the weather generator.
+            ds = xr.open_dataset(
+                os.path.join(wg_path, "similarities.zarr"),
+                engine="zarr",
+                decode_timedelta=True,
+                chunks=None,
+                cache=False,
+            )
+            # The coordinates are small but every sampling step reads them, so keep
+            # them in memory and leave only the similarities on disk.
+            instance.ds_similarities = ds.assign_coords(
+                {
+                    name: ds[name].variable.compute()
+                    for name in ds.coords
+                    if name not in ds.indexes
+                }
             )
         else:
             ds = xr.open_zarr(instance.path_dataset, decode_timedelta=True).isel(

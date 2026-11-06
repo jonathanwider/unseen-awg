@@ -2,6 +2,9 @@ era5_year_min: 2003  # 1941  #
 era5_year_max: 2023  # 2025  # 
 
 dataset_type: reforecasts
+# Default sigma of this weather generator, used e.g. for simulations. It belongs
+# to simulate_trajectory.probability_model: for a "dayofyear" sigma model it is
+# the amplitude of the profile, so it has to change along with the model.
 sigma: 2.5
 
 reforecasts_date_low: "2023-09-15"
@@ -133,11 +136,16 @@ compute_climatology:
   untracked_params:
 
 simulate_trajectory:
-  probability_model: "NoRestrictions"
-  n_days_min:
+  # Entry of the "probability_models" mapping in configs/probability_models.yaml.
+  probability_model: no_restrictions
+  # Dates for constraints anchored at them, "not_larger_than_fixed_date" and
+  # "exclude_forecast_window". Leave empty unless the selected model needs them.
+  date_max:
+  date_protected_end:
   n_days: 8100
-  all_params: 
+  all_params:
     - "simulate_trajectory.probability_model"
-    - "simulate_trajectory.n_days_min"
+    - "simulate_trajectory.date_max"
+    - "simulate_trajectory.date_protected_end"
     - "simulate_trajectory.n_days"
   untracked_params:

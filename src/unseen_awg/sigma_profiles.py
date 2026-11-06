@@ -21,7 +21,7 @@ multiplies them with means something different for each kind.
 """
 
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 import xarray as xr
@@ -121,3 +121,50 @@ def build_sigma_profile(
         + f" its smallest value is {profile.min().data.item()}."
     )
     return profile
+
+
+def build_sigma_profile_for_model(
+    probability_model_spec: Mapping[str, Any],
+    da: xr.DataArray,
+    ds_type: Literal["era5", "reforecasts"],
+) -> xr.DataArray | None:
+    """
+    Build the day of year profile a probability model specification asks for.
+
+    Only the "dayofyear" sigma model uses a profile, which is described by the
+    "profile" entry of its specification. For all other models, including the
+    "uniform" kind that has no sigma model, there is nothing to build.
+
+    Parameters
+    ----------
+    probability_model_spec : Mapping
+        Probability model specification, see validate_probability_model_spec in
+        the module probability_models.
+    da : xr.DataArray
+        Data the profile is estimated from, see build_sigma_profile. May be lazy,
+        it is only read if a profile is built.
+    ds_type : Literal["era5", "reforecasts"]
+        Type of the dataset da is taken from.
+
+    Returns
+    -------
+    xr.DataArray or None
+        Strictly positive standard deviation for each day of the year, or None
+        if the probability model does not use a profile.
+
+    Raises
+    ------
+    ValueError
+        If the specification of the sigma model or of its profile is invalid.
+    AssertionError
+        If a profile is asked for on a dataset other than reforecasts, which
+        lacks the ensemble the profile is estimated from.
+    """
+    sigma_spec = normalize_spec(probability_model_spec.get("sigma", "constant"))
+    if sigma_spec["kind"] != "dayofyear":
+        return None
+
+    assert ds_type == "reforecasts", (
+        "Varying sigma currently only implemented for reforecasts."
+    )
+    return build_sigma_profile(sigma_spec["profile"], da=da)
