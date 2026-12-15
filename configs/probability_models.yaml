@@ -43,19 +43,19 @@ probability_models:
       # Holds out the verification period only, so later years stay available.
       - &exclude_forecast_window
         kind: exclude_forecast_window
-        extra_days: 5
-      - &assure_more_than_5_days_distance
+        extra_days: 90
+      - &assure_more_than_90_days_distance
         kind: assure_more_than_n_days_distance
-        n_days: 5
-      - &not_larger_than_14_days_lead_time
+        n_days: 90
+      - &not_larger_than_15_days_lead_time
         kind: not_larger_than_max_lead_time
-        lt_max_days: 14
+        lt_max_days: 15
 
   saturated_spread_all_lts:
     sigma: *sigma_saturated_spread
     constraints:
       - *exclude_forecast_window
-      - *assure_more_than_5_days_distance
+      - *assure_more_than_90_days_distance
 
   saturated_spread_all_lts_allow_true:
     sigma: *sigma_saturated_spread
@@ -72,8 +72,8 @@ probability_models:
         half_window_size: 30
     constraints:
       - *exclude_forecast_window
-      - *assure_more_than_5_days_distance
-      - *not_larger_than_14_days_lead_time
+      - *assure_more_than_90_days_distance
+      - *not_larger_than_15_days_lead_time
 
   sigma_doy_lt_5_day:
     sigma:
@@ -85,16 +85,27 @@ probability_models:
         half_window_size: 30
     constraints:
       - *exclude_forecast_window
-      - *assure_more_than_5_days_distance
-      - *not_larger_than_14_days_lead_time
+      - *assure_more_than_90_days_distance
+      - *not_larger_than_15_days_lead_time
 
   constant_sigma_tuning:
     sigma: constant
     constraints:
       - *exclude_forecast_window
-      - *assure_more_than_5_days_distance
-      - *not_larger_than_14_days_lead_time
-      
+      - *assure_more_than_90_days_distance
+      - *not_larger_than_15_days_lead_time
+
+  constant_sigma_tuning_allow_true:
+    sigma: constant
+    constraints:
+      - *exclude_forecast_window
+      - *not_larger_than_15_days_lead_time      
+
+  constant_sigma_tuning_era5:
+    sigma: constant
+    constraints:
+      - *exclude_forecast_window
+
   # --- Simulations ------------------------------------------------------------
   # Tuning rejects these entries, they contain no constraint anchored at a date.
 
@@ -107,11 +118,11 @@ probability_models:
   saturated_spread_sim:
     sigma: *sigma_saturated_spread
     constraints:
-      - *assure_more_than_5_days_distance
-      - *not_larger_than_14_days_lead_time
+      - *assure_more_than_90_days_distance
+      - *not_larger_than_15_days_lead_time
 
   # saturated_spread_all_lts without the forecast window. Reforecasts only.
   saturated_spread_all_lts_sim:
     sigma: *sigma_saturated_spread
     constraints:
-      - *assure_more_than_5_days_distance
+      - *assure_more_than_90_days_distance

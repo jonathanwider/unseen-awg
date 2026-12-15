@@ -17,8 +17,6 @@ rule preprocess_circulation_reforecasts:
         runtime=2880,  # 2 days in minutes
         mem_mb_per_cpu=GB_TO_MB * 64,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("circulation", "reforecasts"),
@@ -50,8 +48,6 @@ rule preprocess_impact_variables_reforecasts:
         runtime=5760,  # 4 days in minutes
         mem_mb_per_cpu=GB_TO_MB * 64,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("impact_variables", "reforecasts"),
@@ -71,8 +67,6 @@ rule preprocess_era5_single:
         runtime=30,
         mem_mb_per_cpu=GB_TO_MB * 8,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("", "era5"),
@@ -100,8 +94,6 @@ rule preprocess_circulation_era5:
     params:
         all_params=get_all_params_dict("preprocess_circulation_era5"),
         tracked_params=get_params_dict_for_saving("preprocess_circulation_era5"),
-    conda:
-        "unseen_awg"
     resources:
         runtime=60,
         mem_mb_per_cpu=GB_TO_MB * 16,
@@ -133,8 +125,6 @@ rule preprocess_impact_variables_era5:
     params:
         all_params=get_all_params_dict("preprocess_impact_variables_era5"),
         tracked_params=get_params_dict_for_saving("preprocess_impact_variables_era5"),
-    conda:
-        "unseen_awg"
     resources:
         runtime=60,
         mem_mb_per_cpu=GB_TO_MB * 64,
@@ -166,8 +156,6 @@ rule rechunk_ds:
         runtime=5760,  # 4 days in minutes
         mem_mb_per_cpu=GB_TO_MB * 16,
         cpus_per_task=8,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("{var_type}", "{dataset_type}"),
@@ -203,8 +191,6 @@ rule merge_restructure_ds:
         runtime=120,  # 2 h in minutes
         mem_mb_per_cpu=GB_TO_MB * 64,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("circulation", "{merge_ds_type}"),
@@ -233,8 +219,6 @@ rule to_year_dayofyear_format:
         runtime=300,
         mem_mb_per_cpu=GB_TO_MB * 1,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("circulation", "{merge_ds_type}"),

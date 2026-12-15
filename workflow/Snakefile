@@ -11,8 +11,6 @@ from datetime import datetime
 # Load multiple config files - paths are relative to working directory.
 configfile: "configs/paths.yaml"
 configfile: "configs/variables.yaml"
-# Resolved against the core repository rather than the working directory, so that
-# this file is found when the workflow is included from another repository.
 configfile: os.path.join(config["paths"]["dir_code_core"], "configs/probability_models.yaml")
 
 

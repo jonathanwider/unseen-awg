@@ -12,7 +12,7 @@ import uuid
 from typing import Any
 
 import cartopy.crs as ccrs
-import dask
+import dask.array
 import matplotlib.figure
 import matplotlib.pyplot as plt
 import numpy as np
@@ -38,6 +38,7 @@ from unseen_awg.utils import (
     get_k_random_indices,
     get_k_smallest_indices,
     get_map_valid_n_day_transitions,
+    undo_area_weighting,
 )
 
 
@@ -307,6 +308,8 @@ class WeatherGenerator:
         Dataset containing results of similarity computations. Is initialized as
         lazy dataset and computed during initialization if
         use_precomputed_similarities is True.
+    transition_maps : dict[int, xr.Dataset]
+        Transition maps already read, by blocksize, see get_transition_map.
     """
 
     def __init__(self, params: dict[str, Any]) -> None:
@@ -321,6 +324,7 @@ class WeatherGenerator:
         self.use_precomputed_similarities = params[
             "weather_generator.use_precomputed_similarities"
         ]
+        self.transition_maps: dict[int, xr.Dataset] = {}
 
         # load the reshaped year dayofyear dataset (chunks along dayofyear).
         ic("Load circulation dataset")
@@ -407,7 +411,7 @@ class WeatherGenerator:
         start_by_taking_analog: bool = False,
         show_progressbar: bool = False,
         debug_entropy: bool = False,
-    ) -> tuple[xr.Dataset, float | None]:
+    ) -> tuple[xr.Dataset, dict | None]:
         """Sample a synthetic weather trajectory using the analog method.
 
         Generates a weather trajectory by iteratively sampling analog states
@@ -450,13 +454,11 @@ class WeatherGenerator:
         """
         # set up a "map" between states and their successors states
         # for blocksize-long transitions:
-        path_map = os.path.join(self.path_wg, f"map_{blocksize}_steps_transition.nc")
-        map_n_step_transition = self._load_or_create_map_file(path_map, blocksize)
+        map_n_step_transition = self.get_transition_map(blocksize)
 
         current_block_start_state = self.get_initial_state(
             initialization=initialization,
             map_n_step_transition=map_n_step_transition,
-            blocksize=blocksize,
             rng=rng,
         )
         # initialize stepper with starting condition.
@@ -535,6 +537,7 @@ class WeatherGenerator:
         instance.use_precomputed_similarities = params[
             "weather_generator.use_precomputed_similarities"
         ]
+        instance.transition_maps = {}
         if instance.use_precomputed_similarities:
             # Without dask, loading a selected base state reads only its inner chunk
             # of the store and avoids dask's overhead per load, which makes sampling
@@ -799,6 +802,31 @@ class WeatherGenerator:
         res["out_time"] = next_state["out_time"]
         return res, entropy
 
+    def get_transition_map(self, blocksize: int) -> xr.Dataset:
+        """Get the map of valid transitions over blocksize days.
+
+        The map is read or created once per weather generator and blocksize and
+        then kept in memory, since every step of a trajectory looks it up.
+
+        Parameters
+        ----------
+        blocksize : int
+            Number of days of each transition.
+
+        Returns
+        -------
+        xr.Dataset
+            Transition map, see _load_or_create_map_file.
+        """
+        if blocksize not in self.transition_maps:
+            path_map = os.path.join(
+                self.path_wg, f"map_{blocksize}_steps_transition.nc"
+            )
+            self.transition_maps[blocksize] = self._load_or_create_map_file(
+                path_map, blocksize
+            )
+        return self.transition_maps[blocksize]
+
     def _load_or_create_map_file(self, path_map: str, blocksize: int) -> xr.Dataset:
         """Load existing transition map or create new one if not found.
 
@@ -828,9 +856,7 @@ class WeatherGenerator:
         """
         # Try to load the existing file first
         try:
-            return xr.open_dataset(
-                path_map, decode_timedelta=True, lock=False, mode="r"
-            )
+            return xr.load_dataset(path_map, decode_timedelta=True)
         except (FileNotFoundError, OSError):
             # File doesn't exist or can't be opened - we'll need to create it
             # Create a unique temporary filename
@@ -865,9 +891,7 @@ class WeatherGenerator:
                     # If move fails, another process likely created the file first
                     # Try to load the existing file
                     if os.path.exists(path_map):
-                        return xr.open_dataset(
-                            path_map, decode_timedelta=True, lock=False, mode="r"
-                        )
+                        return xr.load_dataset(path_map, decode_timedelta=True)
                     else:
                         # If the file still doesn't exist, return our computed map
                         return map_n_step_transition
@@ -883,7 +907,6 @@ class WeatherGenerator:
         self,
         initialization: InitTimeLeadTimeMemberState | None,
         map_n_step_transition: xr.Dataset,
-        blocksize: int,
         rng: np.random.Generator,
     ) -> xr.Dataset:
         """Get initial state to start sampling a trajectory from.
@@ -897,8 +920,6 @@ class WeatherGenerator:
             Specific initialization state, or None for random selection.
         map_n_step_transition : xr.Dataset
             Mapping of allowed n-day transitions between states.
-        blocksize : int
-            Number of days in each time block.
         rng : np.random.Generator
             Random number generator for random initialization.
 
@@ -912,7 +933,8 @@ class WeatherGenerator:
         ValueError
             If the specified initialization is invalid.
         AssertionError
-            If the initialization state is not found in valid transitions.
+            If the initialization does not match exactly one state with a valid
+            transition.
         """
         if initialization is None:
             # if no initialization provided select randomly from possible samples.
@@ -933,29 +955,20 @@ class WeatherGenerator:
                 ensemble_member=rng.choice(self.ds_similarities.ensemble_member)
             ).reset_coords(drop=False)
         elif isinstance(initialization, InitTimeLeadTimeMemberState):
-            stacked_isnotnan_ds = ~np.isnan(
-                get_map_valid_n_day_transitions(
-                    self.ds_similarities.init_time.load(), n=blocksize
-                ).next_sample
-            ).stack(datapoint=("dayofyear", "year", "sample"))
+            stacked_isnotnan_ds = ~np.isnan(map_n_step_transition.next_sample).stack(
+                datapoint=("dayofyear", "year", "sample")
+            )
             vsa = stacked_isnotnan_ds[stacked_isnotnan_ds]
-            assert len(
-                vsa.where(
-                    (vsa.init_time == initialization.init_time)
-                    & (vsa.lead_time == initialization.lead_time),
-                    drop=True,
-                ).datapoint
-                == 1
-            ), f"{initialization} seems to be an invalid starting point."
-            initial_state = xr.Dataset(
-                vsa.where(
-                    (vsa.init_time == initialization.init_time)
-                    & (vsa.lead_time == initialization.lead_time),
-                    drop=True,
-                )
-                .squeeze()
-                .coords
-            ).drop_vars("datapoint")
+            matches = vsa.where(
+                (vsa.init_time == initialization.init_time)
+                & (vsa.lead_time == initialization.lead_time),
+                drop=True,
+            )
+            assert len(matches.datapoint) == 1, (
+                f"{initialization} must match exactly one valid starting point,"
+                + f" but matches {len(matches.datapoint)}."
+            )
+            initial_state = xr.Dataset(matches.squeeze().coords).drop_vars("datapoint")
             return initial_state.assign_coords(
                 ensemble_member=initialization.ensemble_member
             ).reset_coords(drop=False)
@@ -1112,23 +1125,26 @@ class WeatherGenerator:
         Returns
         -------
         xr.Dataset
-            Weather data at the specified coordinates.
+            Weather data at the specified coordinates. Any area weighting applied
+            to the stored dataset for the similarity computation is undone, so the
+            values are physical.
         """
         da_wg = xr.open_zarr(self.path_dataset, decode_timedelta=True)[self.var]
         if use_candidate_coords:
-            return da_wg.sel(
+            da_sel = da_wg.sel(
                 dayofyear=queries.c_dayofyear,
                 year=queries.c_year,
                 sample=queries.c_sample,
                 ensemble_member=queries.c_ensemble_member,
             )
         else:
-            return da_wg.sel(
+            da_sel = da_wg.sel(
                 dayofyear=queries.dayofyear,
                 year=queries.year,
                 sample=queries.sample,
                 ensemble_member=queries.ensemble_member,
             )
+        return undo_area_weighting(da_sel)
 
     def plot_k_nearest_and_random_neighbors(
         self,

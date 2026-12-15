@@ -405,7 +405,7 @@ def get_n_valid_forecast_start_points(
 
     assert len(ss_valid_forecast_start_points.datapoint) >= n, (
         f"To make selection without replacement, require {n} datapoints, but only "
-        + "{len(ss_valid_forecast_start_points.datapoint)} valid samples available."
+        + f"{len(ss_valid_forecast_start_points.datapoint)} valid samples available."
     )
     ss_valid_forecast_start_points["valid_time"] = (
         ss_valid_forecast_start_points["init_time"]
@@ -768,6 +768,7 @@ def eval_wg(
 
     if "valid_time" not in ds.coords:
         ds = ds.assign_coords({"valid_time": ds.init_time + ds.lead_time})
+    ds = ds[[var]].load()
     ds_rechunk = xr.open_zarr(path_ds_rechunk, decode_timedelta=True)
     ds_rechunk = ds_rechunk.assign_attrs({"type": ds_type})
     if "valid_time" not in ds_rechunk.coords:

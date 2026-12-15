@@ -18,8 +18,6 @@ rule weather_generator:
         runtime=4320,
         mem_mb_per_cpu=GB_TO_MB * 8,
         cpus_per_task=8,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             config["paths"]["dir_wgs"],
@@ -61,9 +59,7 @@ rule tune_weather_generator:
     resources:
         runtime=5000,
         mem_mb_per_cpu=GB_TO_MB * 8,
-        cpus_per_task=16,
-    conda:
-        "unseen_awg"
+        cpus_per_task=5,
     log:
         **get_log_paths(
             config["paths"]["dir_wgs"],
@@ -114,7 +110,5 @@ rule simulate_trajectory:
         runtime=2500,
         mem_mb_per_cpu=GB_TO_MB * 16,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     script:
         f"{DIR_CODE_CORE}/src/unseen_awg/simulate_trajectory.py"

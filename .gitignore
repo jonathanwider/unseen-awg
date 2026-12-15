@@ -138,6 +138,7 @@ venv.bak/
 .aider*
 .snakemake*
 images/*
+images_old/*
 reinstall_env.sh
 rm.sh
 configs/paths.yaml

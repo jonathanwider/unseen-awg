@@ -7,7 +7,11 @@ from icecream import ic
 from tqdm.auto import tqdm
 
 from unseen_awg.snakemake_utils import snakemake_handler
-from unseen_awg.utils import get_area_weights
+from unseen_awg.utils import (
+    AREA_WEIGHTING_ATTR,
+    AREA_WEIGHTING_NONE,
+    apply_sqrt_area_weighting,
+)
 
 
 def groups_counts_init_time(
@@ -339,15 +343,16 @@ def merge_restructure_reforecasts(
                         .load()
                         .data[m, ...]
                     )
-            ds_res[var] = stacked_da
             # if we want to use area-weighting in the similarity computation,
             # a cheaper way to do this is to scale the input datasets to the similarity
-            # measure.
+            # measure. The applied weighting is recorded in the variable's attrs so
+            # that readers of the data can undo it (see undo_area_weighting).
             if use_area_weighting:
-                sqrt_area_weights = np.sqrt(
-                    get_area_weights(ds=ds_res, normalization="mean-one")
+                ds_res[var] = apply_sqrt_area_weighting(stacked_da)
+            else:
+                ds_res[var] = stacked_da.assign_attrs(
+                    {AREA_WEIGHTING_ATTR: AREA_WEIGHTING_NONE}
                 )
-                ds_res[var] = sqrt_area_weights * ds_res[var]
 
     # Save final result
     ds_res.to_netcdf(path_output)

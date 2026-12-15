@@ -23,8 +23,6 @@ rule compute_climatology:
         runtime=2880,
         mem_mb_per_cpu=GB_TO_MB * 64,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             os.path.join(config["paths"]["dir_preprocessed_datasets"],
@@ -77,8 +75,6 @@ rule compute_bias:
         runtime=600,
         mem_mb_per_cpu=GB_TO_MB * 16,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     log:
         **get_log_paths(
             get_preprocessed_dir("{var_type}", "reforecasts"),
@@ -126,8 +122,6 @@ rule merge_bias:
         runtime=360,
         mem_mb_per_cpu=GB_TO_MB * 16,
         cpus_per_task=1,
-    conda:
-        "unseen_awg"
     script:
         f"{DIR_CODE_CORE}/src/unseen_awg/preprocessing/merge_bias_results.py"
 
@@ -178,7 +172,5 @@ rule correct_bias:
         runtime=360,
         mem_mb_per_cpu=GB_TO_MB * 16,
         cpus_per_task=4,
-    conda:
-        "unseen_awg"
     script:
         f"{DIR_CODE_CORE}/src/unseen_awg/preprocessing/correct_bias.py"

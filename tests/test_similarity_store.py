@@ -5,6 +5,7 @@ import yaml
 import zarr
 from zarr.storage import LocalStore
 
+from unseen_awg.data_classes import InitTimeLeadTimeMemberState
 from unseen_awg.weather_generator import (
     WeatherGenerator,
     setup_lazy_similarity_dataset,
@@ -19,6 +20,7 @@ SHARD = (1, 1, N_SAMPLE, N_MEMBER, N_SHIFT, len(YEARS), N_SAMPLE, N_MEMBER)
 INNER_CHUNK = (1, 1, 1, 1, N_SHIFT, len(YEARS), N_SAMPLE, N_MEMBER)
 # Day of year indices whose similarities are written; all others stay empty.
 I_DOYS_WRITTEN = [0, 100]
+BLOCKSIZE = 1
 
 
 @pytest.fixture
@@ -41,9 +43,11 @@ def ds_year_dayofyear():
             "year": YEARS,
             "sample": np.arange(N_SAMPLE),
             "ensemble_member": np.arange(N_MEMBER),
+            # As in reforecasts, sample s was initialized s days before its valid
+            # time, so each state has its own init_time and lead_time.
             "init_time": (
                 ("dayofyear", "year", "sample"),
-                np.repeat(init_time[:, :, None], N_SAMPLE, axis=-1),
+                init_time[:, :, None] - np.arange(N_SAMPLE) * np.timedelta64(1, "D"),
             ),
         }
     )
@@ -149,3 +153,63 @@ def test_sampling_a_base_state_reads_only_its_chunk(dir_wg, monkeypatch):
     assert reads
     assert all(key.startswith("similarities/") for key, _ in reads)
     assert all(byte_range is not None for _, byte_range in reads)
+
+
+def test_transition_map_is_read_once_into_memory(dir_wg):
+    path_wg, _ = dir_wg
+    # The first weather generator creates the map file, the second one reads it.
+    WeatherGenerator.load(str(path_wg)).get_transition_map(BLOCKSIZE)
+    wg = WeatherGenerator.load(str(path_wg))
+    transition_map = wg.get_transition_map(BLOCKSIZE)
+
+    assert all(variable._in_memory for variable in transition_map.variables.values())
+    assert wg.get_transition_map(BLOCKSIZE) is transition_map
+
+
+def valid_initialization(
+    wg: WeatherGenerator, ensemble_member: int
+) -> tuple[xr.Dataset, InitTimeLeadTimeMemberState]:
+    """Get a valid initial state and the initialization that selects it."""
+    # Sample 0 has a successor one day later in sample 1, which has the same
+    # init_time, so it is a valid initial state.
+    state = wg.ds_similarities.isel(dayofyear=I_DOYS_WRITTEN[1], year=0, sample=0)
+    return state, InitTimeLeadTimeMemberState(
+        init_time=state.init_time.data,
+        lead_time=state.lead_time.data,
+        ensemble_member=ensemble_member,
+    )
+
+
+def test_initial_state_matches_initialization(dir_wg):
+    path_wg, _ = dir_wg
+    wg = WeatherGenerator.load(str(path_wg))
+    state, initialization = valid_initialization(wg, ensemble_member=1)
+
+    initial_state = wg.get_initial_state(
+        initialization=initialization,
+        map_n_step_transition=wg.get_transition_map(BLOCKSIZE),
+        rng=np.random.default_rng(0),
+    )
+
+    for name in ["dayofyear", "year", "sample"]:
+        assert initial_state[name].item() == state[name].item()
+    assert initial_state.ensemble_member.item() == 1
+
+
+def test_initial_state_rejects_ambiguous_initialization(dir_wg):
+    path_wg, _ = dir_wg
+    wg = WeatherGenerator.load(str(path_wg))
+    _, initialization = valid_initialization(wg, ensemble_member=0)
+    # Copy sample 0 to sample 1, so that two valid states have the init_time and
+    # lead_time of the initialization.
+    transition_map = wg.get_transition_map(BLOCKSIZE).isel(sample=[0])
+    ambiguous_map = xr.concat(
+        [transition_map, transition_map.assign_coords(sample=[1])], dim="sample"
+    )
+
+    with pytest.raises(AssertionError, match="exactly one"):
+        wg.get_initial_state(
+            initialization=initialization,
+            map_n_step_transition=ambiguous_map,
+            rng=np.random.default_rng(0),
+        )

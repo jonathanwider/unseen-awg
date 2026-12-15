@@ -99,7 +99,7 @@ weather_generator:
   untracked_params:
 
 tune_weather_generator:
-  sigma_min: 0.1
+  sigma_min: 0.015
   sigma_max: 15
   use_log_scale: true
   # if the analog forecast's starting valid_time is too close to the start date of the dataset, 
