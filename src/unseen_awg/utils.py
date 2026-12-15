@@ -198,26 +198,36 @@ def apply_similarity_metric(
 
 
 def get_k_smallest_indices(arr: NDArray, mask: NDArray, k: int) -> NDArray:
-    """Get indices of k smallest values in an array after applying masking.
+    """Get indices of the k smallest admissible values, in ascending order.
 
     Parameters
     ----------
     arr : NDArray
-        Array of values.
+        One-dimensional array of values. NaNs are never selected.
     mask : NDArray
-        Boolean mask indicating valid elements.
+        Boolean mask, True for elements that may be selected.
     k : int
-        Number of smallest indices to return.
+        Number of indices to return.
 
     Returns
     -------
     NDArray
-        Indices of k smallest values.
+        Indices into arr of the k smallest admissible values, smallest first.
+
+    Raises
+    ------
+    ValueError
+        If k is not positive or exceeds the number of admissible values.
     """
-    masked_arr = np.where(np.logical_or(np.isnan(arr), ~mask), np.inf, arr)
-    partitioned_indices = np.argpartition(masked_arr, k + 1)
-    smallest_indices = partitioned_indices[: k + 1]
-    return smallest_indices[np.argsort(masked_arr[smallest_indices])[1:]]
+    indices_valid = np.flatnonzero(mask & ~np.isnan(arr))
+    if not 1 <= k <= len(indices_valid):
+        raise ValueError(
+            f"Cannot select k={k} values, {len(indices_valid)} are admissible."
+        )
+
+    values = arr[indices_valid]
+    smallest = np.argpartition(values, k - 1)[:k]
+    return indices_valid[smallest[np.argsort(values[smallest])]]
 
 
 def get_k_random_indices(

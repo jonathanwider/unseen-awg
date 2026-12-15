@@ -254,6 +254,38 @@ def setup_lazy_similarity_dataset(
     return ds_similarities
 
 
+def get_neighbor_mask(
+    sims: xr.DataArray, minimum_timedelta_days: int | None = None
+) -> xr.DataArray:
+    """Mark the candidates that count as neighbors of a query state.
+
+    Parameters
+    ----------
+    sims : xr.DataArray
+        Similarities with the coordinates of query states and candidates.
+    minimum_timedelta_days : int | None, optional
+        Minimum time separation in days between query state and candidate, by
+        default None, i.e. only the query state itself is excluded.
+
+    Returns
+    -------
+    xr.DataArray
+        Boolean mask, True for candidates that are inside the calendar window, are
+        not the query state itself, and keep the minimum time separation.
+    """
+    is_query_state = (
+        (sims.c_init_time == sims.init_time)
+        & (sims.c_valid_time == sims.valid_time)
+        & (sims.c_ensemble_member == sims.ensemble_member)
+    )
+    mask = sims.m_is_near & ~is_query_state
+
+    if minimum_timedelta_days is not None:
+        separation = abs(sims.valid_time - sims.c_valid_time)
+        mask = mask & (separation >= np.timedelta64(minimum_timedelta_days, "D"))
+    return mask
+
+
 class WeatherGenerator:
     """Analog-based weather generator for creating synthetic weather trajectories.
 
@@ -977,33 +1009,39 @@ class WeatherGenerator:
 
     def get_similarities_k_closest_neighbors(
         self,
-        states: xr.DataArray,
+        states: xr.Dataset | xr.DataArray,
         k: int,
         minimum_timedelta_days: int | None = None,
         dim_states: str | None = None,
-    ) -> xr.Dataset:
-        """Get the k closest neighbors based on similarity measures.
+    ) -> xr.DataArray:
+        """Get the k closest neighbors (best analogs) of each query state.
 
-        Finds the k most similar historical states to the given query states
-        based on (precomputed) similarity measures.
+        The query state itself is never returned.
 
         Parameters
         ----------
-        states : xr.DataArray
-            Query states to find neighbors for.
+        states : xr.Dataset | xr.DataArray
+            Query states, with dayofyear, year, sample and ensemble_member.
         k : int
             Number of closest neighbors to return.
         minimum_timedelta_days : int | None, optional
-            Minimum time separation in days between query and candidate states, that
-            allows excluding analogs that are temporally close to the base state if
-            this is undesired. By default None, i.e. no restriction.
+            Minimum time separation in days between query and candidate states, to
+            exclude analogs that are not independent of the query state. By default
+            None, i.e. no restriction.
         dim_states : str | None, optional
-            Dimension name for states, by default None.
+            Dimension along which states holds several query states, by default
+            None, i.e. a single query state.
 
         Returns
         -------
-        xr.Dataset
-            Dataset containing the k closest neighbor states and their similarities.
+        xr.DataArray
+            Similarities of the k closest neighbors along the dimension "neighbor",
+            best analog first, with the coordinates of the neighbors.
+
+        Raises
+        ------
+        ValueError
+            If a query state has fewer than k admissible neighbors.
         """
         sims = self.ds_similarities.sel(
             dayofyear=states.dayofyear,
@@ -1011,32 +1049,22 @@ class WeatherGenerator:
             sample=states.sample,
             ensemble_member=states.ensemble_member,
         ).load()
-        sims_flattened = -sims.similarities.stack(
+        sims_flattened = sims.similarities.stack(
             flat_dim=[d for d in sims.dims if d != dim_states]
-        )  # assume that similarity increases the more similar the points are
-
-        if minimum_timedelta_days is not None:
-            keeps_minimum_distance = (
-                abs(
-                    (sims_flattened.valid_time - sims_flattened.c_valid_time)
-                    / np.timedelta64(1, "D")
-                )
-                >= minimum_timedelta_days
-            )
-        else:
-            keeps_minimum_distance = xr.ones_like(sims_flattened, dtype=bool)
-
-        return -sims_flattened.isel(
-            flat_dim=xr.apply_ufunc(
-                get_k_smallest_indices,
-                sims_flattened,
-                keeps_minimum_distance,
-                k,
-                input_core_dims=[["flat_dim"], ["flat_dim"], []],
-                output_core_dims=[["neighbor"]],
-                vectorize=True,
-            )
         )
+
+        # Similarities increase with similarity, so the closest neighbors have the
+        # smallest negative similarities.
+        indices = xr.apply_ufunc(
+            get_k_smallest_indices,
+            -sims_flattened,
+            get_neighbor_mask(sims_flattened, minimum_timedelta_days),
+            kwargs={"k": k},
+            input_core_dims=[["flat_dim"], ["flat_dim"]],
+            output_core_dims=[["neighbor"]],
+            vectorize=True,
+        )
+        return sims_flattened.isel(flat_dim=indices)
 
     def get_similarities_k_random_neighbors(
         self,
@@ -1080,16 +1108,9 @@ class WeatherGenerator:
             flat_dim=[d for d in sims.dims if d != dim_states]
         )  # assume that similarity increases the more similar the points are
 
-        if minimum_timedelta_days is not None:
-            keeps_minimum_distance = (
-                abs(
-                    (sims_flattened.valid_time - sims_flattened.c_valid_time)
-                    / np.timedelta64(1, "D")
-                )
-                >= minimum_timedelta_days
-            )
-        else:
-            keeps_minimum_distance = xr.ones_like(sims_flattened, dtype=bool)
+        keeps_minimum_distance = get_neighbor_mask(
+            sims_flattened, minimum_timedelta_days
+        )
 
         return -sims_flattened.isel(
             flat_dim=xr.apply_ufunc(
@@ -1331,7 +1352,7 @@ class WeatherGenerator:
                     + r"$t_{lead}$"
                     + f": {int((da_rand.c_lead_time / np.timedelta64(1, 'D')).data)}d "
                     + "$m$"
-                    + f": {da_rand.c_sample.data} "
+                    + f": {da_rand.c_ensemble_member.data} "
                 )
             else:
                 vt = da_rand.c_init_time + da_rand.c_lead_time
@@ -1339,7 +1360,7 @@ class WeatherGenerator:
                     r"$t_{valid}$"
                     + f": {np.datetime_as_string((vt).squeeze(), unit='D')} "
                     + "$m$"
-                    + f": {da_rand.c_sample.data} "
+                    + f": {da_rand.c_ensemble_member.data} "
                 )
         return fig
 
