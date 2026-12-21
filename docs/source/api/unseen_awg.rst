@@ -44,6 +44,14 @@ unseen\_awg.probability\_models module
    :show-inheritance:
    :undoc-members:
 
+unseen\_awg.sigma\_profiles module
+----------------------------------
+
+.. automodule:: unseen_awg.sigma_profiles
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 unseen\_awg.similarity\_measures module
 ---------------------------------------
 
@@ -56,6 +64,14 @@ unseen\_awg.simulate\_trajectory module
 ---------------------------------------
 
 .. automodule:: unseen_awg.simulate_trajectory
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+unseen\_awg.snakemake\_utils module
+-----------------------------------
+
+.. automodule:: unseen_awg.snakemake_utils
    :members:
    :show-inheritance:
    :undoc-members:

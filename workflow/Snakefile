@@ -151,49 +151,27 @@ rule all:
             sigma=config["sigma"],
             blocksize=5,
         ),
-        # impact_data_for_analysis=IMPACT_VARIABLES_WG,
-"""
-sample_trajectory=expand(
-    os.path.join(
-        config["paths"]["dir_simulations"],
-        f"wg_{DS_TYPE}"
-        + "_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_{hash_traj}/",
-        "{seed}_{sigma}_{blocksize}/trajectory.nc",
-    ),
-    hash_combine_circulation=get_params_hash(
-        f"preprocess_circulation_{DS_TYPE}"
-    ),
-    hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
-    hash_wg=get_params_hash("weather_generator"),
-    hash_traj=get_params_hash("simulate_trajectory"),
-    seed=0,
-    sigma=2.5,
-    blocksize=5,
-),
-# One tuning run per entry of the "probability_models" config section,
-# swept over forecast lead times and block sizes. Name and hash have to
-# travel together, so the models are looped over rather than expanded.
-tuned_wgs=[
-    path
-    for probability_model in config["probability_models"]
-    for path in expand(
-        os.path.join(
-            config["paths"]["dir_wgs"],
-            "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
-            "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}_optuna_study.pkl",
-        ),
-        merge_ds_type=DS_TYPE,
-        hash_combine_circulation=get_params_hash(
-            f"preprocess_circulation_{DS_TYPE}"
-        ),
-        hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
-        hash_wg=get_params_hash("weather_generator"),
-        probability_model=probability_model,
-        hash_tune=get_hash_tune(probability_model),
-        seed=0,
-        n_analogs=80,
-        forecast_lead_time_days=[3, 4, 7],
-        blocksize=[1, 2, 3],
-    )
-],
-"""
+        impact_data_for_analysis=IMPACT_VARIABLES_WG,
+        tuned_wgs=[
+            path
+            for probability_model in ["constant_sigma_tuning", "saturated_spread"]
+            for path in expand(
+                os.path.join(
+                    config["paths"]["dir_wgs"],
+                    "wg_{merge_ds_type}_{hash_combine_circulation}_{hash_merge_restructure_ds}_{hash_wg}_tune",
+                    "{seed}_{n_analogs}_{forecast_lead_time_days}_{blocksize}_{probability_model}_{hash_tune}_optuna_study.pkl",
+                ),
+                merge_ds_type=DS_TYPE,
+                hash_combine_circulation=get_params_hash(
+                    f"preprocess_circulation_{DS_TYPE}"
+                ),
+                hash_merge_restructure_ds=get_params_hash("merge_restructure_ds"),
+                hash_wg=get_params_hash("weather_generator"),
+                probability_model=probability_model,
+                hash_tune=get_hash_tune(probability_model),
+                seed=[0,1],  # multiple seeds to assess uncertainty in parameters
+                n_analogs=80,
+                forecast_lead_time_days=[3,4,7],
+                blocksize=[1,2,3],
+            )
+        ]

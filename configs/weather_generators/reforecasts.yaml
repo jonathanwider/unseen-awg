@@ -87,7 +87,7 @@ weather_generator:
   similarity: mse_similarity
   var: geopotential_height  # must be a one of the variables selected in "circulation" steps.
   window_size: 10
-  n_samples: 14  # setting this too low can cause unwanted consequences in simulations.
+  n_samples: 14  # setting this too low can cause unwanted consequences in simulations because it discards datapoints from the dataset.
   use_precomputed_similarities: True
   all_params:
     - "weather_generator.similarity"
