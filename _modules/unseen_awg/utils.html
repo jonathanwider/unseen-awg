@@ -70,7 +70,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -102,14 +102,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -119,6 +145,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -155,15 +187,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>
@@ -200,6 +236,8 @@
              
   <h1>Source code for unseen_awg.utils</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;Utility functions for unseen-awg.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
@@ -405,26 +443,36 @@
 <div class="viewcode-block" id="get_k_smallest_indices">
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_k_smallest_indices</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">mask</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get indices of k smallest values in an array after applying masking.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get indices of the k smallest admissible values, in ascending order.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    arr : NDArray</span>
-<span class="sd">        Array of values.</span>
+<span class="sd">        One-dimensional array of values. NaNs are never selected.</span>
 <span class="sd">    mask : NDArray</span>
-<span class="sd">        Boolean mask indicating valid elements.</span>
+<span class="sd">        Boolean mask, True for elements that may be selected.</span>
 <span class="sd">    k : int</span>
-<span class="sd">        Number of smallest indices to return.</span>
+<span class="sd">        Number of indices to return.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    NDArray</span>
-<span class="sd">        Indices of k smallest values.</span>
+<span class="sd">        Indices into arr of the k smallest admissible values, smallest first.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If k is not positive or exceeds the number of admissible values.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">masked_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logical_or</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">),</span> <span class="o">~</span><span class="n">mask</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">arr</span><span class="p">)</span>
-    <span class="n">partitioned_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="n">masked_arr</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">smallest_indices</span> <span class="o">=</span> <span class="n">partitioned_indices</span><span class="p">[:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">smallest_indices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">masked_arr</span><span class="p">[</span><span class="n">smallest_indices</span><span class="p">])[</span><span class="mi">1</span><span class="p">:]]</span></div>
+    <span class="n">indices_valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices_valid</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Cannot select k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> values, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">indices_valid</span><span class="p">)</span><span class="si">}</span><span class="s2"> are admissible.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">values</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">indices_valid</span><span class="p">]</span>
+    <span class="n">smallest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)[:</span><span class="n">k</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">indices_valid</span><span class="p">[</span><span class="n">smallest</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">smallest</span><span class="p">])]]</span></div>
 
 
 
@@ -518,6 +566,156 @@
             <span class="k">return</span> <span class="kc">False</span>
 
     <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="get_area_weights">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.utils.get_area_weights">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_area_weights</span><span class="p">(</span>
+    <span class="n">ds</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span> <span class="o">|</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span>
+    <span class="n">lat_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span>
+    <span class="n">lon_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;longitude&quot;</span><span class="p">,</span>
+    <span class="n">normalization</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;mean-one&quot;</span><span class="p">,</span> <span class="s2">&quot;sum-one&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;mean-one&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exact spherical cell-area weights for a regular lat/lon grid of cell centres.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ds: xr.Dataset | xr.DataArray</span>
+<span class="sd">        Dataset or DataArray carrying ``lat_name`` and ``lon_name`` as coordinates</span>
+<span class="sd">        holding cell-centre values. Only the coordinates are read.</span>
+<span class="sd">    normalization:</span>
+<span class="sd">        ``&quot;mean-one&quot;`` gives ``weights.mean() == 1`` (so ``weights.sum() == n_cells``),</span>
+<span class="sd">        which keeps weighted Euclidean distances on the same numerical scale as</span>
+<span class="sd">        unweighted ones. ``&quot;sum-one&quot;`` gives ``weights.sum() == 1``, i.e. a</span>
+<span class="sd">        probability measure, for area-weighted means and RMS values.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    xr.DataArray</span>
+<span class="sd">        Strictly positive 2-D weights on ``(lat_name, lon_name)``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a coordinate has fewer than two points, is not uniformly spaced, or if</span>
+<span class="sd">        ``normalization`` is not recognised.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">lat</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">lat_name</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;float64&quot;</span><span class="p">)</span>
+    <span class="n">lon</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">lon_name</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;float64&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">edges</span><span class="p">(</span><span class="n">c</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">]:</span>
+        <span class="n">d</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: need &gt;= 2 points to infer cell size&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: non-uniform spacing </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">half</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>  <span class="c1"># signed -&gt; works for ascending or descending</span>
+        <span class="k">return</span> <span class="n">c</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="n">c</span> <span class="o">+</span> <span class="n">half</span>
+
+    <span class="n">lat_lo</span><span class="p">,</span> <span class="n">lat_hi</span> <span class="o">=</span> <span class="n">edges</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span>
+    <span class="n">lon_lo</span><span class="p">,</span> <span class="n">lon_hi</span> <span class="o">=</span> <span class="n">edges</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span>
+
+    <span class="n">lat_lo</span> <span class="o">=</span> <span class="n">lat_lo</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="mf">90.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>  <span class="c1"># pole-adjacent rows are half cells</span>
+    <span class="n">lat_hi</span> <span class="o">=</span> <span class="n">lat_hi</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="mf">90.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>
+
+    <span class="n">dsin</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">lat_hi</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">lat_lo</span><span class="p">)))</span>
+    <span class="n">dlon</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">lon_hi</span> <span class="o">-</span> <span class="n">lon_lo</span><span class="p">))</span>
+
+    <span class="n">w</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="p">(</span><span class="n">dsin</span> <span class="o">*</span> <span class="n">dlon</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">lat_name</span><span class="p">,</span> <span class="n">lon_name</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">normalization</span> <span class="o">==</span> <span class="s2">&quot;mean-one&quot;</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">normalization</span> <span class="o">==</span> <span class="s2">&quot;sum-one&quot;</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;unknown normalization </span><span class="si">{</span><span class="n">normalization</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">w</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">&quot;area_weights&quot;</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Attribute recording which area weighting a stored circulation variable carries.</span>
+<span class="n">AREA_WEIGHTING_ATTR</span> <span class="o">=</span> <span class="s2">&quot;area_weighting&quot;</span>
+<span class="n">AREA_WEIGHTING_SQRT_MEAN_ONE</span> <span class="o">=</span> <span class="s2">&quot;sqrt_mean_one&quot;</span>
+<span class="n">AREA_WEIGHTING_NONE</span> <span class="o">=</span> <span class="s2">&quot;none&quot;</span>
+
+
+<div class="viewcode-block" id="apply_sqrt_area_weighting">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_sqrt_area_weighting</span><span class="p">(</span><span class="n">da</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Scale a field by the square root of its mean-one cell-area weights.</span>
+
+<span class="sd">    A plain Euclidean distance between fields scaled this way equals the</span>
+<span class="sd">    area-weighted distance between the original fields, so the weighting is paid</span>
+<span class="sd">    once in preprocessing rather than in every similarity evaluation. The applied</span>
+<span class="sd">    weighting is recorded in ``attrs[&quot;area_weighting&quot;]`` so that readers can undo</span>
+<span class="sd">    it with :func:`undo_area_weighting`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    da : xr.DataArray</span>
+<span class="sd">        Field on a regular ``latitude``/``longitude`` grid.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    xr.DataArray</span>
+<span class="sd">        Scaled field with the attrs of ``da`` plus ``attrs[&quot;area_weighting&quot;]``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">sqrt_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">get_area_weights</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="n">normalization</span><span class="o">=</span><span class="s2">&quot;mean-one&quot;</span><span class="p">))</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="p">(</span><span class="n">da</span> <span class="o">*</span> <span class="n">sqrt_weights</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">*</span><span class="n">da</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="p">,</span> <span class="n">AREA_WEIGHTING_ATTR</span><span class="p">:</span> <span class="n">AREA_WEIGHTING_SQRT_MEAN_ONE</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+
+<div class="viewcode-block" id="undo_area_weighting">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.utils.undo_area_weighting">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">undo_area_weighting</span><span class="p">(</span><span class="n">da</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the physical field of a variable stored with area weighting.</span>
+
+<span class="sd">    Reverses :func:`apply_sqrt_area_weighting` according to</span>
+<span class="sd">    ``attrs[&quot;area_weighting&quot;]``. The weights are recomputed from the coordinates</span>
+<span class="sd">    of ``da``, so ``da`` may be any selection that keeps the full</span>
+<span class="sd">    ``latitude``/``longitude`` grid.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    da : xr.DataArray</span>
+<span class="sd">        Field read from a preprocessed circulation store.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    xr.DataArray</span>
+<span class="sd">        Unweighted field, without the ``area_weighting`` attr.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``attrs[&quot;area_weighting&quot;]`` is missing or unknown. Stores written before</span>
+<span class="sd">        the attr was introduced must be regenerated by rerunning</span>
+<span class="sd">        ``merge_restructure_ds``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">AREA_WEIGHTING_ATTR</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Variable </span><span class="si">{</span><span class="n">da</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has no &#39;</span><span class="si">{</span><span class="n">AREA_WEIGHTING_ATTR</span><span class="si">}</span><span class="s2">&#39; attribute, so it is &quot;</span>
+            <span class="s2">&quot;unknown whether it was area weighted. Regenerate the dataset by &quot;</span>
+            <span class="s2">&quot;rerunning the &#39;merge_restructure_ds&#39; and &#39;to_year_dayofyear_format&#39; rules.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">weighting</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="n">AREA_WEIGHTING_ATTR</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">weighting</span> <span class="o">==</span> <span class="n">AREA_WEIGHTING_NONE</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">weighting</span> <span class="o">==</span> <span class="n">AREA_WEIGHTING_SQRT_MEAN_ONE</span><span class="p">:</span>
+        <span class="n">sqrt_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">get_area_weights</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="n">normalization</span><span class="o">=</span><span class="s2">&quot;mean-one&quot;</span><span class="p">))</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="p">(</span><span class="n">da</span> <span class="o">/</span> <span class="n">sqrt_weights</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">*</span><span class="n">da</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Variable </span><span class="si">{</span><span class="n">da</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has unknown </span><span class="si">{</span><span class="n">AREA_WEIGHTING_ATTR</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">weighting</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">da</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">AREA_WEIGHTING_ATTR</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">res</span></div>
 
 </pre></div>
 

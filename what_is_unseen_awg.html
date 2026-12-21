@@ -73,7 +73,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -105,14 +105,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -122,6 +148,12 @@
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -158,15 +190,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/unseen_awg.html#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/unseen_awg.html#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>

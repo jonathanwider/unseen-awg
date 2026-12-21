@@ -70,7 +70,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -102,14 +102,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -119,6 +145,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -155,15 +187,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>
@@ -199,12 +235,33 @@
            <div itemprop="articleBody">
              
   <h1>Source code for unseen_awg.probability_models</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span></span><span class="sd">&quot;&quot;&quot;Probability models used when sampling analog states.</span>
+
+<span class="sd">A probability model turns similarities between the true next state and the</span>
+<span class="sd">candidate states into unnormalized log probabilities. It is composed of two</span>
+<span class="sd">orthogonal pieces:</span>
+
+<span class="sd">* a SigmaModel, providing the standard deviation that scales the similarities,</span>
+<span class="sd">  either constant or varying with the day of the year, and</span>
+<span class="sd">* a sequence of CandidateConstraint objects, each excluding candidates whose</span>
+<span class="sd">  coordinates are not admissible.</span>
+
+<span class="sd">Composing these avoids defining one class per combination of sigma model and</span>
+<span class="sd">constraints. Models can also be built from plain (JSON/YAML serializable)</span>
+<span class="sd">specifications via build_probability_model, which allows selecting a model from</span>
+<span class="sd">a configuration file. See validate_probability_model_spec to check such a</span>
+<span class="sd">specification without having to construct the model.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">entropy</span>
 
 
 <div class="viewcode-block" id="ProbabilityModel">
@@ -232,8 +289,7 @@
 <span class="sd">            Positional arguments for model initialization.</span>
 <span class="sd">        **kwargs : Any</span>
 <span class="sd">            Keyword arguments for model initialization.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">pass</span></div>
+<span class="sd">        &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="ProbabilityModel.unnormalized_log_probability">
@@ -261,8 +317,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        NDArray</span>
 <span class="sd">            Unnormalized log probabilities for each candidate.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">pass</span></div>
+<span class="sd">        &quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="ProbabilityModel.sample">
@@ -305,25 +360,78 @@
         <span class="k">return</span> <span class="n">gumbel_max_sample</span><span class="p">(</span>
             <span class="n">unnormalized_logp</span><span class="o">=</span><span class="n">unnormalized_logp</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span>
         <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ProbabilityModel.get_entropy">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel.get_entropy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_entropy</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+        <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+        <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unnormalized_log_probability</span><span class="p">(</span>
+            <span class="n">similarities</span><span class="o">=</span><span class="n">similarities</span><span class="p">,</span>
+            <span class="n">coords_s_next</span><span class="o">=</span><span class="n">coords_s_next</span><span class="p">,</span>
+            <span class="n">coords_candidates</span><span class="o">=</span><span class="n">coords_candidates</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">entropy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">logits</span> <span class="o">-</span> <span class="n">logits</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span></div>
 </div>
 
 
 
-<div class="viewcode-block" id="NormalProbabilityModel">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityModel</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<div class="viewcode-block" id="SigmaModel">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SigmaModel</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Probability model assuming probabilities follow a normal distribution.</span>
+<span class="sd">    Abstract base class for the standard deviation used to scale similarities.</span>
+
+<span class="sd">    A sigma model provides the standard deviation sigma that converts</span>
+<span class="sd">    similarities into unnormalized log probabilities. Implementations may return</span>
+<span class="sd">    a fixed value or one that depends on the coordinates of the true next state,</span>
+<span class="sd">    for example on its day of the year.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="SigmaModel.sigma_for">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel.sigma_for">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sigma_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the standard deviation to be used for a given next state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            Standard deviation for the similarity weighting.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">args</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="ConstantSigma">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConstantSigma</span><span class="p">(</span><span class="n">SigmaModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Standard deviation that is the same for all states.</span>
 
 <span class="sd">    If combined with MSE similarities, this amounts to assuming a normal</span>
 <span class="sd">    distribution centered at s_next with a given standard deviation sigma.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-<div class="viewcode-block" id="NormalProbabilityModel.__init__">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel.__init__">[docs]</a>
+<div class="viewcode-block" id="ConstantSigma.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Initialize the Normal Probability Model.</span>
+<span class="sd">        Initialize the constant sigma model.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -338,6 +446,546 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">assert</span> <span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Sigma must be a positive value&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">sigma</span></div>
+
+
+<div class="viewcode-block" id="ConstantSigma.sigma_for">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma.sigma_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sigma_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the constant standard deviation.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state (unused in this model).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            Standard deviation for the similarity weighting.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DayOfYearSigma">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DayOfYearSigma</span><span class="p">(</span><span class="n">SigmaModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Standard deviation that varies with the day of the year.</span>
+
+<span class="sd">    This model rescales an arbitrary strictly positive profile of sigma values</span>
+<span class="sd">    over the day of the year, reflecting changes in the variability of the</span>
+<span class="sd">    atmosphere over the year. Day of year being a finite domain, such a profile</span>
+<span class="sd">    is the general strictly positive function of it, tabulated.</span>
+
+<span class="sd">    How the profile is obtained, for example as an ensemble spread climatology,</span>
+<span class="sd">    is not a concern of this model, see the module sigma_profiles.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="DayOfYearSigma.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the day of year sigma model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sigma : float</span>
+<span class="sd">            Amplitude factor for the profile.</span>
+<span class="sd">            Must be a positive value.</span>
+<span class="sd">        sigma_dayofyear : xr.DataArray</span>
+<span class="sd">            Sigma values for each day of the year, indexed by &quot;dayofyear&quot;.</span>
+<span class="sd">            Must be strictly positive.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        AssertionError</span>
+<span class="sd">            If sigma or any value of the profile is not positive.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Sigma is split into amplitude and profile to allow rescaling the latter.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Sigma must be a positive value&quot;</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">sigma_dayofyear</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">sigma</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sigma_dayofyear</span> <span class="o">=</span> <span class="n">sigma_dayofyear</span></div>
+
+
+<div class="viewcode-block" id="DayOfYearSigma.sigma_for">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma.sigma_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sigma_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the standard deviation for the day of year of the next state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            Profile value of that day of the year, scaled by the amplitude.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sigma_dayofyear</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
+                <span class="n">dayofyear</span><span class="o">=</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">dayofyear</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># The profile is summarized rather than shown, as it holds one value per</span>
+        <span class="c1"># day of the year.</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(sigma=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="si">!r}</span><span class="s2">, sigma_dayofyear=&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma_dayofyear</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> values in&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot; [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma_dayofyear</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">,&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma_dayofyear</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">]&gt;)&quot;</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="CandidateConstraint">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CandidateConstraint</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Abstract base class for restrictions on the coordinates of candidate states.</span>
+
+<span class="sd">    A constraint reports which candidates are not admissible. Probability models</span>
+<span class="sd">    set the unnormalized log probability of excluded candidates to negative</span>
+<span class="sd">    infinity, so that they are never sampled.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="CandidateConstraint.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint.excluded">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return a boolean mask that is True for candidates to be excluded.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state.</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True where a candidate must not be sampled.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">args</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="NotLargerThanFixedDate">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">CandidateConstraint</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Constraint excluding candidates whose valid time is later than a fixed date.</span>
+
+<span class="sd">    This mimics a forecast setting, in which states that have not been observed</span>
+<span class="sd">    yet at the time the forecast is issued may not be used as analogs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NotLargerThanFixedDate.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the maximum date restriction.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        date_max : np.datetime64</span>
+<span class="sd">            Maximum allowed date for candidate states.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">date_max</span> <span class="o">=</span> <span class="n">date_max</span></div>
+
+
+<div class="viewcode-block" id="NotLargerThanFixedDate.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate.excluded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Exclude candidates with a valid time after the maximum date.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state (unused in this constraint).</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True where the valid time is later than date_max.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">date_max</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="AssureMoreThanNDaysDistance">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">CandidateConstraint</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Constraint assuring a time separation of more than n_days days.</span>
+
+<span class="sd">    Candidates within n_days days of the true next state are excluded, both</span>
+<span class="sd">    bounds included, so that whatever is sampled lies strictly more than n_days</span>
+<span class="sd">    days away from it. This avoids sampling states that are essentially the state</span>
+<span class="sd">    to be predicted itself.</span>
+
+<span class="sd">    Like ExcludeDatesInWindow, this excludes a window with inclusive boundaries.</span>
+<span class="sd">    The window is centred on the true next state and therefore moves along the</span>
+<span class="sd">    trajectory, whereas the window of ExcludeDatesInWindow is the same at every</span>
+<span class="sd">    step.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="AssureMoreThanNDaysDistance.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the time separation.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        n_days : int</span>
+<span class="sd">            Radius in days of the excluded window around the true next state.</span>
+<span class="sd">            Candidates exactly n_days days away are still excluded, so the</span>
+<span class="sd">            smallest admissible separation is n_days + 1 days.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_days</span> <span class="o">=</span> <span class="n">n_days</span></div>
+
+
+<div class="viewcode-block" id="AssureMoreThanNDaysDistance.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance.excluded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Exclude candidates that are too close in time to the true next state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state.</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True where a candidate is at most n_days days away</span>
+<span class="sd">            from the true next state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span>
+            <span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span>
+        <span class="p">)</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_days</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ExcludeDatesInWindow">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExcludeDatesInWindow</span><span class="p">(</span><span class="n">CandidateConstraint</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Constraint excluding candidates whose valid time falls in a date window.</span>
+
+<span class="sd">    Like AssureMoreThanNDaysDistance, this excludes a window with inclusive</span>
+<span class="sd">    boundaries. The window is given as two dates and is therefore the same at</span>
+<span class="sd">    every step, whereas the window of AssureMoreThanNDaysDistance is centred on</span>
+<span class="sd">    the true next state and moves along the trajectory.</span>
+
+<span class="sd">    It holds out a period while leaving the rest of the record available as</span>
+<span class="sd">    analogs. Placing it over the verification period of an analog forecast, from</span>
+<span class="sd">    its initialization past its target time, prevents the forecast from sampling</span>
+<span class="sd">    the states it is meant to predict. Placing it over an observed episode keeps</span>
+<span class="sd">    a simulation from reproducing that episode.</span>
+
+<span class="sd">    Two specification kinds build this constraint, &quot;exclude_dates_in_window&quot;,</span>
+<span class="sd">    which states the window as two dates, and &quot;exclude_forecast_window&quot;, which</span>
+<span class="sd">    derives it from the dates of a forecast setting.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ExcludeDatesInWindow.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window_start</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">,</span> <span class="n">window_end</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the excluded window.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        window_start : np.datetime64</span>
+<span class="sd">            First excluded date, inclusive.</span>
+<span class="sd">        window_end : np.datetime64</span>
+<span class="sd">            Last excluded date, inclusive.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        AssertionError</span>
+<span class="sd">            If the window ends before it starts.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="n">window_start</span> <span class="o">&lt;=</span> <span class="n">window_end</span><span class="p">,</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Window ends at </span><span class="si">{</span><span class="n">window_end</span><span class="si">}</span><span class="s2">, before it starts at </span><span class="si">{</span><span class="n">window_start</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window_start</span> <span class="o">=</span> <span class="n">window_start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window_end</span> <span class="o">=</span> <span class="n">window_end</span></div>
+
+
+<div class="viewcode-block" id="ExcludeDatesInWindow.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow.excluded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Exclude candidates whose valid time lies inside the window.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state (unused in this constraint).</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True where a candidate falls between window_start and</span>
+<span class="sd">            window_end, both bounds included.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">window_start</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span>
+            <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">window_end</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NotLargerThanMaxLeadTime">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NotLargerThanMaxLeadTime</span><span class="p">(</span><span class="n">CandidateConstraint</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Constraint restricting candidates to short lead times.</span>
+
+<span class="sd">    Candidates whose lead time, that is valid_time minus init_time, exceeds</span>
+<span class="sd">    lt_max are excluded. This restricts the analogs to the part of a reforecast</span>
+<span class="sd">    dataset that is still close to the observed state.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NotLargerThanMaxLeadTime.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lt_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the maximum lead time restriction.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        lt_max : np.timedelta64</span>
+<span class="sd">            Maximal lead time allowed for candidates, inclusive.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lt_max</span> <span class="o">=</span> <span class="n">lt_max</span></div>
+
+
+<div class="viewcode-block" id="NotLargerThanMaxLeadTime.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime.excluded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Exclude candidates whose lead time is larger than the maximum lead time.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state (unused in this constraint).</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True where the lead time exceeds lt_max.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">init_time</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">lt_max</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="AvoidDirectRepeats">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AvoidDirectRepeats</span><span class="p">(</span><span class="n">CandidateConstraint</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Constraint excluding the base state of the transition from the candidates.</span>
+
+<span class="sd">    A candidate that is the state directly preceding the true next state within</span>
+<span class="sd">    the same trajectory is an exact repeat of the base state and is excluded.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="AvoidDirectRepeats.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the direct repeat restriction.</span>
+
+<span class="sd">        No parameters are required, the base state is identified from the</span>
+<span class="sd">        coordinates of the true next state.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="AvoidDirectRepeats.excluded">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats.excluded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Exclude the candidate that is a direct repeat of the base state.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coords_s_next : xr.Dataset</span>
+<span class="sd">            Coordinates of the true next state.</span>
+<span class="sd">        coords_candidates : xr.Dataset</span>
+<span class="sd">            Coordinates of candidate states.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.DataArray or NDArray</span>
+<span class="sd">            Boolean mask, True for the direct repeat of the base state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="p">(</span>
+                <span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
+                <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span>
+            <span class="p">)</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">init_time</span> <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">ensemble_member</span> <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="apply_constraints">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.apply_constraints">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_constraints</span><span class="p">(</span>
+    <span class="n">logits</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
+    <span class="n">constraints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CandidateConstraint</span><span class="p">],</span>
+    <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+    <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Set the unnormalized log probability of excluded candidates to -infinity.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    logits : NDArray</span>
+<span class="sd">        Unnormalized log probabilities for each candidate. Modified in place.</span>
+<span class="sd">    constraints : Sequence of CandidateConstraint</span>
+<span class="sd">        Restrictions on the coordinates of the candidate states. An empty</span>
+<span class="sd">        sequence leaves the logits unchanged.</span>
+<span class="sd">    coords_s_next : xr.Dataset</span>
+<span class="sd">        Coordinates of the true next state.</span>
+<span class="sd">    coords_candidates : xr.Dataset</span>
+<span class="sd">        Coordinates of candidate states.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    NDArray</span>
+<span class="sd">        Unnormalized log probabilities, with excluded candidates set to</span>
+<span class="sd">        negative infinity.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    AssertionError</span>
+<span class="sd">        If the constraints exclude every candidate.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">constraints</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">logits</span>
+
+    <span class="n">masks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">constraint</span><span class="o">.</span><span class="n">excluded</span><span class="p">(</span>
+            <span class="n">coords_s_next</span><span class="o">=</span><span class="n">coords_s_next</span><span class="p">,</span> <span class="n">coords_candidates</span><span class="o">=</span><span class="n">coords_candidates</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">constraints</span>
+    <span class="p">]</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reduce</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logical_or</span><span class="p">,</span> <span class="n">masks</span><span class="p">))</span>
+
+    <span class="k">assert</span> <span class="p">(</span><span class="o">~</span><span class="n">mask</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;No candidate found that satisfies the constraints </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="o">+</span> <span class="s2">&quot; Consider using a more recent starting point or relaxing the&quot;</span>
+        <span class="o">+</span> <span class="s2">&quot; constraints.&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">logits</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="k">return</span> <span class="n">logits</span></div>
+
+
+
+<div class="viewcode-block" id="NormalProbabilityModel">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityModel</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Probability model assuming probabilities follow a normal distribution.</span>
+
+<span class="sd">    If combined with MSE similarities, this amounts to assuming a normal</span>
+<span class="sd">    distribution centered at s_next, with a standard deviation provided by a</span>
+<span class="sd">    SigmaModel. Candidates excluded by any of the constraints receive zero</span>
+<span class="sd">    probability.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A model with constant sigma and no restrictions on the candidates:</span>
+
+<span class="sd">    &gt;&gt;&gt; model = NormalProbabilityModel(sigma=2.5)</span>
+
+<span class="sd">    A forecast-like model with a seasonally varying sigma that keeps a minimum</span>
+<span class="sd">    distance in time between the candidates and the true next state:</span>
+
+<span class="sd">    &gt;&gt;&gt; model = NormalProbabilityModel(</span>
+<span class="sd">    ...     sigma=DayOfYearSigma(sigma=2.5, sigma_dayofyear=sigma_clim),</span>
+<span class="sd">    ...     constraints=[</span>
+<span class="sd">    ...         NotLargerThanFixedDate(date_max=date_max),</span>
+<span class="sd">    ...         AssureMoreThanNDaysDistance(n_days=5),</span>
+<span class="sd">    ...     ],</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NormalProbabilityModel.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="p">:</span> <span class="n">SigmaModel</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">constraints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CandidateConstraint</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the normal probability model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sigma : SigmaModel or float</span>
+<span class="sd">            Standard deviation for the similarity weighting. A float is</span>
+<span class="sd">            interpreted as a ConstantSigma.</span>
+<span class="sd">        constraints : Sequence of CandidateConstraint, optional</span>
+<span class="sd">            Restrictions on the coordinates of the candidate states, by default</span>
+<span class="sd">            no restrictions are imposed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sigma_model</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">sigma</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sigma</span><span class="p">,</span> <span class="n">SigmaModel</span><span class="p">)</span> <span class="k">else</span> <span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constraints</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="NormalProbabilityModel.unnormalized_log_probability">
@@ -356,43 +1004,69 @@
 <span class="sd">        similarities : NDArray</span>
 <span class="sd">            Similarity values for candidate states.</span>
 <span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state (unused in this model).</span>
+<span class="sd">            Coordinates of the true next state.</span>
 <span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states (unused in this model).</span>
+<span class="sd">            Coordinates of candidate states.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        NDArray</span>
-<span class="sd">            Unnormalized log probabilities for each candidate.</span>
+<span class="sd">            Unnormalized log probabilities for each candidate, with candidates</span>
+<span class="sd">            excluded by the constraints set to negative infinity.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        AssertionError</span>
+<span class="sd">            If the constraints exclude every candidate.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span></div>
-</div>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma_model</span><span class="o">.</span><span class="n">sigma_for</span><span class="p">(</span><span class="n">coords_s_next</span><span class="o">=</span><span class="n">coords_s_next</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">apply_constraints</span><span class="p">(</span>
+            <span class="n">logits</span><span class="o">=</span><span class="n">logits</span><span class="p">,</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">constraints</span><span class="p">,</span>
+            <span class="n">coords_s_next</span><span class="o">=</span><span class="n">coords_s_next</span><span class="p">,</span>
+            <span class="n">coords_candidates</span><span class="o">=</span><span class="n">coords_candidates</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(sigma=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma_model</span><span class="si">!r}</span><span class="s2">,&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot; constraints=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraints</span><span class="p">)</span><span class="si">!r}</span><span class="s2">)&quot;</span>
+        <span class="p">)</span></div>
 
 
 
-<div class="viewcode-block" id="UniformProbabilityModel">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">UniformProbabilityModel</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<div class="viewcode-block" id="UniformProbability">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UniformProbability</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Probability model that assigns equal probability to all candidates.</span>
 
-<span class="sd">    This model treats all candidate states as equally likely,</span>
-<span class="sd">    regardless of their similarities or coordinates.</span>
+<span class="sd">    This model treats all candidate states as equally likely, regardless of</span>
+<span class="sd">    their similarities. Candidates excluded by any of the constraints receive</span>
+<span class="sd">    zero probability.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-<div class="viewcode-block" id="UniformProbabilityModel.__init__">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="UniformProbability.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">constraints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CandidateConstraint</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Initialize the Uniform Probability Model.</span>
 
-<span class="sd">        No parameters are required, as all candidates are treated equally.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        constraints : Sequence of CandidateConstraint, optional</span>
+<span class="sd">            Restrictions on the coordinates of the candidate states, by default</span>
+<span class="sd">            no restrictions are imposed, so that all candidates are treated</span>
+<span class="sd">            equally.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">pass</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constraints</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="UniformProbabilityModel.unnormalized_log_probability">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel.unnormalized_log_probability">[docs]</a>
+<div class="viewcode-block" id="UniformProbability.unnormalized_log_probability">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability.unnormalized_log_probability">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unnormalized_log_probability</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
@@ -402,7 +1076,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Compute unnormalized log probabilities.</span>
 
-<span class="sd">        Returns a constant value of 1 for all candidates,</span>
+<span class="sd">        Returns a constant value of 1 for all admissible candidates,</span>
 <span class="sd">        effectively making them uniformly probable.</span>
 
 <span class="sd">        Parameters</span>
@@ -410,88 +1084,553 @@
 <span class="sd">        similarities : NDArray</span>
 <span class="sd">            Similarity values for candidate states (ignored in this model).</span>
 <span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state (ignored in this model).</span>
+<span class="sd">            Coordinates of the true next state.</span>
 <span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states (ignored in this model).</span>
+<span class="sd">            Coordinates of candidate states.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        NDArray</span>
-<span class="sd">            Constant array of ones, representing uniform probabilities.</span>
+<span class="sd">            Constant array of ones, representing uniform probabilities, with</span>
+<span class="sd">            candidates excluded by the constraints set to negative infinity.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        AssertionError</span>
+<span class="sd">            If the constraints exclude every candidate.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">similarities</span> <span class="o">*</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">1</span></div>
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">similarities</span> <span class="o">*</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">1</span>
+
+        <span class="k">return</span> <span class="n">apply_constraints</span><span class="p">(</span>
+            <span class="n">logits</span><span class="o">=</span><span class="n">logits</span><span class="p">,</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">constraints</span><span class="p">,</span>
+            <span class="n">coords_s_next</span><span class="o">=</span><span class="n">coords_s_next</span><span class="p">,</span>
+            <span class="n">coords_candidates</span><span class="o">=</span><span class="n">coords_candidates</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(constraints=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraints</span><span class="p">)</span><span class="si">!r}</span><span class="s2">)&quot;</span></div>
+
+
+
+<span class="c1"># Registries mapping the &quot;kind&quot; of a specification to the class implementing it.</span>
+<span class="n">PROBABILITY_MODEL_KINDS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">ProbabilityModel</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;normal&quot;</span><span class="p">:</span> <span class="n">NormalProbabilityModel</span><span class="p">,</span>
+    <span class="s2">&quot;uniform&quot;</span><span class="p">:</span> <span class="n">UniformProbability</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">SIGMA_MODEL_KINDS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">SigmaModel</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;constant&quot;</span><span class="p">:</span> <span class="n">ConstantSigma</span><span class="p">,</span>
+    <span class="s2">&quot;dayofyear&quot;</span><span class="p">:</span> <span class="n">DayOfYearSigma</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">CANDIDATE_CONSTRAINT_KINDS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">CandidateConstraint</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;not_larger_than_fixed_date&quot;</span><span class="p">:</span> <span class="n">NotLargerThanFixedDate</span><span class="p">,</span>
+    <span class="s2">&quot;assure_more_than_n_days_distance&quot;</span><span class="p">:</span> <span class="n">AssureMoreThanNDaysDistance</span><span class="p">,</span>
+    <span class="c1"># Two ways of specifying an ExcludeDatesInWindow: &quot;exclude_dates_in_window&quot;</span>
+    <span class="c1"># states the window itself and needs nothing injected, &quot;exclude_forecast_window&quot;</span>
+    <span class="c1"># derives it from the dates a forecast setting supplies.</span>
+    <span class="s2">&quot;exclude_dates_in_window&quot;</span><span class="p">:</span> <span class="n">ExcludeDatesInWindow</span><span class="p">,</span>
+    <span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">:</span> <span class="n">ExcludeDatesInWindow</span><span class="p">,</span>
+    <span class="s2">&quot;not_larger_than_max_lead_time&quot;</span><span class="p">:</span> <span class="n">NotLargerThanMaxLeadTime</span><span class="p">,</span>
+    <span class="s2">&quot;avoid_direct_repeats&quot;</span><span class="p">:</span> <span class="n">AvoidDirectRepeats</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># Keys each kind expects in its specification. Parameters that are only known at</span>
+<span class="c1"># run time, such as the amplitude of sigma, the maximum date of a forecast, or a</span>
+<span class="c1"># profile computed from the dataset, are injected by the caller of</span>
+<span class="c1"># build_probability_model and therefore do not appear here.</span>
+<span class="n">_SIGMA_SPEC_KEYS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;constant&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(),</span>
+    <span class="c1"># &quot;profile&quot; describes how the caller builds sigma_dayofyear, see the module</span>
+    <span class="c1"># sigma_profiles. It is opaque here and not consumed by DayOfYearSigma.</span>
+    <span class="s2">&quot;dayofyear&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;profile&quot;</span><span class="p">}),</span>
+<span class="p">}</span>
+
+<span class="n">_CONSTRAINT_SPEC_KEYS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;not_larger_than_fixed_date&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(),</span>
+    <span class="s2">&quot;assure_more_than_n_days_distance&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;n_days&quot;</span><span class="p">}),</span>
+    <span class="c1"># The window is stated outright, as two dates. Nothing has to be injected, so</span>
+    <span class="c1"># this kind can be used wherever the period to exclude is known in advance.</span>
+    <span class="s2">&quot;exclude_dates_in_window&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;date_start&quot;</span><span class="p">,</span> <span class="s2">&quot;date_end&quot;</span><span class="p">}),</span>
+    <span class="c1"># The window spans the dates that date_max and date_protected_end enclose, so</span>
+    <span class="c1"># that it follows the setting it protects whatever its lead time. Only the</span>
+    <span class="c1"># margin around date_protected_end is a free choice.</span>
+    <span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;extra_days&quot;</span><span class="p">}),</span>
+    <span class="s2">&quot;not_larger_than_max_lead_time&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;lt_max_days&quot;</span><span class="p">}),</span>
+    <span class="s2">&quot;avoid_direct_repeats&quot;</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="c1"># Kinds that are anchored at one of the dates supplied at build time. These</span>
+<span class="c1"># change with the initialization time of a forecast and are therefore not part of</span>
+<span class="c1"># a specification.</span>
+<span class="n">_CONSTRAINT_KINDS_USING_DATE_MAX</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;not_larger_than_fixed_date&quot;</span><span class="p">,</span> <span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">_CONSTRAINT_KINDS_USING_DATE_PROTECTED_END</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">})</span>
+
+
+<div class="viewcode-block" id="normalize_spec">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.normalize_spec">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return a specification as a dictionary with a &quot;kind&quot; entry.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping or str</span>
+<span class="sd">        Specification, either a mapping containing a &quot;kind&quot; entry or a bare</span>
+<span class="sd">        string naming the kind.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Specification as a dictionary.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the specification is not a mapping or a string, or if a mapping does</span>
+<span class="sd">        not contain a &quot;kind&quot; entry.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="n">spec</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Expected a mapping or a string as specification, got </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="s2">&quot;kind&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Specification </span><span class="si">{</span><span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> is missing the key &#39;kind&#39;.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="validate_spec_keys">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_spec_keys</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">expected_keys</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Check the &quot;kind&quot; of a specification and the keys it provides.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping</span>
+<span class="sd">        Specification, containing a &quot;kind&quot; entry and the parameters of that kind.</span>
+<span class="sd">    expected_keys : Mapping of str to frozenset of str</span>
+<span class="sd">        Keys expected for each known kind.</span>
+<span class="sd">    what : str</span>
+<span class="sd">        Name of the thing being validated, used in error messages.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Parameters of the specification, that is the specification without its</span>
+<span class="sd">        &quot;kind&quot; entry.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the kind is unknown, or if keys are missing or unexpected.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">spec</span><span class="p">[</span><span class="s2">&quot;kind&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">expected_keys</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Unknown </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; Available kinds: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">expected_keys</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">&quot;kind&quot;</span><span class="p">}</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">expected_keys</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">unexpected</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">params</span><span class="p">)</span> <span class="o">-</span> <span class="n">expected_keys</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> is missing the keys </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unexpected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> got unexpected keys </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unexpected</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; Expected keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">expected_keys</span><span class="p">[</span><span class="n">kind</span><span class="p">])</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">params</span></div>
+
+
+
+<div class="viewcode-block" id="validate_probability_model_spec">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_probability_model_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Check that a probability model specification is complete and consistent.</span>
+
+<span class="sd">    This validates the structure of a specification without constructing the</span>
+<span class="sd">    model, so that it can be called before any data is loaded, for example while</span>
+<span class="sd">    the workflow&#39;s job graph is being built.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping</span>
+<span class="sd">        Probability model specification. Recognized keys are &quot;kind&quot;, one of the</span>
+<span class="sd">        keys of PROBABILITY_MODEL_KINDS and &quot;normal&quot; by default, &quot;sigma&quot;, the</span>
+<span class="sd">        specification of the sigma model, required for the &quot;normal&quot; kind and</span>
+<span class="sd">        forbidden otherwise, and &quot;constraints&quot;, a sequence of constraint</span>
+<span class="sd">        specifications, empty by default.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the specification contains unknown kinds or keys, or if required keys</span>
+<span class="sd">        are missing.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; validate_probability_model_spec(</span>
+<span class="sd">    ...     {</span>
+<span class="sd">    ...         &quot;sigma&quot;: {</span>
+<span class="sd">    ...             &quot;kind&quot;: &quot;dayofyear&quot;,</span>
+<span class="sd">    ...             &quot;profile&quot;: {</span>
+<span class="sd">    ...                 &quot;kind&quot;: &quot;ensemble_spread_at_lead_time&quot;,</span>
+<span class="sd">    ...                 &quot;lead_time_days&quot;: 4,</span>
+<span class="sd">    ...                 &quot;half_window_size&quot;: 30,</span>
+<span class="sd">    ...             },</span>
+<span class="sd">    ...         },</span>
+<span class="sd">    ...         &quot;constraints&quot;: [</span>
+<span class="sd">    ...             {&quot;kind&quot;: &quot;exclude_forecast_window&quot;, &quot;extra_days&quot;: 2},</span>
+<span class="sd">    ...             {&quot;kind&quot;: &quot;assure_more_than_n_days_distance&quot;, &quot;n_days&quot;: 5},</span>
+<span class="sd">    ...         ],</span>
+<span class="sd">    ...     }</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;kind&quot;</span><span class="p">,</span> <span class="s2">&quot;normal&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PROBABILITY_MODEL_KINDS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Unknown probability model kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; Available kinds: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">PROBABILITY_MODEL_KINDS</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">sigma_spec</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;sigma&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">constraint_specs</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;constraints&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">spec</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Probability model specification got unexpected keys </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="o">+</span> <span class="s2">&quot; Expected keys: [&#39;constraints&#39;, &#39;kind&#39;, &#39;sigma&#39;].&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;normal&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">sigma_spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Probability model kind &#39;normal&#39; requires the key &#39;sigma&#39;.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">validate_spec_keys</span><span class="p">(</span><span class="n">normalize_spec</span><span class="p">(</span><span class="n">sigma_spec</span><span class="p">),</span> <span class="n">_SIGMA_SPEC_KEYS</span><span class="p">,</span> <span class="s2">&quot;sigma model&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">sigma_spec</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Probability model kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> does not accept the key &#39;sigma&#39;.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">constraint_specs</span><span class="p">,</span> <span class="n">Mapping</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Expected a sequence of constraint specifications, got&quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">constraint_specs</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">constraint_spec</span> <span class="ow">in</span> <span class="n">constraint_specs</span><span class="p">:</span>
+        <span class="n">validate_spec_keys</span><span class="p">(</span>
+            <span class="n">normalize_spec</span><span class="p">(</span><span class="n">constraint_spec</span><span class="p">),</span>
+            <span class="n">_CONSTRAINT_SPEC_KEYS</span><span class="p">,</span>
+            <span class="s2">&quot;candidate constraint&quot;</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_sigma_model">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_sigma_model</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">sigma_dayofyear</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SigmaModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build a sigma model from a specification.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping or str</span>
+<span class="sd">        Sigma model specification, containing a &quot;kind&quot; entry that is one of the</span>
+<span class="sd">        keys of SIGMA_MODEL_KINDS, or a bare string naming that kind.</span>
+<span class="sd">    sigma : float</span>
+<span class="sd">        Standard deviation, or its amplitude for the &quot;dayofyear&quot; kind. This is</span>
+<span class="sd">        typically varied during tuning and therefore not part of the</span>
+<span class="sd">        specification.</span>
+<span class="sd">    sigma_dayofyear : xr.DataArray, optional</span>
+<span class="sd">        Sigma values for each day of the year, required for the &quot;dayofyear&quot;</span>
+<span class="sd">        kind. How it is built is described by the &quot;profile&quot; entry of the</span>
+<span class="sd">        specification, see the module sigma_profiles.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SigmaModel</span>
+<span class="sd">        The sigma model described by the specification.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the specification is invalid, or if sigma_dayofyear is required but</span>
+<span class="sd">        was not supplied.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">normalize_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">validate_spec_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">_SIGMA_SPEC_KEYS</span><span class="p">,</span> <span class="s2">&quot;sigma model&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">spec</span><span class="p">[</span><span class="s2">&quot;kind&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;constant&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">sigma_dayofyear</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Sigma model kind &#39;dayofyear&#39; requires sigma_dayofyear, built from&quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; the profile specification </span><span class="si">{</span><span class="n">spec</span><span class="p">[</span><span class="s1">&#39;profile&#39;</span><span class="p">]</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_dayofyear</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_constraint">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_constraint">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_constraint</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">date_protected_end</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CandidateConstraint</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build a candidate constraint from a specification.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping or str</span>
+<span class="sd">        Constraint specification, containing a &quot;kind&quot; entry that is one of the</span>
+<span class="sd">        keys of CANDIDATE_CONSTRAINT_KINDS, or a bare string naming that kind.</span>
+<span class="sd">        The bound of the &quot;not_larger_than_max_lead_time&quot; kind is given in days,</span>
+<span class="sd">        as &quot;lt_max_days&quot;, the window of the &quot;exclude_dates_in_window&quot; kind as</span>
+<span class="sd">        &quot;date_start&quot; and &quot;date_end&quot;, and the margin of the</span>
+<span class="sd">        &quot;exclude_forecast_window&quot; kind as &quot;extra_days&quot;.</span>
+<span class="sd">    date_max : np.datetime64, optional</span>
+<span class="sd">        Maximum allowed date for candidate states, required for the kinds in</span>
+<span class="sd">        _CONSTRAINT_KINDS_USING_DATE_MAX, which are anchored at it. This changes</span>
+<span class="sd">        with the initialization time of a forecast and is therefore not part of</span>
+<span class="sd">        the specification.</span>
+<span class="sd">    date_protected_end : np.datetime64, optional</span>
+<span class="sd">        Last date of the period that must not be used, around which the margin</span>
+<span class="sd">        given by the specification is applied on both sides. Required for the</span>
+<span class="sd">        kinds in _CONSTRAINT_KINDS_USING_DATE_PROTECTED_END. In a forecast</span>
+<span class="sd">        setting this is the target time, so that the window derived from it</span>
+<span class="sd">        covers the whole verification period whatever the lead time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    CandidateConstraint</span>
+<span class="sd">        The constraint described by the specification.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the specification is invalid, or if a date it is anchored at was not</span>
+<span class="sd">        supplied.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">normalize_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">validate_spec_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">_CONSTRAINT_SPEC_KEYS</span><span class="p">,</span> <span class="s2">&quot;candidate constraint&quot;</span><span class="p">)</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">spec</span><span class="p">[</span><span class="s2">&quot;kind&quot;</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">_CONSTRAINT_KINDS_USING_DATE_MAX</span> <span class="ow">and</span> <span class="n">date_max</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Candidate constraint kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> requires date_max.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">kind</span> <span class="ow">in</span> <span class="n">_CONSTRAINT_KINDS_USING_DATE_PROTECTED_END</span>
+        <span class="ow">and</span> <span class="n">date_protected_end</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Candidate constraint kind </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> requires date_protected_end.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;not_larger_than_fixed_date&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;assure_more_than_n_days_distance&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">n_days</span><span class="o">=</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;n_days&quot;</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;exclude_dates_in_window&quot;</span><span class="p">:</span>
+        <span class="c1"># Dates may be given as strings, as datetime.date, which is what an</span>
+        <span class="c1"># unquoted date in a YAML configuration becomes, or as datetime64.</span>
+        <span class="k">return</span> <span class="n">ExcludeDatesInWindow</span><span class="p">(</span>
+            <span class="n">window_start</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;date_start&quot;</span><span class="p">],</span> <span class="s2">&quot;ns&quot;</span><span class="p">),</span>
+            <span class="n">window_end</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;date_end&quot;</span><span class="p">],</span> <span class="s2">&quot;ns&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">:</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;extra_days&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
+        <span class="c1"># Two lower edges are needed and the earlier of them wins. One starts the</span>
+        <span class="c1"># window right after the last admissible date, so that this constraint</span>
+        <span class="c1"># and NotLargerThanFixedDate agree on which dates they admit up to</span>
+        <span class="c1"># date_max. The other keeps the margin against dependent states</span>
+        <span class="c1"># symmetric around date_protected_end, which reaches further back</span>
+        <span class="c1"># whenever the margin exceeds the distance to date_max.</span>
+        <span class="k">return</span> <span class="n">ExcludeDatesInWindow</span><span class="p">(</span>
+            <span class="n">window_start</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span>
+                <span class="n">date_max</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">),</span> <span class="n">date_protected_end</span> <span class="o">-</span> <span class="n">extra</span>
+            <span class="p">),</span>
+            <span class="n">window_end</span><span class="o">=</span><span class="n">date_protected_end</span> <span class="o">+</span> <span class="n">extra</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;not_larger_than_max_lead_time&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">NotLargerThanMaxLeadTime</span><span class="p">(</span>
+            <span class="n">lt_max</span><span class="o">=</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;lt_max_days&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">AvoidDirectRepeats</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="build_probability_model">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_probability_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_probability_model</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">date_protected_end</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sigma_dayofyear</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProbabilityModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build a probability model from a specification.</span>
+
+<span class="sd">    The specification holds the parameters that select a model, so that it can be</span>
+<span class="sd">    read from a configuration file and hashed. Parameters that are only known at</span>
+<span class="sd">    run time are passed separately: sigma, which is varied during tuning,</span>
+<span class="sd">    date_max and date_protected_end, which change with the initialization time of</span>
+<span class="sd">    a forecast, and sigma_dayofyear, which is built from the dataset.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Mapping</span>
+<span class="sd">        Probability model specification, see validate_probability_model_spec.</span>
+<span class="sd">    sigma : float, optional</span>
+<span class="sd">        Standard deviation for the similarity weighting, required for the</span>
+<span class="sd">        &quot;normal&quot; kind.</span>
+<span class="sd">    date_max : np.datetime64, optional</span>
+<span class="sd">        Maximum allowed date for candidate states, required if the constraints</span>
+<span class="sd">        include &quot;not_larger_than_fixed_date&quot; or &quot;exclude_forecast_window&quot;,</span>
+<span class="sd">        both of which are anchored at it.</span>
+<span class="sd">    date_protected_end : np.datetime64, optional</span>
+<span class="sd">        Last date of the period that must not be used, required if the</span>
+<span class="sd">        constraints include &quot;exclude_forecast_window&quot;. In a forecast setting</span>
+<span class="sd">        this is the target time, see build_constraint.</span>
+<span class="sd">    sigma_dayofyear : xr.DataArray, optional</span>
+<span class="sd">        Sigma values for each day of the year, required for the sigma model kind</span>
+<span class="sd">        &quot;dayofyear&quot;. See build_sigma_profile in the module sigma_profiles.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ProbabilityModel</span>
+<span class="sd">        The probability model described by the specification.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the specification is invalid, or if a run time parameter it requires</span>
+<span class="sd">        was not supplied.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; model = build_probability_model(</span>
+<span class="sd">    ...     {</span>
+<span class="sd">    ...         &quot;sigma&quot;: &quot;constant&quot;,</span>
+<span class="sd">    ...         &quot;constraints&quot;: [{&quot;kind&quot;: &quot;not_larger_than_fixed_date&quot;}],</span>
+<span class="sd">    ...     },</span>
+<span class="sd">    ...     sigma=2.5,</span>
+<span class="sd">    ...     date_max=np.datetime64(&quot;2020-01-01&quot;),</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">validate_probability_model_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+
+    <span class="n">spec</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;kind&quot;</span><span class="p">,</span> <span class="s2">&quot;normal&quot;</span><span class="p">)</span>
+    <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">build_constraint</span><span class="p">(</span>
+            <span class="n">constraint_spec</span><span class="p">,</span>
+            <span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">,</span>
+            <span class="n">date_protected_end</span><span class="o">=</span><span class="n">date_protected_end</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">constraint_spec</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;constraints&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;uniform&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">UniformProbability</span><span class="p">(</span><span class="n">constraints</span><span class="o">=</span><span class="n">constraints</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">sigma</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Probability model kind &#39;normal&#39; requires sigma.&quot;</span><span class="p">)</span>
+    <span class="n">sigma_model</span> <span class="o">=</span> <span class="n">build_sigma_model</span><span class="p">(</span>
+        <span class="n">spec</span><span class="p">[</span><span class="s2">&quot;sigma&quot;</span><span class="p">],</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_dayofyear</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">NormalProbabilityModel</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma_model</span><span class="p">,</span> <span class="n">constraints</span><span class="o">=</span><span class="n">constraints</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># The classes below are kept so that existing callers and stored configurations</span>
+<span class="c1"># keep working. They only assemble a NormalProbabilityModel from a sigma model</span>
+<span class="c1"># and constraints and are deprecated in favour of doing so directly, or of</span>
+<span class="c1"># building the model from a specification via build_probability_model.</span>
+<span class="c1">#</span>
+<span class="c1"># Their signatures are the historical ones. In particular n_days_min asked for a</span>
+<span class="c1"># separation of at least that many days, whereas AssureMoreThanNDaysDistance</span>
+<span class="c1"># excludes its radius inclusively, hence the n_days_min - 1 below.</span>
+<div class="viewcode-block" id="NormalProbability">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbability</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel(sigma=sigma) instead.</span>
+
+<span class="sd">    Probability model assuming probabilities follow a normal distribution with a</span>
+<span class="sd">    constant standard deviation and no restrictions on the candidates.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NormalProbability.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the Normal Probability Model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sigma : float</span>
+<span class="sd">            Standard deviation for the similarity weighting.</span>
+<span class="sd">            Must be a positive value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">))</span></div>
 </div>
 
 
 
-<div class="viewcode-block" id="NormalProbabilityModelSeasonality">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityModelSeasonality</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<div class="viewcode-block" id="NormalProbabilitySeasonality">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilitySeasonality</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Probability model that incorporates seasonal variability in standard deviation.</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with a DayOfYearSigma instead.</span>
 
-<span class="sd">    This model adjusts the probability computation based on a sigma that varies</span>
-<span class="sd">    with the day of the year, reflecting changes in the atmosphere over the year.</span>
+<span class="sd">    Probability model with a standard deviation that varies with the day of the</span>
+<span class="sd">    year and no restrictions on the candidates.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-<div class="viewcode-block" id="NormalProbabilityModelSeasonality.__init__">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">sigma_amplitude</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">normalized_sigma_climatology</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span>
-    <span class="p">):</span>
+<div class="viewcode-block" id="NormalProbabilitySeasonality.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma_climatology</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Initialize the Seasonally Variable Probability Model.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        sigma_amplitude : float</span>
+<span class="sd">        sigma : float</span>
 <span class="sd">            Amplitude factor for the climatological sigma.</span>
-<span class="sd">        normalized_sigma_climatology : xr.DataArray</span>
-<span class="sd">            Normalized sigma values for each day of the year.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        Sigma is split into amplitude and a normalized climatology to allow rescaling.</span>
+<span class="sd">        sigma_climatology : xr.DataArray</span>
+<span class="sd">            Sigma values for each day of the year.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="p">(</span><span class="n">normalized_sigma_climatology</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sigma_climatology</span> <span class="o">=</span> <span class="n">normalized_sigma_climatology</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sigma_amplitude</span> <span class="o">=</span> <span class="n">sigma_amplitude</span></div>
-
-
-<div class="viewcode-block" id="NormalProbabilityModelSeasonality.unnormalized_log_probability">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality.unnormalized_log_probability">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">unnormalized_log_probability</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
-        <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-        <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compute unnormalized log probabilities with seasonal sigma adjustment.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        similarities : NDArray</span>
-<span class="sd">            Similarity values for candidate states.</span>
-<span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state, ignored for this model.</span>
-<span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states, ignored for this model.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        NDArray</span>
-<span class="sd">            Unnormalized log probabilities for each candidate.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span>
-            <span class="mi">2</span>
-            <span class="o">*</span> <span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">sigma_climatology</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
-                    <span class="n">dayofyear</span><span class="o">=</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">dayofyear</span>
-                <span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-                <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma_amplitude</span>
-            <span class="p">)</span>
-            <span class="o">**</span> <span class="mi">2</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_climatology</span><span class="p">)</span>
         <span class="p">)</span></div>
 </div>
 
@@ -499,13 +1638,12 @@
 
 <div class="viewcode-block" id="NormalProbabilityAvoidDirectRepeats">
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityAvoidDirectRepeats</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityAvoidDirectRepeats</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Probability model that avoids sampling the base state.</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with an AvoidDirectRepeats constraint.</span>
 
-<span class="sd">    This model computes probabilities using a Gaussian-like weighting,</span>
-<span class="sd">    but sets the probability to zero (unnormalized probability negative infinity)</span>
-<span class="sd">    for candidates that are exact repeats of the base state.</span>
+<span class="sd">    Probability model with a constant standard deviation that never samples the</span>
+<span class="sd">    base state of the transition.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="NormalProbabilityAvoidDirectRepeats.__init__">
@@ -519,67 +1657,23 @@
 <span class="sd">        sigma : float</span>
 <span class="sd">            Standard deviation for the similarity weighting.</span>
 <span class="sd">            Must be a positive value.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        AssertionError</span>
-<span class="sd">            If sigma is not a positive value.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">sigma</span></div>
-
-
-<div class="viewcode-block" id="NormalProbabilityAvoidDirectRepeats.unnormalized_log_probability">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats.unnormalized_log_probability">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">unnormalized_log_probability</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
-        <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-        <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compute unnormalized log probabilities, excluding direct repeats.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        similarities : NDArray</span>
-<span class="sd">            Similarity values for candidate states.</span>
-<span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state (unused in this model).</span>
-<span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        NDArray</span>
-<span class="sd">            Unnormalized log probabilities for each candidate,</span>
-<span class="sd">            with direct repeats set to negative infinity.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="p">(</span>
-                <span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
-                <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span>
-            <span class="p">)</span>
-            <span class="o">&amp;</span> <span class="p">(</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">init_time</span> <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
-            <span class="o">&amp;</span> <span class="p">(</span><span class="n">coords_s_next</span><span class="o">.</span><span class="n">ensemble_member</span> <span class="o">==</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-
-        <span class="n">res</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
-        <span class="k">return</span> <span class="n">res</span></div>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">),</span> <span class="n">constraints</span><span class="o">=</span><span class="p">[</span><span class="n">AvoidDirectRepeats</span><span class="p">()]</span>
+        <span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="NormalProbabilityKeepMinimalNDays">
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityKeepMinimalNDays</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityKeepMinimalNDays</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Probability model that enforces a minimum time separation to the true next state.</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with an</span>
+<span class="sd">    AssureMoreThanNDaysDistance constraint.</span>
 
-<span class="sd">    This model computes probabilities using a Gaussian-like weighting,</span>
-<span class="sd">    but sets the probability to zero (unnormalized probability negative infinity) for</span>
-<span class="sd">    candidates that are within a specified number of days from the true next state.</span>
+<span class="sd">    Probability model with a constant standard deviation that enforces a minimum</span>
+<span class="sd">    time separation to the true next state.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="NormalProbabilityKeepMinimalNDays.__init__">
@@ -595,63 +1689,27 @@
 <span class="sd">            Must be a positive value.</span>
 <span class="sd">        n_days_min : int</span>
 <span class="sd">            Minimum number of days required between candidate and next state.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        AssertionError</span>
-<span class="sd">            If sigma is not a positive value.</span>
+<span class="sd">            Kept as it was, so a separation of exactly n_days_min days is still</span>
+<span class="sd">            admissible, which is one day less than the radius the equivalent</span>
+<span class="sd">            AssureMoreThanNDaysDistance excludes.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">sigma</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_days_min</span> <span class="o">=</span> <span class="n">n_days_min</span></div>
-
-
-<div class="viewcode-block" id="NormalProbabilityKeepMinimalNDays.unnormalized_log_probability">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays.unnormalized_log_probability">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">unnormalized_log_probability</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>  <span class="c1"># similarities to other samples</span>
-        <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-        <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compute unnormalized log probabilities, excluding candidates too close in time.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        similarities : NDArray</span>
-<span class="sd">            Similarity values for candidate states.</span>
-<span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state.</span>
-<span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        NDArray</span>
-<span class="sd">            Unnormalized log probabilities for each candidate,</span>
-<span class="sd">            with candidates too close in time set to negative infinity.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">mask</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span>
-            <span class="n">coords_s_next</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span>
-        <span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_days_min</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-
-        <span class="n">res</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
-        <span class="k">return</span> <span class="n">res</span></div>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">),</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="p">[</span><span class="n">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">n_days</span><span class="o">=</span><span class="n">n_days_min</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)],</span>
+        <span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="NormalProbabilityNotLargerThanFixedDate">
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityNotLargerThanFixedDate</span><span class="p">(</span><span class="n">ProbabilityModel</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilityNotLargerThanFixedDate</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Probability model that restricts candidates to a maximum date.</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with a NotLargerThanFixedDate</span>
+<span class="sd">    constraint.</span>
 
-<span class="sd">    This model computes probabilities using a Gaussian-like weighting,</span>
-<span class="sd">    but sets the probability to zero (unnormalized probability negative infinity)</span>
-<span class="sd">    for candidates whose date is later than a specified maximum date.</span>
+<span class="sd">    Probability model with a constant standard deviation that restricts</span>
+<span class="sd">    candidates to a maximum date.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="NormalProbabilityNotLargerThanFixedDate.__init__">
@@ -667,58 +1725,162 @@
 <span class="sd">            Must be a positive value.</span>
 <span class="sd">        date_max : np.datetime64</span>
 <span class="sd">            Maximum allowed date for candidate states.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        AssertionError</span>
-<span class="sd">            If sigma is not a positive value, or if no candidates exist</span>
-<span class="sd">            before the maximum date.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="n">sigma</span> <span class="o">&gt;</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">sigma</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">date_max</span> <span class="o">=</span> <span class="n">date_max</span></div>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">ConstantSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">),</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="p">[</span><span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">)],</span>
+        <span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="NormalProbabilityNotLargerThanFixedDate.unnormalized_log_probability">
-<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate.unnormalized_log_probability">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">unnormalized_log_probability</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">similarities</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>  <span class="c1"># similarities to other samples</span>
-        <span class="n">coords_s_next</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-        <span class="n">coords_candidates</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDate">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilitySeasonalityNotLargerThanFixedDate</span><span class="p">(</span><span class="n">NormalProbabilityModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with a DayOfYearSigma and a</span>
+<span class="sd">    NotLargerThanFixedDate constraint.</span>
+
+<span class="sd">    Combines seasonality in sigma with the forecast-like condition of not using</span>
+<span class="sd">    states past a certain date.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDate.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma_climatology</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span>
+    <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compute unnormalized log probabilities, excluding candidates after max date.</span>
+<span class="sd">        Initialize the Seasonally Variable Probability Model.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        similarities : NDArray</span>
-<span class="sd">            Similarity values for candidate states.</span>
-<span class="sd">        coords_s_next : xr.Dataset</span>
-<span class="sd">            Coordinates of the true next state (unused in this model).</span>
-<span class="sd">        coords_candidates : xr.Dataset</span>
-<span class="sd">            Coordinates of candidate states.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        NDArray</span>
-<span class="sd">            Unnormalized log probabilities for each candidate,</span>
-<span class="sd">            with candidates after the maximum date set to negative infinity.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        AssertionError</span>
-<span class="sd">            If no candidates exist before the maximum date.</span>
+<span class="sd">        sigma : float</span>
+<span class="sd">            Amplitude factor for the climatological sigma.</span>
+<span class="sd">        sigma_climatology : xr.DataArray</span>
+<span class="sd">            Sigma values for each day of the year.</span>
+<span class="sd">        date_max : np.datetime64</span>
+<span class="sd">            Maximum allowed date for candidate states.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">mask</span> <span class="o">=</span> <span class="n">coords_candidates</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">date_max</span>
-        <span class="k">assert</span> <span class="p">(</span><span class="o">~</span><span class="n">mask</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;No candidate found with valid time &lt;= self.date_max = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">date_max</span><span class="si">}</span><span class="s2">.&quot;</span>
-            <span class="o">+</span> <span class="s2">&quot; Consider using a more recent starting point.&quot;</span>
-        <span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_climatology</span><span class="p">),</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="p">[</span><span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">)],</span>
+        <span class="p">)</span></div>
+</div>
 
-        <span class="n">res</span> <span class="o">=</span> <span class="n">similarities</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-        <span class="n">res</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
-        <span class="k">return</span> <span class="n">res</span></div>
+
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span><span class="p">(</span>
+    <span class="n">NormalProbabilityModel</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the</span>
+<span class="sd">    NotLargerThanFixedDate and AssureMoreThanNDaysDistance constraints.</span>
+
+<span class="sd">    Combines seasonality in sigma with the forecast-like condition of not using</span>
+<span class="sd">    states past a certain date and forbids resampling states whose valid times</span>
+<span class="sd">    are too close to each other.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">sigma_climatology</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span>
+        <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">,</span>
+        <span class="n">n_days_min</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the Seasonally Variable Probability Model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sigma : float</span>
+<span class="sd">            Amplitude factor for the climatological sigma.</span>
+<span class="sd">        sigma_climatology : xr.DataArray</span>
+<span class="sd">            Sigma values for each day of the year.</span>
+<span class="sd">        date_max : np.datetime64</span>
+<span class="sd">            Maximum allowed date for candidate states.</span>
+<span class="sd">        n_days_min : int</span>
+<span class="sd">            Minimum number of days required between candidate and next state.</span>
+<span class="sd">            Kept as it was, so a separation of exactly n_days_min days is still</span>
+<span class="sd">            admissible, which is one day less than the radius the equivalent</span>
+<span class="sd">            AssureMoreThanNDaysDistance excludes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_climatology</span><span class="p">),</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">),</span>
+                <span class="n">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">n_days</span><span class="o">=</span><span class="n">n_days_min</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="p">],</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span><span class="p">(</span>
+    <span class="n">NormalProbabilityModel</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the</span>
+<span class="sd">    NotLargerThanFixedDate, AssureMoreThanNDaysDistance and</span>
+<span class="sd">    NotLargerThanMaxLeadTime constraints.</span>
+
+<span class="sd">    Combines seasonality in sigma with the forecast-like condition of not using</span>
+<span class="sd">    states past a certain date, forbids resampling states whose valid times are</span>
+<span class="sd">    too close to each other and restricts the candidates to short lead times.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The lead time restriction now excludes candidates whose lead time is larger</span>
+<span class="sd">    than lt_max, as documented, that is lt_max is the inclusive upper bound of</span>
+<span class="sd">    the admissible lead times. The previous implementation excluded those whose</span>
+<span class="sd">    lead time was smaller than or equal to lt_max, keeping exactly the</span>
+<span class="sd">    complement.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt.__init__">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">sigma_climatology</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span>
+        <span class="n">date_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">,</span>
+        <span class="n">n_days_min</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">lt_max</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the Seasonally Variable Probability Model.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sigma : float</span>
+<span class="sd">            Amplitude factor for the climatological sigma.</span>
+<span class="sd">        sigma_climatology : xr.DataArray</span>
+<span class="sd">            Sigma values for each day of the year.</span>
+<span class="sd">        date_max : np.datetime64</span>
+<span class="sd">            Maximum allowed date for candidate states.</span>
+<span class="sd">        n_days_min : int</span>
+<span class="sd">            Minimum number of days required between candidate and next state.</span>
+<span class="sd">            Kept as it was, so a separation of exactly n_days_min days is still</span>
+<span class="sd">            admissible, which is one day less than the radius the equivalent</span>
+<span class="sd">            AssureMoreThanNDaysDistance excludes.</span>
+<span class="sd">        lt_max : np.timedelta64</span>
+<span class="sd">            Maximal lead time allowed for candidates.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_climatology</span><span class="p">),</span>
+            <span class="n">constraints</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">),</span>
+                <span class="n">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">n_days</span><span class="o">=</span><span class="n">n_days_min</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">NotLargerThanMaxLeadTime</span><span class="p">(</span><span class="n">lt_max</span><span class="o">=</span><span class="n">lt_max</span><span class="p">),</span>
+            <span class="p">],</span>
+        <span class="p">)</span></div>
 </div>
 
 

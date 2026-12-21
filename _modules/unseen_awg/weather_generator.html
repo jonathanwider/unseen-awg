@@ -70,7 +70,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -102,14 +102,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -119,6 +145,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -155,15 +187,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>
@@ -213,7 +249,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.crs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccrs</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">dask</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask.array</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.figure</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -239,6 +275,7 @@
     <span class="n">get_k_random_indices</span><span class="p">,</span>
     <span class="n">get_k_smallest_indices</span><span class="p">,</span>
     <span class="n">get_map_valid_n_day_transitions</span><span class="p">,</span>
+    <span class="n">undo_area_weighting</span><span class="p">,</span>
 <span class="p">)</span>
 
 
@@ -291,14 +328,22 @@
 
     <span class="n">l_dims</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ds_similarities</span><span class="p">[</span><span class="n">d</span><span class="p">])</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds_similarities</span><span class="o">.</span><span class="n">dims</span><span class="p">]</span>
     <span class="n">l_chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">l_inner_chunks</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds_similarities</span><span class="o">.</span><span class="n">dims</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;dayofyear&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">]:</span>
             <span class="n">l_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">l_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds_similarities</span><span class="p">[</span><span class="n">d</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;dayofyear&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;sample&quot;</span><span class="p">,</span> <span class="s2">&quot;ensemble_member&quot;</span><span class="p">]:</span>
+            <span class="n">l_inner_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">l_inner_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ds_similarities</span><span class="p">[</span><span class="n">d</span><span class="p">]))</span>
     <span class="n">ds_similarities</span><span class="p">[</span><span class="s2">&quot;similarities&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">ds_similarities</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span>
         <span class="n">dask</span><span class="o">.</span><span class="n">array</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">l_dims</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">chunks</span><span class="o">=</span><span class="n">l_chunks</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">ds_similarities</span><span class="p">[</span><span class="s2">&quot;similarities&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">encoding</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="n">chunks</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">l_inner_chunks</span><span class="p">),</span> <span class="n">shards</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">l_chunks</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">ds_similarities</span> <span class="o">=</span> <span class="n">ds_similarities</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
         <span class="p">{</span>
@@ -449,6 +494,41 @@
 
 
 
+<div class="viewcode-block" id="get_neighbor_mask">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_neighbor_mask</span><span class="p">(</span>
+    <span class="n">sims</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">minimum_timedelta_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mark the candidates that count as neighbors of a query state.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sims : xr.DataArray</span>
+<span class="sd">        Similarities with the coordinates of query states and candidates.</span>
+<span class="sd">    minimum_timedelta_days : int | None, optional</span>
+<span class="sd">        Minimum time separation in days between query state and candidate, by</span>
+<span class="sd">        default None, i.e. only the query state itself is excluded.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    xr.DataArray</span>
+<span class="sd">        Boolean mask, True for candidates that are inside the calendar window, are</span>
+<span class="sd">        not the query state itself, and keep the minimum time separation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">is_query_state</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">sims</span><span class="o">.</span><span class="n">c_init_time</span> <span class="o">==</span> <span class="n">sims</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">sims</span><span class="o">.</span><span class="n">c_valid_time</span> <span class="o">==</span> <span class="n">sims</span><span class="o">.</span><span class="n">valid_time</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">sims</span><span class="o">.</span><span class="n">c_ensemble_member</span> <span class="o">==</span> <span class="n">sims</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">sims</span><span class="o">.</span><span class="n">m_is_near</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">is_query_state</span>
+
+    <span class="k">if</span> <span class="n">minimum_timedelta_days</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">separation</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sims</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">sims</span><span class="o">.</span><span class="n">c_valid_time</span><span class="p">)</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">separation</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="n">minimum_timedelta_days</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">mask</span></div>
+
+
+
 <div class="viewcode-block" id="WeatherGenerator">
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WeatherGenerator</span><span class="p">:</span>
@@ -505,6 +585,8 @@
 <span class="sd">        Dataset containing results of similarity computations. Is initialized as</span>
 <span class="sd">        lazy dataset and computed during initialization if</span>
 <span class="sd">        use_precomputed_similarities is True.</span>
+<span class="sd">    transition_maps : dict[int, xr.Dataset]</span>
+<span class="sd">        Transition maps already read, by blocksize, see get_transition_map.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -519,6 +601,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">use_precomputed_similarities</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span>
             <span class="s2">&quot;weather_generator.use_precomputed_similarities&quot;</span>
         <span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">transition_maps</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="c1"># load the reshaped year dayofyear dataset (chunks along dayofyear).</span>
         <span class="n">ic</span><span class="p">(</span><span class="s2">&quot;Load circulation dataset&quot;</span><span class="p">)</span>
@@ -564,6 +647,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">ds_similarities</span><span class="o">.</span><span class="n">to_zarr</span><span class="p">(</span>
                 <span class="n">path_similarities</span><span class="p">,</span>
                 <span class="n">compute</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">zarr_format</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">for</span> <span class="n">i_doy</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
                 <span class="n">tqdm</span><span class="p">(</span>
@@ -605,7 +689,8 @@
         <span class="n">initialization</span><span class="p">:</span> <span class="n">InitTimeLeadTimeMemberState</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">start_by_taking_analog</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">show_progressbar</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+        <span class="n">debug_entropy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Sample a synthetic weather trajectory using the analog method.</span>
 
 <span class="sd">        Generates a weather trajectory by iteratively sampling analog states</span>
@@ -636,21 +721,23 @@
 <span class="sd">            Whether to start by taking an analog of the initial state, by default False.</span>
 <span class="sd">        show_progressbar : bool, optional</span>
 <span class="sd">            Whether to display progress bar, by default False.</span>
+<span class="sd">        debug_entropy : bool, optional</span>
+<span class="sd">            Whether entropy of the sample should be returned as a diagnostic,</span>
+<span class="sd">            by default False.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        xr.Dataset</span>
-<span class="sd">            Generated weather trajectory with time series of sampled states.</span>
+<span class="sd">        tuple[xr.Dataset, dict | None]</span>
+<span class="sd">            Generated weather trajectory with time series of sampled states and dict of</span>
+<span class="sd">            entropy of sampling distribution if `debug_entropy` is `True.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># set up a &quot;map&quot; between states and their successors states</span>
         <span class="c1"># for blocksize-long transitions:</span>
-        <span class="n">path_map</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path_wg</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;map_</span><span class="si">{</span><span class="n">blocksize</span><span class="si">}</span><span class="s2">_steps_transition.nc&quot;</span><span class="p">)</span>
-        <span class="n">map_n_step_transition</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_load_or_create_map_file</span><span class="p">(</span><span class="n">path_map</span><span class="p">,</span> <span class="n">blocksize</span><span class="p">)</span>
+        <span class="n">map_n_step_transition</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_transition_map</span><span class="p">(</span><span class="n">blocksize</span><span class="p">)</span>
 
         <span class="n">current_block_start_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_initial_state</span><span class="p">(</span>
             <span class="n">initialization</span><span class="o">=</span><span class="n">initialization</span><span class="p">,</span>
             <span class="n">map_n_step_transition</span><span class="o">=</span><span class="n">map_n_step_transition</span><span class="p">,</span>
-            <span class="n">blocksize</span><span class="o">=</span><span class="n">blocksize</span><span class="p">,</span>
             <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="c1"># initialize stepper with starting condition.</span>
@@ -663,13 +750,17 @@
         <span class="p">)</span>
         <span class="n">current_out_time</span><span class="p">,</span> <span class="n">current_year_fraction</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">stepper</span><span class="p">)</span>
         <span class="n">current_block_start_state</span><span class="p">[</span><span class="s2">&quot;out_time&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_out_time</span>
+
+        <span class="n">entropy</span> <span class="o">=</span> <span class="p">{}</span>
+
         <span class="k">if</span> <span class="n">start_by_taking_analog</span><span class="p">:</span>
-            <span class="n">current_block_start_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_step</span><span class="p">(</span>
+            <span class="n">current_block_start_state</span><span class="p">,</span> <span class="n">entropy</span><span class="p">[</span><span class="n">current_out_time</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_step</span><span class="p">(</span>
                 <span class="n">next_state</span><span class="o">=</span><span class="n">current_block_start_state</span><span class="p">,</span>
                 <span class="n">next_year_fraction</span><span class="o">=</span><span class="n">current_year_fraction</span><span class="p">,</span>
                 <span class="n">map_n_step_transition</span><span class="o">=</span><span class="n">map_n_step_transition</span><span class="p">,</span>
                 <span class="n">probability_model</span><span class="o">=</span><span class="n">probability_model</span><span class="p">,</span>
                 <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
+                <span class="n">debug_entropy</span><span class="o">=</span><span class="n">debug_entropy</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="c1"># initialize empty trajectory</span>
@@ -686,15 +777,16 @@
                 <span class="n">stepper</span><span class="o">=</span><span class="n">stepper</span><span class="p">,</span>
                 <span class="n">blocksize</span><span class="o">=</span><span class="n">blocksize</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">next_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_step</span><span class="p">(</span>
+            <span class="n">next_state</span><span class="p">,</span> <span class="n">entropy</span><span class="p">[</span><span class="n">next_state</span><span class="o">.</span><span class="n">out_time</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">item</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_step</span><span class="p">(</span>
                 <span class="n">next_state</span><span class="o">=</span><span class="n">next_state</span><span class="p">,</span>
                 <span class="n">next_year_fraction</span><span class="o">=</span><span class="n">next_year_fraction</span><span class="p">,</span>
                 <span class="n">map_n_step_transition</span><span class="o">=</span><span class="n">map_n_step_transition</span><span class="p">,</span>
                 <span class="n">probability_model</span><span class="o">=</span><span class="n">probability_model</span><span class="p">,</span>
                 <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
+                <span class="n">debug_entropy</span><span class="o">=</span><span class="n">debug_entropy</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">current_block_start_state</span> <span class="o">=</span> <span class="n">next_state</span>
-        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">trajectory</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="s2">&quot;out_time&quot;</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">trajectory</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="s2">&quot;out_time&quot;</span><span class="p">),</span> <span class="n">entropy</span> <span class="k">if</span> <span class="n">debug_entropy</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="WeatherGenerator.load">
@@ -727,9 +819,27 @@
         <span class="n">instance</span><span class="o">.</span><span class="n">use_precomputed_similarities</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span>
             <span class="s2">&quot;weather_generator.use_precomputed_similarities&quot;</span>
         <span class="p">]</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">transition_maps</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">instance</span><span class="o">.</span><span class="n">use_precomputed_similarities</span><span class="p">:</span>
-            <span class="n">instance</span><span class="o">.</span><span class="n">ds_similarities</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">wg_path</span><span class="p">,</span> <span class="s2">&quot;similarities.zarr&quot;</span><span class="p">),</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span>
+            <span class="c1"># Without dask, loading a selected base state reads only its inner chunk</span>
+            <span class="c1"># of the store and avoids dask&#39;s overhead per load, which makes sampling</span>
+            <span class="c1"># about four times faster. Without the cache, an accidental load of all</span>
+            <span class="c1"># similarities does not stay attached to the weather generator.</span>
+            <span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">wg_path</span><span class="p">,</span> <span class="s2">&quot;similarities.zarr&quot;</span><span class="p">),</span>
+                <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;zarr&quot;</span><span class="p">,</span>
+                <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">chunks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">cache</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="c1"># The coordinates are small but every sampling step reads them, so keep</span>
+            <span class="c1"># them in memory and leave only the similarities on disk.</span>
+            <span class="n">instance</span><span class="o">.</span><span class="n">ds_similarities</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="n">name</span><span class="p">:</span> <span class="n">ds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+                    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">coords</span>
+                    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">indexes</span>
+                <span class="p">}</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="n">instance</span><span class="o">.</span><span class="n">path_dataset</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span>
@@ -843,7 +953,8 @@
         <span class="n">map_n_step_transition</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
         <span class="n">probability_model</span><span class="p">:</span> <span class="n">ProbabilityModel</span><span class="p">,</span>
         <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+        <span class="n">debug_entropy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform analog sampling step to select next weather state.</span>
 
 <span class="sd">        Samples an analog state from historical data based on similarity</span>
@@ -863,12 +974,17 @@
 <span class="sd">            Model defining sampling probabilities given similarities.</span>
 <span class="sd">        rng : np.random.Generator</span>
 <span class="sd">            Random number generator for sampling.</span>
+<span class="sd">        debug_entropy : bool, optional</span>
+<span class="sd">            Whether entropy of the sample should be returned as a diagnostic,</span>
+<span class="sd">            by default False.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        xr.Dataset</span>
-<span class="sd">            Sampled analog state for the next time step.</span>
+<span class="sd">        tuple[xr.Dataset, float | None]</span>
+<span class="sd">            Sampled analog state for the next time step and entropy of sampling</span>
+<span class="sd">            distribution if `debug_entropy` is `True.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+
         <span class="n">s_sims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds_similarities</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
             <span class="n">year</span><span class="o">=</span><span class="n">next_state</span><span class="o">.</span><span class="n">year</span><span class="p">,</span>
             <span class="n">dayofyear</span><span class="o">=</span><span class="n">next_state</span><span class="o">.</span><span class="n">dayofyear</span><span class="p">,</span>
@@ -945,6 +1061,17 @@
             <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
             <span class="n">size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="p">)</span>
+        <span class="n">entropy</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">probability_model</span><span class="o">.</span><span class="n">get_entropy</span><span class="p">(</span>
+                <span class="n">similarities</span><span class="o">=</span><span class="n">similarities</span><span class="p">,</span>
+                <span class="n">coords_s_next</span><span class="o">=</span><span class="n">next_state</span><span class="p">[</span>
+                    <span class="p">[</span><span class="s2">&quot;init_time&quot;</span><span class="p">,</span> <span class="s2">&quot;valid_time&quot;</span><span class="p">,</span> <span class="s2">&quot;ensemble_member&quot;</span><span class="p">]</span>
+                <span class="p">],</span>
+                <span class="n">coords_candidates</span><span class="o">=</span><span class="n">coords</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">debug_entropy</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
 
         <span class="n">res</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span>
             <span class="p">{</span>
@@ -961,7 +1088,35 @@
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="n">res</span><span class="p">[</span><span class="s2">&quot;out_time&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">next_state</span><span class="p">[</span><span class="s2">&quot;out_time&quot;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">res</span></div>
+        <span class="k">return</span> <span class="n">res</span><span class="p">,</span> <span class="n">entropy</span></div>
+
+
+<div class="viewcode-block" id="WeatherGenerator.get_transition_map">
+<a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator.get_transition_map">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transition_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">blocksize</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the map of valid transitions over blocksize days.</span>
+
+<span class="sd">        The map is read or created once per weather generator and blocksize and</span>
+<span class="sd">        then kept in memory, since every step of a trajectory looks it up.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        blocksize : int</span>
+<span class="sd">            Number of days of each transition.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        xr.Dataset</span>
+<span class="sd">            Transition map, see _load_or_create_map_file.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">blocksize</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">transition_maps</span><span class="p">:</span>
+            <span class="n">path_map</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">path_wg</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;map_</span><span class="si">{</span><span class="n">blocksize</span><span class="si">}</span><span class="s2">_steps_transition.nc&quot;</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">transition_maps</span><span class="p">[</span><span class="n">blocksize</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_load_or_create_map_file</span><span class="p">(</span>
+                <span class="n">path_map</span><span class="p">,</span> <span class="n">blocksize</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">transition_maps</span><span class="p">[</span><span class="n">blocksize</span><span class="p">]</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_load_or_create_map_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path_map</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">blocksize</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
@@ -993,9 +1148,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Try to load the existing file first</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span>
-                <span class="n">path_map</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span>
-            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="n">path_map</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
             <span class="c1"># File doesn&#39;t exist or can&#39;t be opened - we&#39;ll need to create it</span>
             <span class="c1"># Create a unique temporary filename</span>
@@ -1030,9 +1183,7 @@
                     <span class="c1"># If move fails, another process likely created the file first</span>
                     <span class="c1"># Try to load the existing file</span>
                     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path_map</span><span class="p">):</span>
-                        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span>
-                            <span class="n">path_map</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span>
-                        <span class="p">)</span>
+                        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="n">path_map</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="c1"># If the file still doesn&#39;t exist, return our computed map</span>
                         <span class="k">return</span> <span class="n">map_n_step_transition</span>
@@ -1050,7 +1201,6 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">initialization</span><span class="p">:</span> <span class="n">InitTimeLeadTimeMemberState</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">map_n_step_transition</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-        <span class="n">blocksize</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Get initial state to start sampling a trajectory from.</span>
@@ -1064,8 +1214,6 @@
 <span class="sd">            Specific initialization state, or None for random selection.</span>
 <span class="sd">        map_n_step_transition : xr.Dataset</span>
 <span class="sd">            Mapping of allowed n-day transitions between states.</span>
-<span class="sd">        blocksize : int</span>
-<span class="sd">            Number of days in each time block.</span>
 <span class="sd">        rng : np.random.Generator</span>
 <span class="sd">            Random number generator for random initialization.</span>
 
@@ -1079,7 +1227,8 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the specified initialization is invalid.</span>
 <span class="sd">        AssertionError</span>
-<span class="sd">            If the initialization state is not found in valid transitions.</span>
+<span class="sd">            If the initialization does not match exactly one state with a valid</span>
+<span class="sd">            transition.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">initialization</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># if no initialization provided select randomly from possible samples.</span>
@@ -1093,36 +1242,27 @@
                         <span class="nb">len</span><span class="p">(</span><span class="n">stacked_isnotnan_ds</span><span class="p">[</span><span class="n">stacked_isnotnan_ds</span><span class="p">])</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
-                <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;datapoint&quot;</span><span class="p">)</span>
+                <span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">&quot;datapoint&quot;</span><span class="p">)</span>
                 <span class="o">.</span><span class="n">coords</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
                 <span class="n">ensemble_member</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ds_similarities</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">)</span>
             <span class="p">)</span><span class="o">.</span><span class="n">reset_coords</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initialization</span><span class="p">,</span> <span class="n">InitTimeLeadTimeMemberState</span><span class="p">):</span>
-            <span class="n">stacked_isnotnan_ds</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span>
-                <span class="n">get_map_valid_n_day_transitions</span><span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">ds_similarities</span><span class="o">.</span><span class="n">init_time</span><span class="o">.</span><span class="n">load</span><span class="p">(),</span> <span class="n">n</span><span class="o">=</span><span class="n">blocksize</span>
-                <span class="p">)</span><span class="o">.</span><span class="n">next_sample</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">datapoint</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;dayofyear&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;sample&quot;</span><span class="p">))</span>
+            <span class="n">stacked_isnotnan_ds</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">map_n_step_transition</span><span class="o">.</span><span class="n">next_sample</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+                <span class="n">datapoint</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;dayofyear&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;sample&quot;</span><span class="p">)</span>
+            <span class="p">)</span>
             <span class="n">vsa</span> <span class="o">=</span> <span class="n">stacked_isnotnan_ds</span><span class="p">[</span><span class="n">stacked_isnotnan_ds</span><span class="p">]</span>
-            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span>
-                <span class="n">vsa</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-                    <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">init_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
-                    <span class="o">&amp;</span> <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">lead_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">lead_time</span><span class="p">),</span>
-                    <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                <span class="p">)</span><span class="o">.</span><span class="n">datapoint</span>
-                <span class="o">==</span> <span class="mi">1</span>
-            <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">initialization</span><span class="si">}</span><span class="s2"> seems to be an invalid starting point.&quot;</span>
-            <span class="n">initial_state</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span>
-                <span class="n">vsa</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-                    <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">init_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
-                    <span class="o">&amp;</span> <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">lead_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">lead_time</span><span class="p">),</span>
-                    <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                <span class="p">)</span>
-                <span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
-                <span class="o">.</span><span class="n">coords</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">&quot;datapoint&quot;</span><span class="p">)</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="n">vsa</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">init_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">init_time</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">vsa</span><span class="o">.</span><span class="n">lead_time</span> <span class="o">==</span> <span class="n">initialization</span><span class="o">.</span><span class="n">lead_time</span><span class="p">),</span>
+                <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="o">.</span><span class="n">datapoint</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">initialization</span><span class="si">}</span><span class="s2"> must match exactly one valid starting point,&quot;</span>
+                <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; but matches </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="o">.</span><span class="n">datapoint</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+            <span class="n">initial_state</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span><span class="n">matches</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">&quot;datapoint&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span>
                 <span class="n">ensemble_member</span><span class="o">=</span><span class="n">initialization</span><span class="o">.</span><span class="n">ensemble_member</span>
             <span class="p">)</span><span class="o">.</span><span class="n">reset_coords</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1134,33 +1274,39 @@
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator.get_similarities_k_closest_neighbors">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_similarities_k_closest_neighbors</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">states</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span>
+        <span class="n">states</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span> <span class="o">|</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span>
         <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">minimum_timedelta_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">dim_states</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the k closest neighbors based on similarity measures.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the k closest neighbors (best analogs) of each query state.</span>
 
-<span class="sd">        Finds the k most similar historical states to the given query states</span>
-<span class="sd">        based on (precomputed) similarity measures.</span>
+<span class="sd">        The query state itself is never returned.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        states : xr.DataArray</span>
-<span class="sd">            Query states to find neighbors for.</span>
+<span class="sd">        states : xr.Dataset | xr.DataArray</span>
+<span class="sd">            Query states, with dayofyear, year, sample and ensemble_member.</span>
 <span class="sd">        k : int</span>
 <span class="sd">            Number of closest neighbors to return.</span>
 <span class="sd">        minimum_timedelta_days : int | None, optional</span>
-<span class="sd">            Minimum time separation in days between query and candidate states, that</span>
-<span class="sd">            allows excluding analogs that are temporally close to the base state if</span>
-<span class="sd">            this is undesired. By default None, i.e. no restriction.</span>
+<span class="sd">            Minimum time separation in days between query and candidate states, to</span>
+<span class="sd">            exclude analogs that are not independent of the query state. By default</span>
+<span class="sd">            None, i.e. no restriction.</span>
 <span class="sd">        dim_states : str | None, optional</span>
-<span class="sd">            Dimension name for states, by default None.</span>
+<span class="sd">            Dimension along which states holds several query states, by default</span>
+<span class="sd">            None, i.e. a single query state.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        xr.Dataset</span>
-<span class="sd">            Dataset containing the k closest neighbor states and their similarities.</span>
+<span class="sd">        xr.DataArray</span>
+<span class="sd">            Similarities of the k closest neighbors along the dimension &quot;neighbor&quot;,</span>
+<span class="sd">            best analog first, with the coordinates of the neighbors.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a query state has fewer than k admissible neighbors.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ds_similarities</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
             <span class="n">dayofyear</span><span class="o">=</span><span class="n">states</span><span class="o">.</span><span class="n">dayofyear</span><span class="p">,</span>
@@ -1168,32 +1314,22 @@
             <span class="n">sample</span><span class="o">=</span><span class="n">states</span><span class="o">.</span><span class="n">sample</span><span class="p">,</span>
             <span class="n">ensemble_member</span><span class="o">=</span><span class="n">states</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">,</span>
         <span class="p">)</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-        <span class="n">sims_flattened</span> <span class="o">=</span> <span class="o">-</span><span class="n">sims</span><span class="o">.</span><span class="n">similarities</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+        <span class="n">sims_flattened</span> <span class="o">=</span> <span class="n">sims</span><span class="o">.</span><span class="n">similarities</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
             <span class="n">flat_dim</span><span class="o">=</span><span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">sims</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span> <span class="o">!=</span> <span class="n">dim_states</span><span class="p">]</span>
-        <span class="p">)</span>  <span class="c1"># assume that similarity increases the more similar the points are</span>
+        <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">minimum_timedelta_days</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">keeps_minimum_distance</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="nb">abs</span><span class="p">(</span>
-                    <span class="p">(</span><span class="n">sims_flattened</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">sims_flattened</span><span class="o">.</span><span class="n">c_valid_time</span><span class="p">)</span>
-                    <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
-                <span class="p">)</span>
-                <span class="o">&gt;=</span> <span class="n">minimum_timedelta_days</span>
-            <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">keeps_minimum_distance</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">sims_flattened</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="o">-</span><span class="n">sims_flattened</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span>
-            <span class="n">flat_dim</span><span class="o">=</span><span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
-                <span class="n">get_k_smallest_indices</span><span class="p">,</span>
-                <span class="n">sims_flattened</span><span class="p">,</span>
-                <span class="n">keeps_minimum_distance</span><span class="p">,</span>
-                <span class="n">k</span><span class="p">,</span>
-                <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;flat_dim&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;flat_dim&quot;</span><span class="p">],</span> <span class="p">[]],</span>
-                <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;neighbor&quot;</span><span class="p">]],</span>
-                <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="p">)</span></div>
+        <span class="c1"># Similarities increase with similarity, so the closest neighbors have the</span>
+        <span class="c1"># smallest negative similarities.</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
+            <span class="n">get_k_smallest_indices</span><span class="p">,</span>
+            <span class="o">-</span><span class="n">sims_flattened</span><span class="p">,</span>
+            <span class="n">get_neighbor_mask</span><span class="p">(</span><span class="n">sims_flattened</span><span class="p">,</span> <span class="n">minimum_timedelta_days</span><span class="p">),</span>
+            <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="n">k</span><span class="p">},</span>
+            <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;flat_dim&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;flat_dim&quot;</span><span class="p">]],</span>
+            <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;neighbor&quot;</span><span class="p">]],</span>
+            <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">sims_flattened</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">flat_dim</span><span class="o">=</span><span class="n">indices</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="WeatherGenerator.get_similarities_k_random_neighbors">
@@ -1240,16 +1376,9 @@
             <span class="n">flat_dim</span><span class="o">=</span><span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">sims</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span> <span class="o">!=</span> <span class="n">dim_states</span><span class="p">]</span>
         <span class="p">)</span>  <span class="c1"># assume that similarity increases the more similar the points are</span>
 
-        <span class="k">if</span> <span class="n">minimum_timedelta_days</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">keeps_minimum_distance</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="nb">abs</span><span class="p">(</span>
-                    <span class="p">(</span><span class="n">sims_flattened</span><span class="o">.</span><span class="n">valid_time</span> <span class="o">-</span> <span class="n">sims_flattened</span><span class="o">.</span><span class="n">c_valid_time</span><span class="p">)</span>
-                    <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)</span>
-                <span class="p">)</span>
-                <span class="o">&gt;=</span> <span class="n">minimum_timedelta_days</span>
-            <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">keeps_minimum_distance</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">sims_flattened</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">keeps_minimum_distance</span> <span class="o">=</span> <span class="n">get_neighbor_mask</span><span class="p">(</span>
+            <span class="n">sims_flattened</span><span class="p">,</span> <span class="n">minimum_timedelta_days</span>
+        <span class="p">)</span>
 
         <span class="k">return</span> <span class="o">-</span><span class="n">sims_flattened</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span>
             <span class="n">flat_dim</span><span class="o">=</span><span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
@@ -1288,23 +1417,26 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        xr.Dataset</span>
-<span class="sd">            Weather data at the specified coordinates.</span>
+<span class="sd">            Weather data at the specified coordinates. Any area weighting applied</span>
+<span class="sd">            to the stored dataset for the similarity computation is undone, so the</span>
+<span class="sd">            values are physical.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">da_wg</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path_dataset</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="bp">self</span><span class="o">.</span><span class="n">var</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">use_candidate_coords</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">da_wg</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
+            <span class="n">da_sel</span> <span class="o">=</span> <span class="n">da_wg</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
                 <span class="n">dayofyear</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">c_dayofyear</span><span class="p">,</span>
                 <span class="n">year</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">c_year</span><span class="p">,</span>
                 <span class="n">sample</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">c_sample</span><span class="p">,</span>
                 <span class="n">ensemble_member</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">c_ensemble_member</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">da_wg</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
+            <span class="n">da_sel</span> <span class="o">=</span> <span class="n">da_wg</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
                 <span class="n">dayofyear</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">dayofyear</span><span class="p">,</span>
                 <span class="n">year</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">year</span><span class="p">,</span>
                 <span class="n">sample</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">sample</span><span class="p">,</span>
                 <span class="n">ensemble_member</span><span class="o">=</span><span class="n">queries</span><span class="o">.</span><span class="n">ensemble_member</span><span class="p">,</span>
-            <span class="p">)</span></div>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">undo_area_weighting</span><span class="p">(</span><span class="n">da_sel</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="WeatherGenerator.plot_k_nearest_and_random_neighbors">
@@ -1494,7 +1626,7 @@
                     <span class="o">+</span> <span class="sa">r</span><span class="s2">&quot;$t_</span><span class="si">{lead}</span><span class="s2">$&quot;</span>
                     <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">da_rand</span><span class="o">.</span><span class="n">c_lead_time</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;D&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">d &quot;</span>
                     <span class="o">+</span> <span class="s2">&quot;$m$&quot;</span>
-                    <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="n">da_rand</span><span class="o">.</span><span class="n">c_sample</span><span class="o">.</span><span class="n">data</span><span class="si">}</span><span class="s2"> &quot;</span>
+                    <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="n">da_rand</span><span class="o">.</span><span class="n">c_ensemble_member</span><span class="o">.</span><span class="n">data</span><span class="si">}</span><span class="s2"> &quot;</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">vt</span> <span class="o">=</span> <span class="n">da_rand</span><span class="o">.</span><span class="n">c_init_time</span> <span class="o">+</span> <span class="n">da_rand</span><span class="o">.</span><span class="n">c_lead_time</span>
@@ -1502,7 +1634,7 @@
                     <span class="sa">r</span><span class="s2">&quot;$t_</span><span class="si">{valid}</span><span class="s2">$&quot;</span>
                     <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">datetime_as_string</span><span class="p">((</span><span class="n">vt</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(),</span><span class="w"> </span><span class="n">unit</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> &quot;</span>
                     <span class="o">+</span> <span class="s2">&quot;$m$&quot;</span>
-                    <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="n">da_rand</span><span class="o">.</span><span class="n">c_sample</span><span class="o">.</span><span class="n">data</span><span class="si">}</span><span class="s2"> &quot;</span>
+                    <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;: </span><span class="si">{</span><span class="n">da_rand</span><span class="o">.</span><span class="n">c_ensemble_member</span><span class="o">.</span><span class="n">data</span><span class="si">}</span><span class="s2"> &quot;</span>
                 <span class="p">)</span>
         <span class="k">return</span> <span class="n">fig</span></div>
 </div>

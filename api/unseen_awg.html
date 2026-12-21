@@ -72,7 +72,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -104,14 +104,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -121,6 +147,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -157,15 +189,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>
@@ -355,14 +391,354 @@ Each specification should contain ‘shape’, ‘chunks’, ‘dims’, and ‘
 </section>
 <section id="module-unseen_awg.probability_models">
 <span id="unseen-awg-probability-models-module"></span><h2>unseen_awg.probability_models module<a class="headerlink" href="#module-unseen_awg.probability_models" title="Link to this heading"></a></h2>
+<p>Probability models used when sampling analog states.</p>
+<p>A probability model turns similarities between the true next state and the
+candidate states into unnormalized log probabilities. It is composed of two
+orthogonal pieces:</p>
+<ul class="simple">
+<li><p>a SigmaModel, providing the standard deviation that scales the similarities,
+either constant or varying with the day of the year, and</p></li>
+<li><p>a sequence of CandidateConstraint objects, each excluding candidates whose
+coordinates are not admissible.</p></li>
+</ul>
+<p>Composing these avoids defining one class per combination of sigma model and
+constraints. Models can also be built from plain (JSON/YAML serializable)
+specifications via build_probability_model, which allows selecting a model from
+a configuration file. See validate_probability_model_spec to check such a
+specification without having to construct the model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AssureMoreThanNDaysDistance">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AssureMoreThanNDaysDistance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_days</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AssureMoreThanNDaysDistance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AssureMoreThanNDaysDistance" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></p>
+<p>Constraint assuring a time separation of more than n_days days.</p>
+<p>Candidates within n_days days of the true next state are excluded, both
+bounds included, so that whatever is sampled lies strictly more than n_days
+days away from it. This avoids sampling states that are essentially the state
+to be predicted itself.</p>
+<p>Like ExcludeDatesInWindow, this excludes a window with inclusive boundaries.
+The window is centred on the true next state and therefore moves along the
+trajectory, whereas the window of ExcludeDatesInWindow is the same at every
+step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n_days</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AssureMoreThanNDaysDistance.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_days</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AssureMoreThanNDaysDistance.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AssureMoreThanNDaysDistance.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the time separation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n_days</strong> (<em>int</em>) – Radius in days of the excluded window around the true next state.
+Candidates exactly n_days days away are still excluded, so the
+smallest admissible separation is n_days + 1 days.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AssureMoreThanNDaysDistance.excluded">
+<span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AssureMoreThanNDaysDistance.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AssureMoreThanNDaysDistance.excluded" title="Link to this definition"></a></dt>
+<dd><p>Exclude candidates that are too close in time to the true next state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True where a candidate is at most n_days days away
+from the true next state.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AvoidDirectRepeats">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AvoidDirectRepeats</span></span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AvoidDirectRepeats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AvoidDirectRepeats" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></p>
+<p>Constraint excluding the base state of the transition from the candidates.</p>
+<p>A candidate that is the state directly preceding the true next state within
+the same trajectory is an exact repeat of the base state and is excluded.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AvoidDirectRepeats.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AvoidDirectRepeats.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AvoidDirectRepeats.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the direct repeat restriction.</p>
+<p>No parameters are required, the base state is identified from the
+coordinates of the true next state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.AvoidDirectRepeats.excluded">
+<span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#AvoidDirectRepeats.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.AvoidDirectRepeats.excluded" title="Link to this definition"></a></dt>
+<dd><p>Exclude the candidate that is a direct repeat of the base state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True for the direct repeat of the base state.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.CandidateConstraint">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CandidateConstraint</span></span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#CandidateConstraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.CandidateConstraint" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Abstract base class for restrictions on the coordinates of candidate states.</p>
+<p>A constraint reports which candidates are not admissible. Probability models
+set the unnormalized log probability of excluded candidates to negative
+infinity, so that they are never sampled.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.CandidateConstraint.excluded">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#CandidateConstraint.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.CandidateConstraint.excluded" title="Link to this definition"></a></dt>
+<dd><p>Return a boolean mask that is True for candidates to be excluded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True where a candidate must not be sampled.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ConstantSigma">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ConstantSigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ConstantSigma"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ConstantSigma" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.SigmaModel" title="unseen_awg.probability_models.SigmaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></p>
+<p>Standard deviation that is the same for all states.</p>
+<p>If combined with MSE similarities, this amounts to assuming a normal
+distribution centered at s_next with a given standard deviation sigma.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ConstantSigma.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ConstantSigma.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ConstantSigma.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the constant sigma model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>) – Standard deviation for the similarity weighting.
+Must be a positive value.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If sigma is not a positive value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ConstantSigma.sigma_for">
+<span class="sig-name descname"><span class="pre">sigma_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ConstantSigma.sigma_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ConstantSigma.sigma_for" title="Link to this definition"></a></dt>
+<dd><p>Return the constant standard deviation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this model).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standard deviation for the similarity weighting.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.DayOfYearSigma">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DayOfYearSigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_dayofyear</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#DayOfYearSigma"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.DayOfYearSigma" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.SigmaModel" title="unseen_awg.probability_models.SigmaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></p>
+<p>Standard deviation that varies with the day of the year.</p>
+<p>This model rescales an arbitrary strictly positive profile of sigma values
+over the day of the year, reflecting changes in the variability of the
+atmosphere over the year. Day of year being a finite domain, such a profile
+is the general strictly positive function of it, tabulated.</p>
+<p>How the profile is obtained, for example as an ensemble spread climatology,
+is not a concern of this model, see the module sigma_profiles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>)</p></li>
+<li><p><strong>sigma_dayofyear</strong> (<em>DataArray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.DayOfYearSigma.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_dayofyear</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#DayOfYearSigma.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.DayOfYearSigma.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the day of year sigma model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude factor for the profile.
+Must be a positive value.</p></li>
+<li><p><strong>sigma_dayofyear</strong> (<em>xr.DataArray</em>) – Sigma values for each day of the year, indexed by “dayofyear”.
+Must be strictly positive.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If sigma or any value of the profile is not positive.</p>
+</dd>
+</dl>
+<div class="admonition-notes admonition">
+<p class="admonition-title">Notes</p>
+<p>Sigma is split into amplitude and profile to allow rescaling the latter.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.DayOfYearSigma.sigma_for">
+<span class="sig-name descname"><span class="pre">sigma_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#DayOfYearSigma.sigma_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.DayOfYearSigma.sigma_for" title="Link to this definition"></a></dt>
+<dd><p>Return the standard deviation for the day of year of the next state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Profile value of that day of the year, scaled by the amplitude.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ExcludeDatesInWindow">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ExcludeDatesInWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ExcludeDatesInWindow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ExcludeDatesInWindow" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></p>
+<p>Constraint excluding candidates whose valid time falls in a date window.</p>
+<p>Like AssureMoreThanNDaysDistance, this excludes a window with inclusive
+boundaries. The window is given as two dates and is therefore the same at
+every step, whereas the window of AssureMoreThanNDaysDistance is centred on
+the true next state and moves along the trajectory.</p>
+<p>It holds out a period while leaving the rest of the record available as
+analogs. Placing it over the verification period of an analog forecast, from
+its initialization past its target time, prevents the forecast from sampling
+the states it is meant to predict. Placing it over an observed episode keeps
+a simulation from reproducing that episode.</p>
+<p>Two specification kinds build this constraint, “exclude_dates_in_window”,
+which states the window as two dates, and “exclude_forecast_window”, which
+derives it from the dates of a forecast setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window_start</strong> (<em>datetime64</em>)</p></li>
+<li><p><strong>window_end</strong> (<em>datetime64</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ExcludeDatesInWindow.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ExcludeDatesInWindow.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ExcludeDatesInWindow.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the excluded window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window_start</strong> (<em>np.datetime64</em>) – First excluded date, inclusive.</p></li>
+<li><p><strong>window_end</strong> (<em>np.datetime64</em>) – Last excluded date, inclusive.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If the window ends before it starts.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ExcludeDatesInWindow.excluded">
+<span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ExcludeDatesInWindow.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ExcludeDatesInWindow.excluded" title="Link to this definition"></a></dt>
+<dd><p>Exclude candidates whose valid time lies inside the window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this constraint).</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True where a candidate falls between window_start and
+window_end, both bounds included.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbability">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbability" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel(sigma=sigma) instead.</p>
+<p>Probability model assuming probabilities follow a normal distribution with a
+constant standard deviation and no restrictions on the candidates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbability.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbability.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbability.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Normal Probability Model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>) – Standard deviation for the similarity weighting.
+Must be a positive value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityAvoidDirectRepeats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
-<p>Probability model that avoids sampling the base state.</p>
-<p>This model computes probabilities using a Gaussian-like weighting,
-but sets the probability to zero (unnormalized probability negative infinity)
-for candidates that are exact repeats of the base state.</p>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with an AvoidDirectRepeats constraint.</p>
+<p>Probability model with a constant standard deviation that never samples the
+base state of the transition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>)</p>
@@ -377,31 +753,6 @@ for candidates that are exact repeats of the base state.</p>
 <dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>) – Standard deviation for the similarity weighting.
 Must be a positive value.</p>
 </dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>AssertionError</strong> – If sigma is not a positive value.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats.unnormalized_log_probability">
-<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityAvoidDirectRepeats.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats.unnormalized_log_probability" title="Link to this definition"></a></dt>
-<dd><p>Compute unnormalized log probabilities, excluding direct repeats.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states.</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this model).</p></li>
-<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Unnormalized log probabilities for each candidate,
-with direct repeats set to negative infinity.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>NDArray</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -410,11 +761,11 @@ with direct repeats set to negative infinity.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityKeepMinimalNDays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityKeepMinimalNDays"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
-<p>Probability model that enforces a minimum time separation to the true next state.</p>
-<p>This model computes probabilities using a Gaussian-like weighting,
-but sets the probability to zero (unnormalized probability negative infinity) for
-candidates that are within a specified number of days from the true next state.</p>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with an
+AssureMoreThanNDaysDistance constraint.</p>
+<p>Probability model with a constant standard deviation that enforces a minimum
+time separation to the true next state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -432,33 +783,11 @@ candidates that are within a specified number of days from the true next state.<
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation for the similarity weighting.
 Must be a positive value.</p></li>
-<li><p><strong>n_days_min</strong> (<em>int</em>) – Minimum number of days required between candidate and next state.</p></li>
+<li><p><strong>n_days_min</strong> (<em>int</em>) – Minimum number of days required between candidate and next state.
+Kept as it was, so a separation of exactly n_days_min days is still
+admissible, which is one day less than the radius the equivalent
+AssureMoreThanNDaysDistance excludes.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>AssertionError</strong> – If sigma is not a positive value.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays.unnormalized_log_probability">
-<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityKeepMinimalNDays.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays.unnormalized_log_probability" title="Link to this definition"></a></dt>
-<dd><p>Compute unnormalized log probabilities, excluding candidates too close in time.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states.</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
-<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Unnormalized log probabilities for each candidate,
-with candidates too close in time set to negative infinity.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>NDArray</p>
 </dd>
 </dl>
 </dd></dl>
@@ -467,27 +796,51 @@ with candidates too close in time set to negative infinity.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityModel">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModel" title="Link to this definition"></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
 <p>Probability model assuming probabilities follow a normal distribution.</p>
 <p>If combined with MSE similarities, this amounts to assuming a normal
-distribution centered at s_next with a given standard deviation sigma.</p>
+distribution centered at s_next, with a standard deviation provided by a
+SigmaModel. Candidates excluded by any of the constraints receive zero
+probability.</p>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<p>A model with constant sigma and no restrictions on the candidates:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">NormalProbabilityModel</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A forecast-like model with a seasonally varying sigma that keeps a minimum
+distance in time between the candidates and the true next state:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">NormalProbabilityModel</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">sigma</span><span class="o">=</span><span class="n">DayOfYearSigma</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_clim</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">constraints</span><span class="o">=</span><span class="p">[</span>
+<span class="gp">... </span>        <span class="n">NotLargerThanFixedDate</span><span class="p">(</span><span class="n">date_max</span><span class="o">=</span><span class="n">date_max</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">AssureMoreThanNDaysDistance</span><span class="p">(</span><span class="n">n_days</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">],</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>)</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<a class="reference internal" href="#unseen_awg.probability_models.SigmaModel" title="unseen_awg.probability_models.SigmaModel"><em>SigmaModel</em></a><em> | </em><em>float</em>)</p></li>
+<li><p><strong>constraints</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><em>CandidateConstraint</em></a><em>]</em>)</p></li>
+</ul>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityModel.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModel.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModel.__init__" title="Link to this definition"></a></dt>
-<dd><p>Initialize the Normal Probability Model.</p>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModel.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModel.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the normal probability model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>sigma</strong> (<em>float</em>) – Standard deviation for the similarity weighting.
-Must be a positive value.</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>AssertionError</strong> – If sigma is not a positive value.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<a class="reference internal" href="#unseen_awg.probability_models.SigmaModel" title="unseen_awg.probability_models.SigmaModel"><em>SigmaModel</em></a><em> or </em><em>float</em>) – Standard deviation for the similarity weighting. A float is
+interpreted as a ConstantSigma.</p></li>
+<li><p><strong>constraints</strong> (<em>Sequence</em><em> of </em><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><em>CandidateConstraint</em></a><em>, </em><em>optional</em>) – Restrictions on the coordinates of the candidate states, by default
+no restrictions are imposed.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -500,71 +853,19 @@ Must be a positive value.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states.</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this model).</p></li>
-<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states (unused in this model).</p></li>
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Unnormalized log probabilities for each candidate.</p>
+<dd class="field-even"><p>Unnormalized log probabilities for each candidate, with candidates
+excluded by the constraints set to negative infinity.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>NDArray</p>
 </dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityModelSeasonality">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityModelSeasonality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized_sigma_climatology</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModelSeasonality"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModelSeasonality" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
-<p>Probability model that incorporates seasonal variability in standard deviation.</p>
-<p>This model adjusts the probability computation based on a sigma that varies
-with the day of the year, reflecting changes in the atmosphere over the year.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sigma_amplitude</strong> (<em>float</em>)</p></li>
-<li><p><strong>normalized_sigma_climatology</strong> (<em>DataArray</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityModelSeasonality.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized_sigma_climatology</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModelSeasonality.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModelSeasonality.__init__" title="Link to this definition"></a></dt>
-<dd><p>Initialize the Seasonally Variable Probability Model.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sigma_amplitude</strong> (<em>float</em>) – Amplitude factor for the climatological sigma.</p></li>
-<li><p><strong>normalized_sigma_climatology</strong> (<em>xr.DataArray</em>) – Normalized sigma values for each day of the year.</p></li>
-</ul>
-</dd>
-</dl>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p>Sigma is split into amplitude and a normalized climatology to allow rescaling.</p>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityModelSeasonality.unnormalized_log_probability">
-<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityModelSeasonality.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityModelSeasonality.unnormalized_log_probability" title="Link to this definition"></a></dt>
-<dd><p>Compute unnormalized log probabilities with seasonal sigma adjustment.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states.</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state, ignored for this model.</p></li>
-<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states, ignored for this model.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Unnormalized log probabilities for each candidate.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>NDArray</p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If the constraints exclude every candidate.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -574,11 +875,11 @@ with the day of the year, reflecting changes in the atmosphere over the year.</p
 <dl class="py class">
 <dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityNotLargerThanFixedDate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
-<p>Probability model that restricts candidates to a maximum date.</p>
-<p>This model computes probabilities using a Gaussian-like weighting,
-but sets the probability to zero (unnormalized probability negative infinity)
-for candidates whose date is later than a specified maximum date.</p>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with a NotLargerThanFixedDate
+constraint.</p>
+<p>Probability model with a constant standard deviation that restricts
+candidates to a maximum date.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -599,34 +900,252 @@ Must be a positive value.</p></li>
 <li><p><strong>date_max</strong> (<em>np.datetime64</em>) – Maximum allowed date for candidate states.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>AssertionError</strong> – If sigma is not a positive value, or if no candidates exist
-    before the maximum date.</p>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonality">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilitySeasonality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonality"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonality" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with a DayOfYearSigma instead.</p>
+<p>Probability model with a standard deviation that varies with the day of the
+year and no restrictions on the candidates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>)</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>DataArray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonality.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonality.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonality.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Seasonally Variable Probability Model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude factor for the climatological sigma.</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>xr.DataArray</em>) – Sigma values for each day of the year.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with a DayOfYearSigma and a
+NotLargerThanFixedDate constraint.</p>
+<p>Combines seasonality in sigma with the forecast-like condition of not using
+states past a certain date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>)</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>DataArray</em>)</p></li>
+<li><p><strong>date_max</strong> (<em>datetime64</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDate.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Seasonally Variable Probability Model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude factor for the climatological sigma.</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>xr.DataArray</em>) – Sigma values for each day of the year.</p></li>
+<li><p><strong>date_max</strong> (<em>np.datetime64</em>) – Maximum allowed date for candidate states.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the
+NotLargerThanFixedDate and AssureMoreThanNDaysDistance constraints.</p>
+<p>Combines seasonality in sigma with the forecast-like condition of not using
+states past a certain date and forbids resampling states whose valid times
+are too close to each other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>)</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>DataArray</em>)</p></li>
+<li><p><strong>date_max</strong> (<em>datetime64</em>)</p></li>
+<li><p><strong>n_days_min</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Seasonally Variable Probability Model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude factor for the climatological sigma.</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>xr.DataArray</em>) – Sigma values for each day of the year.</p></li>
+<li><p><strong>date_max</strong> (<em>np.datetime64</em>) – Maximum allowed date for candidate states.</p></li>
+<li><p><strong>n_days_min</strong> (<em>int</em>) – Minimum number of days required between candidate and next state.
+Kept as it was, so a separation of exactly n_days_min days is still
+admissible, which is one day less than the radius the equivalent
+AssureMoreThanNDaysDistance excludes.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lt_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.NormalProbabilityModel" title="unseen_awg.probability_models.NormalProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></p>
+<p>Deprecated, use NormalProbabilityModel with a DayOfYearSigma and the
+NotLargerThanFixedDate, AssureMoreThanNDaysDistance and
+NotLargerThanMaxLeadTime constraints.</p>
+<p>Combines seasonality in sigma with the forecast-like condition of not using
+states past a certain date, forbids resampling states whose valid times are
+too close to each other and restricts the candidates to short lead times.</p>
+<div class="admonition-notes admonition">
+<p class="admonition-title">Notes</p>
+<p>The lead time restriction now excludes candidates whose lead time is larger
+than lt_max, as documented, that is lt_max is the inclusive upper bound of
+the admissible lead times. The previous implementation excluded those whose
+lead time was smaller than or equal to lt_max, keeping exactly the
+complement.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>)</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>DataArray</em>)</p></li>
+<li><p><strong>date_max</strong> (<em>datetime64</em>)</p></li>
+<li><p><strong>n_days_min</strong> (<em>int</em>)</p></li>
+<li><p><strong>lt_max</strong> (<em>timedelta64</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_climatology</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lt_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Seasonally Variable Probability Model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma</strong> (<em>float</em>) – Amplitude factor for the climatological sigma.</p></li>
+<li><p><strong>sigma_climatology</strong> (<em>xr.DataArray</em>) – Sigma values for each day of the year.</p></li>
+<li><p><strong>date_max</strong> (<em>np.datetime64</em>) – Maximum allowed date for candidate states.</p></li>
+<li><p><strong>n_days_min</strong> (<em>int</em>) – Minimum number of days required between candidate and next state.
+Kept as it was, so a separation of exactly n_days_min days is still
+admissible, which is one day less than the radius the equivalent
+AssureMoreThanNDaysDistance excludes.</p></li>
+<li><p><strong>lt_max</strong> (<em>np.timedelta64</em>) – Maximal lead time allowed for candidates.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanFixedDate">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NotLargerThanFixedDate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanFixedDate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanFixedDate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></p>
+<p>Constraint excluding candidates whose valid time is later than a fixed date.</p>
+<p>This mimics a forecast setting, in which states that have not been observed
+yet at the time the forecast is issued may not be used as analogs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>date_max</strong> (<em>datetime64</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanFixedDate.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">date_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanFixedDate.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanFixedDate.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the maximum date restriction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>date_max</strong> (<em>np.datetime64</em>) – Maximum allowed date for candidate states.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate.unnormalized_log_probability">
-<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NormalProbabilityNotLargerThanFixedDate.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate.unnormalized_log_probability" title="Link to this definition"></a></dt>
-<dd><p>Compute unnormalized log probabilities, excluding candidates after max date.</p>
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanFixedDate.excluded">
+<span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanFixedDate.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanFixedDate.excluded" title="Link to this definition"></a></dt>
+<dd><p>Exclude candidates with a valid time after the maximum date.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states.</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this model).</p></li>
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this constraint).</p></li>
 <li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Unnormalized log probabilities for each candidate,
-with candidates after the maximum date set to negative infinity.</p>
+<dd class="field-even"><p>Boolean mask, True where the valid time is later than date_max.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>NDArray</p>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
 </dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>AssertionError</strong> – If no candidates exist before the maximum date.</p>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanMaxLeadTime">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NotLargerThanMaxLeadTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lt_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanMaxLeadTime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanMaxLeadTime" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></p>
+<p>Constraint restricting candidates to short lead times.</p>
+<p>Candidates whose lead time, that is valid_time minus init_time, exceeds
+lt_max are excluded. This restricts the analogs to the part of a reforecast
+dataset that is still close to the observed state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lt_max</strong> (<em>timedelta64</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanMaxLeadTime.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lt_max</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanMaxLeadTime.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanMaxLeadTime.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the maximum lead time restriction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lt_max</strong> (<em>np.timedelta64</em>) – Maximal lead time allowed for candidates, inclusive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.NotLargerThanMaxLeadTime.excluded">
+<span class="sig-name descname"><span class="pre">excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#NotLargerThanMaxLeadTime.excluded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.NotLargerThanMaxLeadTime.excluded" title="Link to this definition"></a></dt>
+<dd><p>Exclude candidates whose lead time is larger than the maximum lead time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (unused in this constraint).</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True where the lead time exceeds lt_max.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or NDArray</p>
 </dd>
 </dl>
 </dd></dl>
@@ -663,6 +1182,23 @@ samples are imposed and probabilities are zero-ed if they aren’t fulfilled.</p
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.ProbabilityModel.get_entropy">
+<span class="sig-name descname"><span class="pre">get_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#ProbabilityModel.get_entropy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.ProbabilityModel.get_entropy" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coords_s_next</strong> (<em>Dataset</em>)</p></li>
+<li><p><strong>coords_candidates</strong> (<em>Dataset</em>)</p></li>
+<li><p><strong>similarities</strong> (<em>ndarray</em><em>[</em><em>Any</em><em>, </em><em>dtype</em><em>[</em><em>_ScalarType_co</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float64</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -714,49 +1250,234 @@ samples are imposed and probabilities are zero-ed if they aren’t fulfilled.</p
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbabilityModel">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">UniformProbabilityModel</span></span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbabilityModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbabilityModel" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="unseen_awg.probability_models.SigmaModel">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SigmaModel</span></span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#SigmaModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.SigmaModel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Abstract base class for the standard deviation used to scale similarities.</p>
+<p>A sigma model provides the standard deviation sigma that converts
+similarities into unnormalized log probabilities. Implementations may return
+a fixed value or one that depends on the coordinates of the true next state,
+for example on its day of the year.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.SigmaModel.sigma_for">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sigma_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#SigmaModel.sigma_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.SigmaModel.sigma_for" title="Link to this definition"></a></dt>
+<dd><p>Return the standard deviation to be used for a given next state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standard deviation for the similarity weighting.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbability">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">UniformProbability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbability" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></p>
 <p>Probability model that assigns equal probability to all candidates.</p>
-<p>This model treats all candidate states as equally likely,
-regardless of their similarities or coordinates.</p>
+<p>This model treats all candidate states as equally likely, regardless of
+their similarities. Candidates excluded by any of the constraints receive
+zero probability.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>constraints</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><em>CandidateConstraint</em></a><em>]</em>)</p>
+</dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbabilityModel.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbabilityModel.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbabilityModel.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbability.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbability.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbability.__init__" title="Link to this definition"></a></dt>
 <dd><p>Initialize the Uniform Probability Model.</p>
-<p>No parameters are required, as all candidates are treated equally.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>constraints</strong> (<em>Sequence</em><em> of </em><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><em>CandidateConstraint</em></a><em>, </em><em>optional</em>) – Restrictions on the coordinates of the candidate states, by default
+no restrictions are imposed, so that all candidates are treated
+equally.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbabilityModel.unnormalized_log_probability">
-<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbabilityModel.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbabilityModel.unnormalized_log_probability" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="unseen_awg.probability_models.UniformProbability.unnormalized_log_probability">
+<span class="sig-name descname"><span class="pre">unnormalized_log_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">similarities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#UniformProbability.unnormalized_log_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.UniformProbability.unnormalized_log_probability" title="Link to this definition"></a></dt>
 <dd><p>Compute unnormalized log probabilities.</p>
-<p>Returns a constant value of 1 for all candidates,
+<p>Returns a constant value of 1 for all admissible candidates,
 effectively making them uniformly probable.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>similarities</strong> (<em>NDArray</em>) – Similarity values for candidate states (ignored in this model).</p></li>
-<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state (ignored in this model).</p></li>
-<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states (ignored in this model).</p></li>
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Constant array of ones, representing uniform probabilities.</p>
+<dd class="field-even"><p>Constant array of ones, representing uniform probabilities, with
+candidates excluded by the constraints set to negative infinity.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>NDArray</p>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If the constraints exclude every candidate.</p>
+</dd>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.apply_constraints">
+<span class="sig-name descname"><span class="pre">apply_constraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_s_next</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords_candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#apply_constraints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.apply_constraints" title="Link to this definition"></a></dt>
+<dd><p>Set the unnormalized log probability of excluded candidates to -infinity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>logits</strong> (<em>NDArray</em>) – Unnormalized log probabilities for each candidate. Modified in place.</p></li>
+<li><p><strong>constraints</strong> (<em>Sequence</em><em> of </em><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint"><em>CandidateConstraint</em></a>) – Restrictions on the coordinates of the candidate states. An empty
+sequence leaves the logits unchanged.</p></li>
+<li><p><strong>coords_s_next</strong> (<em>xr.Dataset</em>) – Coordinates of the true next state.</p></li>
+<li><p><strong>coords_candidates</strong> (<em>xr.Dataset</em>) – Coordinates of candidate states.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unnormalized log probabilities, with excluded candidates set to
+negative infinity.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>NDArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>AssertionError</strong> – If the constraints exclude every candidate.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.build_constraint">
+<span class="sig-name descname"><span class="pre">build_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_protected_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#build_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.build_constraint" title="Link to this definition"></a></dt>
+<dd><p>Build a candidate constraint from a specification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Mapping</em><em> or </em><em>str</em>) – Constraint specification, containing a “kind” entry that is one of the
+keys of CANDIDATE_CONSTRAINT_KINDS, or a bare string naming that kind.
+The bound of the “not_larger_than_max_lead_time” kind is given in days,
+as “lt_max_days”, the window of the “exclude_dates_in_window” kind as
+“date_start” and “date_end”, and the margin of the
+“exclude_forecast_window” kind as “extra_days”.</p></li>
+<li><p><strong>date_max</strong> (<em>np.datetime64</em><em>, </em><em>optional</em>) – Maximum allowed date for candidate states, required for the kinds in
+_CONSTRAINT_KINDS_USING_DATE_MAX, which are anchored at it. This changes
+with the initialization time of a forecast and is therefore not part of
+the specification.</p></li>
+<li><p><strong>date_protected_end</strong> (<em>np.datetime64</em><em>, </em><em>optional</em>) – Last date of the period that must not be used, around which the margin
+given by the specification is applied on both sides. Required for the
+kinds in _CONSTRAINT_KINDS_USING_DATE_PROTECTED_END. In a forecast
+setting this is the target time, so that the window derived from it
+covers the whole verification period whatever the lead time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The constraint described by the specification.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#unseen_awg.probability_models.CandidateConstraint" title="unseen_awg.probability_models.CandidateConstraint">CandidateConstraint</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the specification is invalid, or if a date it is anchored at was not
+    supplied.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.build_probability_model">
+<span class="sig-name descname"><span class="pre">build_probability_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_protected_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_dayofyear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#build_probability_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.build_probability_model" title="Link to this definition"></a></dt>
+<dd><p>Build a probability model from a specification.</p>
+<p>The specification holds the parameters that select a model, so that it can be
+read from a configuration file and hashed. Parameters that are only known at
+run time are passed separately: sigma, which is varied during tuning,
+date_max and date_protected_end, which change with the initialization time of
+a forecast, and sigma_dayofyear, which is built from the dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Mapping</em>) – Probability model specification, see validate_probability_model_spec.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em><em>, </em><em>optional</em>) – Standard deviation for the similarity weighting, required for the
+“normal” kind.</p></li>
+<li><p><strong>date_max</strong> (<em>np.datetime64</em><em>, </em><em>optional</em>) – Maximum allowed date for candidate states, required if the constraints
+include “not_larger_than_fixed_date” or “exclude_forecast_window”,
+both of which are anchored at it.</p></li>
+<li><p><strong>date_protected_end</strong> (<em>np.datetime64</em><em>, </em><em>optional</em>) – Last date of the period that must not be used, required if the
+constraints include “exclude_forecast_window”. In a forecast setting
+this is the target time, see build_constraint.</p></li>
+<li><p><strong>sigma_dayofyear</strong> (<em>xr.DataArray</em><em>, </em><em>optional</em>) – Sigma values for each day of the year, required for the sigma model kind
+“dayofyear”. See build_sigma_profile in the module sigma_profiles.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The probability model described by the specification.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel">ProbabilityModel</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the specification is invalid, or if a run time parameter it requires
+    was not supplied.</p>
+</dd>
+</dl>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">build_probability_model</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">&quot;sigma&quot;</span><span class="p">:</span> <span class="s2">&quot;constant&quot;</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">&quot;constraints&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;not_larger_than_fixed_date&quot;</span><span class="p">}],</span>
+<span class="gp">... </span>    <span class="p">},</span>
+<span class="gp">... </span>    <span class="n">sigma</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">date_max</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">(</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.build_sigma_model">
+<span class="sig-name descname"><span class="pre">build_sigma_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_dayofyear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#build_sigma_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.build_sigma_model" title="Link to this definition"></a></dt>
+<dd><p>Build a sigma model from a specification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Mapping</em><em> or </em><em>str</em>) – Sigma model specification, containing a “kind” entry that is one of the
+keys of SIGMA_MODEL_KINDS, or a bare string naming that kind.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation, or its amplitude for the “dayofyear” kind. This is
+typically varied during tuning and therefore not part of the
+specification.</p></li>
+<li><p><strong>sigma_dayofyear</strong> (<em>xr.DataArray</em><em>, </em><em>optional</em>) – Sigma values for each day of the year, required for the “dayofyear”
+kind. How it is built is described by the “profile” entry of the
+specification, see the module sigma_profiles.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The sigma model described by the specification.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#unseen_awg.probability_models.SigmaModel" title="unseen_awg.probability_models.SigmaModel">SigmaModel</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the specification is invalid, or if sigma_dayofyear is required but
+    was not supplied.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -787,6 +1508,214 @@ without explicitly normalizing probabilities.</p>
 </div>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.normalize_spec">
+<span class="sig-name descname"><span class="pre">normalize_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#normalize_spec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.normalize_spec" title="Link to this definition"></a></dt>
+<dd><p>Return a specification as a dictionary with a “kind” entry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spec</strong> (<em>Mapping</em><em> or </em><em>str</em>) – Specification, either a mapping containing a “kind” entry or a bare
+string naming the kind.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Specification as a dictionary.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the specification is not a mapping or a string, or if a mapping does
+    not contain a “kind” entry.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.validate_probability_model_spec">
+<span class="sig-name descname"><span class="pre">validate_probability_model_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#validate_probability_model_spec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.validate_probability_model_spec" title="Link to this definition"></a></dt>
+<dd><p>Check that a probability model specification is complete and consistent.</p>
+<p>This validates the structure of a specification without constructing the
+model, so that it can be called before any data is loaded, for example while
+the workflow’s job graph is being built.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spec</strong> (<em>Mapping</em>) – Probability model specification. Recognized keys are “kind”, one of the
+keys of PROBABILITY_MODEL_KINDS and “normal” by default, “sigma”, the
+specification of the sigma model, required for the “normal” kind and
+forbidden otherwise, and “constraints”, a sequence of constraint
+specifications, empty by default.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the specification contains unknown kinds or keys, or if required keys
+    are missing.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">validate_probability_model_spec</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">&quot;sigma&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="gp">... </span>            <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;dayofyear&quot;</span><span class="p">,</span>
+<span class="gp">... </span>            <span class="s2">&quot;profile&quot;</span><span class="p">:</span> <span class="p">{</span>
+<span class="gp">... </span>                <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;ensemble_spread_at_lead_time&quot;</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">&quot;lead_time_days&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">&quot;half_window_size&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="gp">... </span>            <span class="p">},</span>
+<span class="gp">... </span>        <span class="p">},</span>
+<span class="gp">... </span>        <span class="s2">&quot;constraints&quot;</span><span class="p">:</span> <span class="p">[</span>
+<span class="gp">... </span>            <span class="p">{</span><span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;exclude_forecast_window&quot;</span><span class="p">,</span> <span class="s2">&quot;extra_days&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+<span class="gp">... </span>            <span class="p">{</span><span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;assure_more_than_n_days_distance&quot;</span><span class="p">,</span> <span class="s2">&quot;n_days&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+<span class="gp">... </span>        <span class="p">],</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.probability_models.validate_spec_keys">
+<span class="sig-name descname"><span class="pre">validate_spec_keys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_keys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">what</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/probability_models.html#validate_spec_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.probability_models.validate_spec_keys" title="Link to this definition"></a></dt>
+<dd><p>Check the “kind” of a specification and the keys it provides.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Mapping</em>) – Specification, containing a “kind” entry and the parameters of that kind.</p></li>
+<li><p><strong>expected_keys</strong> (<em>Mapping</em><em> of </em><em>str to frozenset</em><em> of </em><em>str</em>) – Keys expected for each known kind.</p></li>
+<li><p><strong>what</strong> (<em>str</em>) – Name of the thing being validated, used in error messages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parameters of the specification, that is the specification without its
+“kind” entry.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the kind is unknown, or if keys are missing or unexpected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-unseen_awg.sigma_profiles">
+<span id="unseen-awg-sigma-profiles-module"></span><h2>unseen_awg.sigma_profiles module<a class="headerlink" href="#module-unseen_awg.sigma_profiles" title="Link to this heading"></a></h2>
+<p>Day of year profiles of the standard deviation used in probability models.</p>
+<p>A profile is a strictly positive xr.DataArray indexed by “dayofyear”. Day of
+year being a finite domain, such a profile is the general strictly positive
+function of it, tabulated. It is consumed by DayOfYearSigma, which knows nothing
+about how it was obtained.</p>
+<p>This module owns that production step. Profiles are described by plain
+(JSON/YAML serializable) specifications, so that a configuration file can select
+one and its hash can cover the choice. Two kinds are available:</p>
+<ul class="simple">
+<li><p>“ensemble_spread_at_lead_time”, the spread of the ensemble at a single lead
+time, which measures how uncertain a forecast at that lead time is, and</p></li>
+<li><p>“saturated_ensemble_spread”, the spread pooled over long lead times, at which
+the members have diverged, which estimates the climatological standard
+deviation of the variable itself.</p></li>
+</ul>
+<p>Note that the two are on different scales, the saturated spread being the larger
+one. Profiles are not normalized, so the amplitude sigma that DayOfYearSigma
+multiplies them with means something different for each kind.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.sigma_profiles.build_sigma_profile">
+<span class="sig-name descname"><span class="pre">build_sigma_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">da</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/sigma_profiles.html#build_sigma_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.sigma_profiles.build_sigma_profile" title="Link to this definition"></a></dt>
+<dd><p>Build a day of year profile of the standard deviation from a specification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Mapping</em><em> or </em><em>str</em>) – Sigma profile specification, see validate_sigma_profile_spec.</p></li>
+<li><p><strong>da</strong> (<em>xr.DataArray</em>) – Data the profile is estimated from, with ensemble_member, init_time,
+lead_time, latitude and longitude dimensions. May be lazy.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Strictly positive standard deviation for each day of the year.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the specification is invalid.</p></li>
+<li><p><strong>AssertionError</strong> – If the resulting profile is not strictly positive, which makes it
+    unusable as a standard deviation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.sigma_profiles.build_sigma_profile_for_model">
+<span class="sig-name descname"><span class="pre">build_sigma_profile_for_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probability_model_spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">da</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/sigma_profiles.html#build_sigma_profile_for_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.sigma_profiles.build_sigma_profile_for_model" title="Link to this definition"></a></dt>
+<dd><p>Build the day of year profile a probability model specification asks for.</p>
+<p>Only the “dayofyear” sigma model uses a profile, which is described by the
+“profile” entry of its specification. For all other models, including the
+“uniform” kind that has no sigma model, there is nothing to build.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>probability_model_spec</strong> (<em>Mapping</em>) – Probability model specification, see validate_probability_model_spec in
+the module probability_models.</p></li>
+<li><p><strong>da</strong> (<em>xr.DataArray</em>) – Data the profile is estimated from, see build_sigma_profile. May be lazy,
+it is only read if a profile is built.</p></li>
+<li><p><strong>ds_type</strong> (<em>Literal</em><em>[</em><em>&quot;era5&quot;</em><em>, </em><em>&quot;reforecasts&quot;</em><em>]</em>) – Type of the dataset da is taken from.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Strictly positive standard deviation for each day of the year, or None
+if the probability model does not use a profile.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray or None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the specification of the sigma model or of its profile is invalid.</p></li>
+<li><p><strong>AssertionError</strong> – If a profile is asked for on a dataset other than reforecasts, which
+    lacks the ensemble the profile is estimated from.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.sigma_profiles.validate_sigma_profile_spec">
+<span class="sig-name descname"><span class="pre">validate_sigma_profile_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/sigma_profiles.html#validate_sigma_profile_spec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.sigma_profiles.validate_sigma_profile_spec" title="Link to this definition"></a></dt>
+<dd><p>Check that a sigma profile specification is complete and consistent.</p>
+<p>This validates the structure of a specification without building the
+profile, so that it can be called before any data is loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spec</strong> (<em>Mapping</em><em> or </em><em>str</em>) – Sigma profile specification, containing a “kind” entry that is one of
+the keys of SIGMA_PROFILE_SPEC_KEYS, or a bare string naming that kind.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the kind is unknown, or if keys are missing or unexpected.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">validate_sigma_profile_spec</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="s2">&quot;saturated_ensemble_spread&quot;</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">&quot;lead_time_days_min&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">&quot;half_window_size&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</dd></dl>
+
 </section>
 <section id="module-unseen_awg.similarity_measures">
 <span id="unseen-awg-similarity-measures-module"></span><h2>unseen_awg.similarity_measures module<a class="headerlink" href="#module-unseen_awg.similarity_measures" title="Link to this heading"></a></h2>
@@ -800,6 +1729,8 @@ with candidate points in the weather generator’s analog selection process.</p>
 <p>Computes the similarity between a reference point and candidate points
 using the negative mean squared error. Lower MSE values result in higher
 (less negative) similarity scores.</p>
+<p>To save compute time, area-weighting is implemented through rescaling the dataset
+used for ref_point_data and cand_points_data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -846,28 +1777,100 @@ sampling methods with configurable probability models and time stepping approach
 
 <dl class="py function">
 <dt class="sig sig-object py" id="unseen_awg.simulate_trajectory.simulate_trajectory">
-<span class="sig-name descname"><span class="pre">simulate_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_trajectory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/simulate_trajectory.html#simulate_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.simulate_trajectory.simulate_trajectory" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">simulate_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model_spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_days</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_trajectory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_ds_rechunk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_protected_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/simulate_trajectory.html#simulate_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.simulate_trajectory.simulate_trajectory" title="Link to this definition"></a></dt>
 <dd><p>Simulate and save a time series with a weather generator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path_wg</strong> (<em>str</em>) – Path of the directory of the weather generator.</p></li>
-<li><p><strong>probability_model</strong> (<em>str</em>) – Name of a probability model to be used when sampling analogs.</p></li>
-<li><p><strong>sigma</strong> (<em>float</em>) – Sigma parameter of the proability model used during sampling.</p></li>
+<li><p><strong>probability_model_spec</strong> (<em>Mapping</em>) – Specification of the probability model to be used when sampling analogs,
+see build_probability_model. It is used as written, constraints anchored
+at a date take it from date_max and date_protected_end.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em>) – Sigma parameter of the probability model used during sampling. For a day
+of year sigma model, this is the amplitude of the profile.</p></li>
 <li><p><strong>seed</strong> (<em>int</em>) – Seed for the random sampling of the time series.</p></li>
 <li><p><strong>n_days</strong> (<em>int</em>) – Number of days in the final time series. Gets rounded to
 conform with the selected blocksize.</p></li>
 <li><p><strong>blocksize</strong> (<em>int</em>) – Size of the contiguous blocks of states during the sampling of the time series.</p></li>
 <li><p><strong>path_trajectory</strong> (<em>str</em>) – Path to store the trajectory in.</p></li>
-<li><p><strong>n_days_min</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – To be used in combination with the “KeepMinimalNDays”  probability model, avoids
-sampling states closer than <cite>n_days_min</cite> from the true sample. By default None.</p></li>
+<li><p><strong>path_ds_rechunk</strong> (<em>str</em>) – Path of the dataset, chunked along longitudes, that a day of year profile
+of sigma is estimated from. Only read if the probability model uses one.</p></li>
+<li><p><strong>ds_type</strong> (<em>Literal</em><em>[</em><em>&quot;era5&quot;</em><em>, </em><em>&quot;reforecasts&quot;</em><em>]</em>) – Dataset used (ERA5 reanalysis or reforecasts).</p></li>
+<li><p><strong>date_max</strong> (<em>str</em><em>, </em><em>datetime.date</em><em> or </em><em>np.datetime64</em><em>, </em><em>optional</em>) – Maximum allowed date for candidate states, required if the probability
+model contains a constraint anchored at it, see build_probability_model.
+By default None.</p></li>
+<li><p><strong>date_protected_end</strong> (<em>str</em><em>, </em><em>datetime.date</em><em> or </em><em>np.datetime64</em><em>, </em><em>optional</em>) – Last date of the period that must not be used, required if the
+probability model contains an “exclude_forecast_window” constraint.
+By default None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If an invalid name of a probability model was specified.</p>
+<dd class="field-even"><p><strong>ValueError</strong> – If the probability model specification is invalid, or if it requires a
+    date that was not supplied.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-unseen_awg.snakemake_utils">
+<span id="unseen-awg-snakemake-utils-module"></span><h2>unseen_awg.snakemake_utils module<a class="headerlink" href="#module-unseen_awg.snakemake_utils" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.snakemake_utils.get_n_allocated_cpus">
+<span class="sig-name descname"><span class="pre">get_n_allocated_cpus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snakemake</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/snakemake_utils.html#get_n_allocated_cpus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.snakemake_utils.get_n_allocated_cpus" title="Link to this definition"></a></dt>
+<dd><p>Get the number of CPUs allocated to a Snakemake job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snakemake</strong> (<em>Any</em>) – Snakemake object of the job.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The job’s cpus_per_task resource if it is set, otherwise its threads.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.snakemake_utils.limit_thread_pools">
+<span class="sig-name descname"><span class="pre">limit_thread_pools</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_threads</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_threads_subprocesses</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/snakemake_utils.html#limit_thread_pools"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.snakemake_utils.limit_thread_pools" title="Link to this definition"></a></dt>
+<dd><p>Limit the thread pools of dask and zarr.</p>
+<p>Both size their thread pools from all cores of the node instead of the cores
+allocated to the job, so without a limit a job starts far more threads than it
+has cores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_threads</strong> (<em>int</em>) – Maximum number of threads of each pool in the current process.</p></li>
+<li><p><strong>n_threads_subprocesses</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Maximum number of threads of each pool in processes started afterwards,
+e.g. joblib workers, which read their configuration from the environment.
+By default n_threads.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.snakemake_utils.snakemake_handler">
+<span class="sig-name descname"><span class="pre">snakemake_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/snakemake_utils.html#snakemake_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.snakemake_utils.snakemake_handler" title="Link to this definition"></a></dt>
+<dd><p>Decorator to handle common Snakemake script patterns:
+- Redirect stdout/stderr to log files
+- Configure logging
+- Limit the thread pools of dask and zarr to the CPUs allocated to the job
+- Handle exceptions with proper logging
+- Ensure output streams are flushed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> (<em>Callable</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1621,13 +2624,14 @@ setting NaTs when dayofyear is out of range.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="unseen_awg.tune_wg_by_forecasting.eval_analogue_forecast_skill">
-<span class="sig-name descname"><span class="pre">eval_analogue_forecast_skill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampled_timesteps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_analogs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forecast_lead_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stepper_class=&lt;class</span> <span class="pre">'unseen_awg.time_steppers.StandardStepper'&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/tune_wg_by_forecasting.html#eval_analogue_forecast_skill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.tune_wg_by_forecasting.eval_analogue_forecast_skill" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">eval_analogue_forecast_skill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">make_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampled_timesteps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_analogs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forecast_lead_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stepper_class=&lt;class</span> <span class="pre">'unseen_awg.time_steppers.StandardStepper'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs=1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/tune_wg_by_forecasting.html#eval_analogue_forecast_skill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.tune_wg_by_forecasting.eval_analogue_forecast_skill" title="Link to this definition"></a></dt>
 <dd><p>Evaluate the skill of analog forecasts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation parameter for the probability model.</p></li>
-<li><p><strong>type_probability_model</strong> (<em>str</em>) – Type of probability model to use.</p></li>
+<li><p><strong>make_model</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><em>ProbabilityModel</em></a><em>]</em>) – A partially initialized probability model to be used in the forecasts.
+Must be picklable (e.g. functools.partial of a module-level class,
+not a lambda) when n_jobs &gt; 1.</p></li>
 <li><p><strong>wg</strong> (<a class="reference internal" href="#unseen_awg.weather_generator.WeatherGenerator" title="unseen_awg.weather_generator.WeatherGenerator"><em>WeatherGenerator</em></a>) – Weather generator instance.</p></li>
 <li><p><strong>sampled_timesteps</strong> (<em>xr.DataArray</em>) – Timesteps to initialize forecasts from.</p></li>
 <li><p><strong>ds</strong> (<em>xr.Dataset</em>) – Dataset the weather generator samples from.</p></li>
@@ -1635,8 +2639,10 @@ setting NaTs when dayofyear is out of range.</p>
 <li><p><strong>n_analogs</strong> (<em>int</em>) – Number of analog forecasts to create.</p></li>
 <li><p><strong>forecast_lead_time</strong> (<em>np.timedelta64</em>) – Forecast lead time.</p></li>
 <li><p><strong>blocksize</strong> (<em>int</em>) – Block size for sampling.</p></li>
-<li><p><strong>rng</strong> (<em>np.random.Generator</em>) – Random number generator.</p></li>
+<li><p><strong>rng</strong> (<em>np.random.Generator</em>) – Random number generator. Split into independent child streams, one per
+forecast, so results are reproducible and independent of n_jobs.</p></li>
 <li><p><strong>stepper_class</strong> (<a class="reference internal" href="#unseen_awg.time_steppers.TimeStepper" title="unseen_awg.time_steppers.TimeStepper"><em>TimeStepper</em></a><em>, </em><em>optional</em>) – Time stepper class, by default StandardStepper.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of worker processes, by default 8. Set to 1 to run serially.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1673,7 +2679,7 @@ setting NaTs when dayofyear is out of range.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="unseen_awg.tune_wg_by_forecasting.eval_wg">
-<span class="sig-name descname"><span class="pre">eval_wg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forecast_lead_time_days</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_analogs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_log_scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sampled_inits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_timedelta_from_dataset_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_optuna_trials</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_ds_rechunk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_study</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/tune_wg_by_forecasting.html#eval_wg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.tune_wg_by_forecasting.eval_wg" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">eval_wg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forecast_lead_time_days</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_analogs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_log_scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sampled_inits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_timedelta_from_dataset_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model_spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_optuna_trials</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_ds_rechunk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_wg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_study</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ds_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/tune_wg_by_forecasting.html#eval_wg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.tune_wg_by_forecasting.eval_wg" title="Link to this definition"></a></dt>
 <dd><p>Evaluate weather generator in terms of its accuracy as ensemble forecast model.</p>
 <p>This function also runs climatology and persistance baseline forecasts and conducts
 an optuna study to optimize parameters of the weather generator and the
@@ -1693,7 +2699,10 @@ Performance is averaged across initialization times.</p></li>
 the forecast initialization. To avoid having few/zero analogs available, choose
 initialization times only min_timedelta_from_dataset_start days after the start
 of the dataset.</p></li>
-<li><p><strong>probability_model_type</strong> (<em>str</em>) – A probability model to be used when sampling analogs.</p></li>
+<li><p><strong>probability_model_spec</strong> (<em>Mapping</em>) – Specification of the probability model to be used when sampling analogs,
+see build_probability_model. It must contain a constraint that hides the
+forecast target, and its sigma model may ask for a day of year profile,
+which is built once from the dataset before the optimization starts.</p></li>
 <li><p><strong>var</strong> (<em>str</em>) – Name of the variable to be evaluated.</p></li>
 <li><p><strong>blocksize</strong> (<em>int</em>) – Blocksize of the simulated time series.</p></li>
 <li><p><strong>n_optuna_trials</strong> (<em>int</em>) – Number of optimization steps in optuna.</p></li>
@@ -1702,10 +2711,13 @@ of the dataset.</p></li>
 <li><p><strong>path_wg</strong> (<em>str</em>) – Path of the directory of the weather generator.</p></li>
 <li><p><strong>path_study</strong> (<em>str</em>) – Path to write the optuna study to.</p></li>
 <li><p><strong>ds_type</strong> (<em>Literal</em><em>[</em><em>&amp;quot;era5&amp;quot;</em><em>, </em><em>&amp;quot;reforecasts&amp;quot;</em><em>]</em>) – Dataset used (ERA5 reanalysis or reforecasts).</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em>) – Number of parallel jobs to be executed.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If the weather generator contains negative values in its <cite>lag</cite> dimension.</p>
+<dd class="field-even"><p><strong>ValueError</strong> – If the weather generator contains negative values in its <cite>lag</cite> dimension,
+    or if the probability model specification is invalid or would let a
+    forecast sample the states it is meant to predict.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
@@ -1854,6 +2866,58 @@ dataset, the set of analogs would be very small.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.utils.apply_sqrt_area_weighting">
+<span class="sig-name descname"><span class="pre">apply_sqrt_area_weighting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">da</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/utils.html#apply_sqrt_area_weighting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.utils.apply_sqrt_area_weighting" title="Link to this definition"></a></dt>
+<dd><p>Scale a field by the square root of its mean-one cell-area weights.</p>
+<p>A plain Euclidean distance between fields scaled this way equals the
+area-weighted distance between the original fields, so the weighting is paid
+once in preprocessing rather than in every similarity evaluation. The applied
+weighting is recorded in <code class="docutils literal notranslate"><span class="pre">attrs[&quot;area_weighting&quot;]</span></code> so that readers can undo
+it with <a class="reference internal" href="#unseen_awg.utils.undo_area_weighting" title="unseen_awg.utils.undo_area_weighting"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>da</strong> (<em>xr.DataArray</em>) – Field on a regular <code class="docutils literal notranslate"><span class="pre">latitude</span></code>/<code class="docutils literal notranslate"><span class="pre">longitude</span></code> grid.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scaled field with the attrs of <code class="docutils literal notranslate"><span class="pre">da</span></code> plus <code class="docutils literal notranslate"><span class="pre">attrs[&quot;area_weighting&quot;]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.utils.get_area_weights">
+<span class="sig-name descname"><span class="pre">get_area_weights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'latitude'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'longitude'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mean-one'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/utils.html#get_area_weights"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.utils.get_area_weights" title="Link to this definition"></a></dt>
+<dd><p>Exact spherical cell-area weights for a regular lat/lon grid of cell centres.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ds</strong> (<em>xr.Dataset</em><em> | </em><em>xr.DataArray</em>) – Dataset or DataArray carrying <code class="docutils literal notranslate"><span class="pre">lat_name</span></code> and <code class="docutils literal notranslate"><span class="pre">lon_name</span></code> as coordinates
+holding cell-centre values. Only the coordinates are read.</p></li>
+<li><p><strong>normalization</strong> (<em>Literal</em><em>[</em><em>'mean-one'</em><em>, </em><em>'sum-one'</em><em>]</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;mean-one&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">weights.mean()</span> <span class="pre">==</span> <span class="pre">1</span></code> (so <code class="docutils literal notranslate"><span class="pre">weights.sum()</span> <span class="pre">==</span> <span class="pre">n_cells</span></code>),
+which keeps weighted Euclidean distances on the same numerical scale as
+unweighted ones. <code class="docutils literal notranslate"><span class="pre">&quot;sum-one&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">weights.sum()</span> <span class="pre">==</span> <span class="pre">1</span></code>, i.e. a
+probability measure, for area-weighted means and RMS values.</p></li>
+<li><p><strong>lat_name</strong> (<em>str</em>)</p></li>
+<li><p><strong>lon_name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Strictly positive 2-D weights on <code class="docutils literal notranslate"><span class="pre">(lat_name,</span> <span class="pre">lon_name)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a coordinate has fewer than two points, is not uniformly spaced, or if
+    <code class="docutils literal notranslate"><span class="pre">normalization</span></code> is not recognised.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="unseen_awg.utils.get_k_random_indices">
 <span class="sig-name descname"><span class="pre">get_k_random_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/utils.html#get_k_random_indices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.utils.get_k_random_indices" title="Link to this definition"></a></dt>
 <dd><p>Get k random indices in an array after applying masking.</p>
@@ -1878,20 +2942,23 @@ dataset, the set of analogs would be very small.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="unseen_awg.utils.get_k_smallest_indices">
 <span class="sig-name descname"><span class="pre">get_k_smallest_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/utils.html#get_k_smallest_indices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.utils.get_k_smallest_indices" title="Link to this definition"></a></dt>
-<dd><p>Get indices of k smallest values in an array after applying masking.</p>
+<dd><p>Get indices of the k smallest admissible values, in ascending order.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>arr</strong> (<em>NDArray</em>) – Array of values.</p></li>
-<li><p><strong>mask</strong> (<em>NDArray</em>) – Boolean mask indicating valid elements.</p></li>
-<li><p><strong>k</strong> (<em>int</em>) – Number of smallest indices to return.</p></li>
+<li><p><strong>arr</strong> (<em>NDArray</em>) – One-dimensional array of values. NaNs are never selected.</p></li>
+<li><p><strong>mask</strong> (<em>NDArray</em>) – Boolean mask, True for elements that may be selected.</p></li>
+<li><p><strong>k</strong> (<em>int</em>) – Number of indices to return.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Indices of k smallest values.</p>
+<dd class="field-even"><p>Indices into arr of the k smallest admissible values, smallest first.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>NDArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If k is not positive or exceeds the number of admissible values.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1952,6 +3019,32 @@ than the first state.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>NDArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.utils.undo_area_weighting">
+<span class="sig-name descname"><span class="pre">undo_area_weighting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">da</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/utils.html#undo_area_weighting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.utils.undo_area_weighting" title="Link to this definition"></a></dt>
+<dd><p>Return the physical field of a variable stored with area weighting.</p>
+<p>Reverses <a class="reference internal" href="#unseen_awg.utils.apply_sqrt_area_weighting" title="unseen_awg.utils.apply_sqrt_area_weighting"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a> according to
+<code class="docutils literal notranslate"><span class="pre">attrs[&quot;area_weighting&quot;]</span></code>. The weights are recomputed from the coordinates
+of <code class="docutils literal notranslate"><span class="pre">da</span></code>, so <code class="docutils literal notranslate"><span class="pre">da</span></code> may be any selection that keeps the full
+<code class="docutils literal notranslate"><span class="pre">latitude</span></code>/<code class="docutils literal notranslate"><span class="pre">longitude</span></code> grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>da</strong> (<em>xr.DataArray</em>) – Field read from a preprocessed circulation store.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unweighted field, without the <code class="docutils literal notranslate"><span class="pre">area_weighting</span></code> attr.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">attrs[&quot;area_weighting&quot;]</span></code> is missing or unknown. Stores written before
+    the attr was introduced must be regenerated by rerunning
+    <code class="docutils literal notranslate"><span class="pre">merge_restructure_ds</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2102,6 +3195,17 @@ use_precomputed_similarities is True.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.transition_maps">
+<span class="sig-name descname"><span class="pre">transition_maps</span></span><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.transition_maps" title="Link to this definition"></a></dt>
+<dd><p>Transition maps already read, by blocksize, see get_transition_map.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, xr.Dataset]</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.get_analog_data">
 <span class="sig-name descname"><span class="pre">get_analog_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">queries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_candidate_coords</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.get_analog_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.get_analog_data" title="Link to this definition"></a></dt>
@@ -2119,7 +3223,9 @@ by default False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Weather data at the specified coordinates.</p>
+<dd class="field-even"><p>Weather data at the specified coordinates. Any area weighting applied
+to the stored dataset for the similarity computation is undone, so the
+values are physical.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>xr.Dataset</p>
@@ -2129,7 +3235,7 @@ by default False.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.get_initial_state">
-<span class="sig-name descname"><span class="pre">get_initial_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initialization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_n_step_transition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.get_initial_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.get_initial_state" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_initial_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initialization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_n_step_transition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.get_initial_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.get_initial_state" title="Link to this definition"></a></dt>
 <dd><p>Get initial state to start sampling a trajectory from.</p>
 <p>Determines the starting state for weather generation, either from
 a specified initialization or by random selection from set of valid states.</p>
@@ -2138,7 +3244,6 @@ a specified initialization or by random selection from set of valid states.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initialization</strong> (<a class="reference internal" href="#unseen_awg.data_classes.InitTimeLeadTimeMemberState" title="unseen_awg.data_classes.InitTimeLeadTimeMemberState"><em>InitTimeLeadTimeMemberState</em></a><em> | </em><em>None</em>) – Specific initialization state, or None for random selection.</p></li>
 <li><p><strong>map_n_step_transition</strong> (<em>xr.Dataset</em>) – Mapping of allowed n-day transitions between states.</p></li>
-<li><p><strong>blocksize</strong> (<em>int</em>) – Number of days in each time block.</p></li>
 <li><p><strong>rng</strong> (<em>np.random.Generator</em>) – Random number generator for random initialization.</p></li>
 </ul>
 </dd>
@@ -2151,7 +3256,8 @@ a specified initialization or by random selection from set of valid states.</p>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>ValueError</strong> – If the specified initialization is invalid.</p></li>
-<li><p><strong>AssertionError</strong> – If the initialization state is not found in valid transitions.</p></li>
+<li><p><strong>AssertionError</strong> – If the initialization does not match exactly one state with a valid
+    transition.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2160,25 +3266,29 @@ a specified initialization or by random selection from set of valid states.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.get_similarities_k_closest_neighbors">
 <span class="sig-name descname"><span class="pre">get_similarities_k_closest_neighbors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_timedelta_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dim_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.get_similarities_k_closest_neighbors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.get_similarities_k_closest_neighbors" title="Link to this definition"></a></dt>
-<dd><p>Get the k closest neighbors based on similarity measures.</p>
-<p>Finds the k most similar historical states to the given query states
-based on (precomputed) similarity measures.</p>
+<dd><p>Get the k closest neighbors (best analogs) of each query state.</p>
+<p>The query state itself is never returned.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>states</strong> (<em>xr.DataArray</em>) – Query states to find neighbors for.</p></li>
+<li><p><strong>states</strong> (<em>xr.Dataset</em><em> | </em><em>xr.DataArray</em>) – Query states, with dayofyear, year, sample and ensemble_member.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – Number of closest neighbors to return.</p></li>
-<li><p><strong>minimum_timedelta_days</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Minimum time separation in days between query and candidate states, that
-allows excluding analogs that are temporally close to the base state if
-this is undesired. By default None, i.e. no restriction.</p></li>
-<li><p><strong>dim_states</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Dimension name for states, by default None.</p></li>
+<li><p><strong>minimum_timedelta_days</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Minimum time separation in days between query and candidate states, to
+exclude analogs that are not independent of the query state. By default
+None, i.e. no restriction.</p></li>
+<li><p><strong>dim_states</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Dimension along which states holds several query states, by default
+None, i.e. a single query state.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dataset containing the k closest neighbor states and their similarities.</p>
+<dd class="field-even"><p>Similarities of the k closest neighbors along the dimension “neighbor”,
+best analog first, with the coordinates of the neighbors.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>xr.Dataset</p>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a query state has fewer than k admissible neighbors.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2202,6 +3312,25 @@ by default None.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dataset containing k randomly selected neighbor states.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.get_transition_map">
+<span class="sig-name descname"><span class="pre">get_transition_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.get_transition_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.get_transition_map" title="Link to this definition"></a></dt>
+<dd><p>Get the map of valid transitions over blocksize days.</p>
+<p>The map is read or created once per weather generator and blocksize and
+then kept in memory, since every step of a trajectory looks it up.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>blocksize</strong> (<em>int</em>) – Number of days of each transition.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Transition map, see _load_or_create_map_file.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>xr.Dataset</p>
@@ -2257,7 +3386,7 @@ nearest neighbors (analogs) among the candidates and side by side.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.sample_trajectory">
-<span class="sig-name descname"><span class="pre">sample_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stepper_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initialization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_by_taking_analog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progressbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.sample_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.sample_trajectory" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">sample_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocksize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stepper_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initialization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_by_taking_analog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progressbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_entropy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.sample_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.sample_trajectory" title="Link to this definition"></a></dt>
 <dd><p>Sample a synthetic weather trajectory using the analog method.</p>
 <p>Generates a weather trajectory by iteratively sampling analog states
 from historical data. The sampling alternates between following a historical
@@ -2279,20 +3408,23 @@ the sampled series in days.</p></li>
 <li><p><strong>initialization</strong> (<a class="reference internal" href="#unseen_awg.data_classes.InitTimeLeadTimeMemberState" title="unseen_awg.data_classes.InitTimeLeadTimeMemberState"><em>InitTimeLeadTimeMemberState</em></a><em> | </em><em>None</em><em>, </em><em>optional</em>) – Initial state specification, by default None (random initialization).</p></li>
 <li><p><strong>start_by_taking_analog</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to start by taking an analog of the initial state, by default False.</p></li>
 <li><p><strong>show_progressbar</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to display progress bar, by default False.</p></li>
+<li><p><strong>debug_entropy</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether entropy of the sample should be returned as a diagnostic,
+by default False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Generated weather trajectory with time series of sampled states.</p>
+<dd class="field-even"><p>Generated weather trajectory with time series of sampled states and dict of
+entropy of sampling distribution if <cite>debug_entropy</cite> is <a href="#id1"><span class="problematic" id="id2">`</span></a>True.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>xr.Dataset</p>
+<dd class="field-odd"><p>tuple[xr.Dataset, dict | None]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="unseen_awg.weather_generator.WeatherGenerator.sampling_step">
-<span class="sig-name descname"><span class="pre">sampling_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">next_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_year_fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_n_step_transition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.sampling_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.sampling_step" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">sampling_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">next_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_year_fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_n_step_transition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probability_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_entropy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#WeatherGenerator.sampling_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.WeatherGenerator.sampling_step" title="Link to this definition"></a></dt>
 <dd><p>Perform analog sampling step to select next weather state.</p>
 <p>Samples an analog state from historical data based on similarity
 to the true next state and according to distribution and constraints
@@ -2306,13 +3438,16 @@ rather than an actual calender date to simplify calendar handling.</p></li>
 <li><p><strong>map_n_step_transition</strong> (<em>xr.Dataset</em>) – Mapping of allowed n-day transitions between states.</p></li>
 <li><p><strong>probability_model</strong> (<a class="reference internal" href="#unseen_awg.probability_models.ProbabilityModel" title="unseen_awg.probability_models.ProbabilityModel"><em>ProbabilityModel</em></a>) – Model defining sampling probabilities given similarities.</p></li>
 <li><p><strong>rng</strong> (<em>np.random.Generator</em>) – Random number generator for sampling.</p></li>
+<li><p><strong>debug_entropy</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether entropy of the sample should be returned as a diagnostic,
+by default False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Sampled analog state for the next time step.</p>
+<dd class="field-even"><p>Sampled analog state for the next time step and entropy of sampling
+distribution if <cite>debug_entropy</cite> is <a href="#id3"><span class="problematic" id="id4">`</span></a>True.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>xr.Dataset</p>
+<dd class="field-odd"><p>tuple[xr.Dataset, float | None]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2342,6 +3477,28 @@ evolution in the underlying historical data set starting from current_state.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unseen_awg.weather_generator.get_neighbor_mask">
+<span class="sig-name descname"><span class="pre">get_neighbor_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sims</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_timedelta_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/unseen_awg/weather_generator.html#get_neighbor_mask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#unseen_awg.weather_generator.get_neighbor_mask" title="Link to this definition"></a></dt>
+<dd><p>Mark the candidates that count as neighbors of a query state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sims</strong> (<em>xr.DataArray</em>) – Similarities with the coordinates of query states and candidates.</p></li>
+<li><p><strong>minimum_timedelta_days</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Minimum time separation in days between query state and candidate, by
+default None, i.e. only the query state itself is excluded.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean mask, True for candidates that are inside the calendar window, are
+not the query state itself, and keep the minimum time separation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">

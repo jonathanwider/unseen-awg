@@ -70,7 +70,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to_train_wg.html#preprocessing-details-and-motivation">Preprocessing details and motivation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initiazlization-time-and-lead-time-to-valid-time-and-sample">From initiazlization time and lead time to valid time and sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#from-initialization-time-and-lead-time-to-valid-time-and-sample">From initialization time and lead time to valid time and sample</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#splitting-valid-time-dimension-into-year-and-dayofyear">Splitting valid time dimension into year and dayofyear</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../how_to_train_wg.html#a-note-on-the-provided-era5-datasets">A note on the provided ERA5 datasets</a></li>
 </ul>
@@ -102,14 +102,40 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.probability_models">unseen_awg.probability_models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AssureMoreThanNDaysDistance"><code class="docutils literal notranslate"><span class="pre">AssureMoreThanNDaysDistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.AvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">AvoidDirectRepeats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.CandidateConstraint"><code class="docutils literal notranslate"><span class="pre">CandidateConstraint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ConstantSigma"><code class="docutils literal notranslate"><span class="pre">ConstantSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.DayOfYearSigma"><code class="docutils literal notranslate"><span class="pre">DayOfYearSigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ExcludeDatesInWindow"><code class="docutils literal notranslate"><span class="pre">ExcludeDatesInWindow</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbability"><code class="docutils literal notranslate"><span class="pre">NormalProbability</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityAvoidDirectRepeats"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityAvoidDirectRepeats</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityKeepMinimalNDays</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModel"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityModelSeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityModelSeasonality</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonality"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonality</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDays</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt"><code class="docutils literal notranslate"><span class="pre">NormalProbabilitySeasonalityNotLargerThanFixedDateKeepMinimalNDaysSubsetLt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanFixedDate"><code class="docutils literal notranslate"><span class="pre">NotLargerThanFixedDate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.NotLargerThanMaxLeadTime"><code class="docutils literal notranslate"><span class="pre">NotLargerThanMaxLeadTime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.ProbabilityModel"><code class="docutils literal notranslate"><span class="pre">ProbabilityModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbabilityModel"><code class="docutils literal notranslate"><span class="pre">UniformProbabilityModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.SigmaModel"><code class="docutils literal notranslate"><span class="pre">SigmaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.UniformProbability"><code class="docutils literal notranslate"><span class="pre">UniformProbability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.apply_constraints"><code class="docutils literal notranslate"><span class="pre">apply_constraints()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_constraint"><code class="docutils literal notranslate"><span class="pre">build_constraint()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_probability_model"><code class="docutils literal notranslate"><span class="pre">build_probability_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.build_sigma_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.gumbel_max_sample"><code class="docutils literal notranslate"><span class="pre">gumbel_max_sample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.normalize_spec"><code class="docutils literal notranslate"><span class="pre">normalize_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_probability_model_spec"><code class="docutils literal notranslate"><span class="pre">validate_probability_model_spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.probability_models.validate_spec_keys"><code class="docutils literal notranslate"><span class="pre">validate_spec_keys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.sigma_profiles">unseen_awg.sigma_profiles module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.build_sigma_profile_for_model"><code class="docutils literal notranslate"><span class="pre">build_sigma_profile_for_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.sigma_profiles.validate_sigma_profile_spec"><code class="docutils literal notranslate"><span class="pre">validate_sigma_profile_spec()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.similarity_measures">unseen_awg.similarity_measures module</a><ul>
@@ -119,6 +145,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.simulate_trajectory">unseen_awg.simulate_trajectory module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory"><code class="docutils literal notranslate"><span class="pre">simulate_trajectory()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.snakemake_utils">unseen_awg.snakemake_utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.get_n_allocated_cpus"><code class="docutils literal notranslate"><span class="pre">get_n_allocated_cpus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.limit_thread_pools"><code class="docutils literal notranslate"><span class="pre">limit_thread_pools()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.snakemake_utils.snakemake_handler"><code class="docutils literal notranslate"><span class="pre">snakemake_handler()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.time_steppers">unseen_awg.time_steppers module</a><ul>
@@ -155,15 +187,19 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.utils">unseen_awg.utils module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_similarity_metric"><code class="docutils literal notranslate"><span class="pre">apply_similarity_metric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.apply_sqrt_area_weighting"><code class="docutils literal notranslate"><span class="pre">apply_sqrt_area_weighting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_area_weights"><code class="docutils literal notranslate"><span class="pre">get_area_weights()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_random_indices"><code class="docutils literal notranslate"><span class="pre">get_k_random_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_k_smallest_indices"><code class="docutils literal notranslate"><span class="pre">get_k_smallest_indices()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.get_map_valid_n_day_transitions"><code class="docutils literal notranslate"><span class="pre">get_map_valid_n_day_transitions()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.grids_are_identical_subset"><code class="docutils literal notranslate"><span class="pre">grids_are_identical_subset()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.is_no_jump"><code class="docutils literal notranslate"><span class="pre">is_no_jump()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.utils.undo_area_weighting"><code class="docutils literal notranslate"><span class="pre">undo_area_weighting()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/unseen_awg.html#module-unseen_awg.weather_generator">unseen_awg.weather_generator module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.WeatherGenerator"><code class="docutils literal notranslate"><span class="pre">WeatherGenerator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.get_neighbor_mask"><code class="docutils literal notranslate"><span class="pre">get_neighbor_mask()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/unseen_awg.html#unseen_awg.weather_generator.setup_lazy_similarity_dataset"><code class="docutils literal notranslate"><span class="pre">setup_lazy_similarity_dataset()</span></code></a></li>
 </ul>
@@ -206,15 +242,16 @@
 <span class="sd">sampling methods with configurable probability models and time stepping approaches.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.probability_models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">NormalProbabilityKeepMinimalNDays</span><span class="p">,</span>
-    <span class="n">NormalProbabilityModel</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.probability_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_probability_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.sigma_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_sigma_profile_for_model</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.snakemake_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">snakemake_handler</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.time_steppers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardStepper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">unseen_awg.weather_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeatherGenerator</span>
@@ -224,13 +261,16 @@
 <a class="viewcode-back" href="../../api/unseen_awg.html#unseen_awg.simulate_trajectory.simulate_trajectory">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">simulate_trajectory</span><span class="p">(</span>
     <span class="n">path_wg</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">probability_model</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">probability_model_spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">n_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">blocksize</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">path_trajectory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">n_days_min</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">path_ds_rechunk</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">ds_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;era5&quot;</span><span class="p">,</span> <span class="s2">&quot;reforecasts&quot;</span><span class="p">],</span>
+    <span class="n">date_max</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">date_protected_end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulate and save a time series with a weather generator.</span>
 
@@ -238,10 +278,13 @@
 <span class="sd">    ----------</span>
 <span class="sd">    path_wg : str</span>
 <span class="sd">        Path of the directory of the weather generator.</span>
-<span class="sd">    probability_model : str</span>
-<span class="sd">        Name of a probability model to be used when sampling analogs.</span>
+<span class="sd">    probability_model_spec : Mapping</span>
+<span class="sd">        Specification of the probability model to be used when sampling analogs,</span>
+<span class="sd">        see build_probability_model. It is used as written, constraints anchored</span>
+<span class="sd">        at a date take it from date_max and date_protected_end.</span>
 <span class="sd">    sigma : float</span>
-<span class="sd">        Sigma parameter of the proability model used during sampling.</span>
+<span class="sd">        Sigma parameter of the probability model used during sampling. For a day</span>
+<span class="sd">        of year sigma model, this is the amplitude of the profile.</span>
 <span class="sd">    seed : int</span>
 <span class="sd">        Seed for the random sampling of the time series.</span>
 <span class="sd">    n_days : int</span>
@@ -251,32 +294,50 @@
 <span class="sd">        Size of the contiguous blocks of states during the sampling of the time series.</span>
 <span class="sd">    path_trajectory : str</span>
 <span class="sd">        Path to store the trajectory in.</span>
-<span class="sd">    n_days_min : int | None, optional</span>
-<span class="sd">        To be used in combination with the &quot;KeepMinimalNDays&quot;  probability model, avoids</span>
-<span class="sd">        sampling states closer than `n_days_min` from the true sample. By default None.</span>
+<span class="sd">    path_ds_rechunk : str</span>
+<span class="sd">        Path of the dataset, chunked along longitudes, that a day of year profile</span>
+<span class="sd">        of sigma is estimated from. Only read if the probability model uses one.</span>
+<span class="sd">    ds_type : Literal[&quot;era5&quot;, &quot;reforecasts&quot;]</span>
+<span class="sd">        Dataset used (ERA5 reanalysis or reforecasts).</span>
+<span class="sd">    date_max : str, datetime.date or np.datetime64, optional</span>
+<span class="sd">        Maximum allowed date for candidate states, required if the probability</span>
+<span class="sd">        model contains a constraint anchored at it, see build_probability_model.</span>
+<span class="sd">        By default None.</span>
+<span class="sd">    date_protected_end : str, datetime.date or np.datetime64, optional</span>
+<span class="sd">        Last date of the period that must not be used, required if the</span>
+<span class="sd">        probability model contains an &quot;exclude_forecast_window&quot; constraint.</span>
+<span class="sd">        By default None.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If an invalid name of a probability model was specified.</span>
+<span class="sd">        If the probability model specification is invalid, or if it requires a</span>
+<span class="sd">        date that was not supplied.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># Load weather generator</span>
     <span class="n">wg</span> <span class="o">=</span> <span class="n">WeatherGenerator</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path_wg</span><span class="p">)</span>
 
-    <span class="c1"># Configure probability model based on transition model type</span>
-    <span class="k">if</span> <span class="n">probability_model</span> <span class="o">==</span> <span class="s2">&quot;NoRestrictions&quot;</span><span class="p">:</span>
-        <span class="n">probability_model</span> <span class="o">=</span> <span class="n">NormalProbabilityModel</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">probability_model</span> <span class="o">==</span> <span class="s2">&quot;KeepMinimalNDays&quot;</span><span class="p">:</span>
-        <span class="k">assert</span> <span class="n">n_days_min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span>
-            <span class="s2">&quot;n_days_min cannot be none if transition model KeepMinimalNDays is chosen.&quot;</span>
-        <span class="p">)</span>
-        <span class="n">probability_model</span> <span class="o">=</span> <span class="n">NormalProbabilityKeepMinimalNDays</span><span class="p">(</span>
-            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">n_days_min</span><span class="o">=</span><span class="n">n_days_min</span>
-        <span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid argument for probability_model type: </span><span class="si">{</span><span class="n">probability_model</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="p">)</span>
+    <span class="c1"># The profile is estimated from the variable the similarities are computed</span>
+    <span class="c1"># on, so that it scales the same quantity.</span>
+    <span class="n">sigma_dayofyear</span> <span class="o">=</span> <span class="n">build_sigma_profile_for_model</span><span class="p">(</span>
+        <span class="n">probability_model_spec</span><span class="p">,</span>
+        <span class="n">da</span><span class="o">=</span><span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="n">path_ds_rechunk</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="n">wg</span><span class="o">.</span><span class="n">var</span><span class="p">],</span>
+        <span class="n">ds_type</span><span class="o">=</span><span class="n">ds_type</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Dates may be given as strings, as datetime.date, which is what an unquoted</span>
+    <span class="c1"># date in a YAML configuration becomes, or as datetime64.</span>
+    <span class="n">probability_model</span> <span class="o">=</span> <span class="n">build_probability_model</span><span class="p">(</span>
+        <span class="n">probability_model_spec</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+        <span class="n">date_max</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">date_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">(</span><span class="n">date_max</span><span class="p">,</span> <span class="s2">&quot;ns&quot;</span><span class="p">),</span>
+        <span class="n">date_protected_end</span><span class="o">=</span><span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">date_protected_end</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">datetime64</span><span class="p">(</span><span class="n">date_protected_end</span><span class="p">,</span> <span class="s2">&quot;ns&quot;</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">sigma_dayofyear</span><span class="o">=</span><span class="n">sigma_dayofyear</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="c1"># Initialize random number generator</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
@@ -285,13 +346,14 @@
     <span class="n">n_steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">n_days</span> <span class="o">/</span> <span class="n">blocksize</span><span class="p">))</span>
 
     <span class="c1"># Generate trajectory</span>
-    <span class="n">traj</span> <span class="o">=</span> <span class="n">wg</span><span class="o">.</span><span class="n">sample_trajectory</span><span class="p">(</span>
+    <span class="n">traj</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">wg</span><span class="o">.</span><span class="n">sample_trajectory</span><span class="p">(</span>
         <span class="n">blocksize</span><span class="o">=</span><span class="n">blocksize</span><span class="p">,</span>
         <span class="n">probability_model</span><span class="o">=</span><span class="n">probability_model</span><span class="p">,</span>
         <span class="n">stepper_class</span><span class="o">=</span><span class="n">StandardStepper</span><span class="p">,</span>
         <span class="n">n_steps</span><span class="o">=</span><span class="n">n_steps</span><span class="p">,</span>
         <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
         <span class="n">show_progressbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">debug_entropy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Save trajectory to NetCDF file</span>
@@ -308,11 +370,20 @@
     <span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">snakemake</span><span class="o">.</span><span class="n">wildcards</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
     <span class="n">sigma</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">snakemake</span><span class="o">.</span><span class="n">wildcards</span><span class="o">.</span><span class="n">sigma</span><span class="p">)</span>
     <span class="n">blocksize</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">snakemake</span><span class="o">.</span><span class="n">wildcards</span><span class="o">.</span><span class="n">blocksize</span><span class="p">)</span>
+    <span class="c1"># The config names an entry of its &quot;probability_models&quot; section, which holds</span>
+    <span class="c1"># the whole specification of the model. Unknown names already fail while the</span>
+    <span class="c1"># job graph is built, see get_hash_traj.</span>
+    <span class="n">probability_model_spec</span> <span class="o">=</span> <span class="n">snakemake</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;probability_models&quot;</span><span class="p">][</span>
+        <span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.probability_model&quot;</span><span class="p">]</span>
+    <span class="p">]</span>
 
     <span class="c1"># Update tracked parameters with current run values</span>
     <span class="n">tracked_params</span><span class="p">[</span><span class="s2">&quot;seed&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">seed</span>
     <span class="n">tracked_params</span><span class="p">[</span><span class="s2">&quot;sigma&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sigma</span>
     <span class="n">tracked_params</span><span class="p">[</span><span class="s2">&quot;blocksize&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocksize</span>
+    <span class="c1"># Record the resolved specification, not only its name, so that the</span>
+    <span class="c1"># simulation can be reconstructed from its parameter file alone.</span>
+    <span class="n">tracked_params</span><span class="p">[</span><span class="s2">&quot;probability_model_spec&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">probability_model_spec</span>
 
     <span class="c1"># Save parameters to output file</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">snakemake</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
@@ -320,13 +391,16 @@
 
     <span class="n">simulate_trajectory</span><span class="p">(</span>
         <span class="n">path_wg</span><span class="o">=</span><span class="n">snakemake</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">path_wg</span><span class="p">,</span>
-        <span class="n">probability_model</span><span class="o">=</span><span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.probability_model&quot;</span><span class="p">],</span>
+        <span class="n">probability_model_spec</span><span class="o">=</span><span class="n">probability_model_spec</span><span class="p">,</span>
         <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
         <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
         <span class="n">n_days</span><span class="o">=</span><span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.n_days&quot;</span><span class="p">],</span>
         <span class="n">blocksize</span><span class="o">=</span><span class="n">blocksize</span><span class="p">,</span>
         <span class="n">path_trajectory</span><span class="o">=</span><span class="n">snakemake</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">nc_trajectory</span><span class="p">,</span>
-        <span class="n">n_days_min</span><span class="o">=</span><span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.n_days_min&quot;</span><span class="p">],</span>
+        <span class="n">path_ds_rechunk</span><span class="o">=</span><span class="n">snakemake</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">path_ds_rechunk</span><span class="p">,</span>
+        <span class="n">ds_type</span><span class="o">=</span><span class="n">snakemake</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;dataset_type&quot;</span><span class="p">],</span>
+        <span class="n">date_max</span><span class="o">=</span><span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.date_max&quot;</span><span class="p">],</span>
+        <span class="n">date_protected_end</span><span class="o">=</span><span class="n">all_params</span><span class="p">[</span><span class="s2">&quot;simulate_trajectory.date_protected_end&quot;</span><span class="p">],</span>
     <span class="p">)</span></div>
 
 
